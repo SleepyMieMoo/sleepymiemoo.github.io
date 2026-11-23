@@ -74,8 +74,8 @@
         <div class="now-card">
           <h2 class="now-title"><span class="now-dot" aria-hidden="true"></span>Right now</h2>
           <ul>
-            <li><span class="emo" aria-hidden="true">🎮</span><span><strong>Testing:</strong> ChocoNeko on Roblox</span></li>
-            <li><span class="emo" aria-hidden="true">✅</span><span><strong>Just finished:</strong> <a href="qa-samples.html#api-report">my first Postman API test report</a></span></li>
+            <li><span class="emo" aria-hidden="true">🎮</span><span><strong>Testing:</strong> <a href="cannon-capture.html">Cannon Capture</a> on PC and a budget phone</span></li>
+            <li><span class="emo" aria-hidden="true">✅</span><span><strong>Just finished:</strong> <a href="cannon-capture.html">524 verified changes</a> and a <a href="qa-samples.html#bug-cc">new bug report sample</a></span></li>
             <li><span class="emo" aria-hidden="true">🔎</span><span><strong>Looking for:</strong> a remote junior QA / game tester role</span></li>
           </ul>
         </div>
@@ -85,7 +85,7 @@
 
   <section id="about">
     <h2>About</h2>
-    <p>I've finished school and have spent about a year building and testing games. On my Roblox game, ChocoNeko, AI agents write and fix the code. I set the direction, playtest in Studio and in the live game (the published version, not yet publicly launched), report what's wrong, and approve changes.</p>
+    <p>I've finished school and have spent about a year building and testing games. On my Roblox game, ChocoNeko, AI agents write and fix the code. I set the direction, playtest in Studio and in the live game (the published version, not yet publicly launched), report what's wrong, and approve changes. Since October most of my time has gone into Cannon Capture, a browser game where I've playtested and verified over 500 changes on PC and on a budget Android phone.</p>
     <div class="inspire">
       <p class="inspire-title"><span aria-hidden="true">✨</span> Games that inspire me</p>
       <ul class="chips games" aria-label="Games that inspire me">
@@ -113,11 +113,11 @@
       </div>
       <div class="card">
         <h3>Cannon Capture</h3>
-        <p class="meta">Browser strategy game &middot; producer and tester</p>
-        <p>A browser strategy game based on a game I played as a kid. Cannons fire on their own, and you capture the other side's by overpowering them. I set the direction and playtested every change; Gameu, an AI teammate, wrote the code.</p>
+        <p class="meta">Browser strategy game &middot; producer and tester since October 2026</p>
+        <p>A browser strategy game based on a game I played as a kid. Cannons fire on their own, and you capture the other side's by overpowering them. AI agents write the code; I set the direction and playtest every change. 556 tracked issues, 524 verified after my playtest, from 0.7.5 to 0.100.118 in seven weeks.</p>
         <div class="btns">
-          <a class="btn primary" href="cannon-capture.html">Read how I made it</a>
-          <a class="btn" href="https://cannon-capture.pages.dev/" target="_blank" rel="noopener">Play in your browser</a>
+          <a class="btn primary" href="cannon-capture.html">Read how I test it</a>
+          <a class="btn" href="https://cannoncapture.com/" target="_blank" rel="noopener">Play in your browser</a>
         </div>
       </div>
       <div class="card">
@@ -134,8 +134,8 @@
       </div>
       <div class="card">
         <h3>QA samples: bug reports, a test plan, an API test report and a fix log</h3>
-        <p class="meta">Written test documentation &middot; based on ChocoNeko</p>
-        <p>Two bug reports in a standard format, written up after the fact from real bugs that are now fixed, a short regression test plan for the HUD and chat day/night recolour, my first API test report (Roblox's public game APIs, tested in Postman), and a short log of real fixes I verified.</p>
+        <p class="meta">Written test documentation &middot; Cannon Capture and ChocoNeko</p>
+        <p>New: a full bug report for a Cannon Capture freeze that only showed on the live site. Also two ChocoNeko bug reports in a standard format, written up after the fact from real bugs that are now fixed, a short regression test plan for the HUD and chat day/night recolour, my first API test report (Roblox's public game APIs, tested in Postman), and a short log of real fixes I verified.</p>
         <a class="btn primary" href="qa-samples.html">Read the QA samples</a>
       </div>
     </div>
@@ -145,7 +145,10 @@
     <h2>How I test</h2>
     <ul class="habits">
       <li><strong>Studio vs live:</strong> I check the published game, not just Studio, because they don't always match.</li>
-      <li><strong>More than one machine:</strong> I compare with another person's device, or PC vs phone.</li>
+      <li><strong>Test what players get:</strong> the plain live address, not only debug or test builds. A freeze in Cannon Capture only showed up there.</li>
+      <li><strong>More than one machine:</strong> I compare with another person's device, PC vs phone, or two browsers.</li>
+      <li><strong>A budget phone:</strong> I time performance on a budget Android phone, because a fast PC hides problems.</li>
+      <li><strong>Beta first:</strong> risky changes go to a beta site, and I play it before saying yes to the live game.</li>
       <li><strong>Ask for numbers:</strong> When something feels off, I ask for timing logs or a probe and paste back what I get.</li>
       <li><strong>Retest after every patch:</strong> That includes things that were working before, because fixes can break other parts.</li>
       <li><strong>A bug isn't closed until I've tested it:</strong> I don't treat a bug as closed until I've tested it myself.</li>

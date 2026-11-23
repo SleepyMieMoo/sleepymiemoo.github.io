@@ -8,11 +8,11 @@
 <meta name="theme-color" content="#0e1626" media="(prefers-color-scheme: dark)">
 <script>(function(d){d.classList.add('js');var t,f,r,k,n=navigator,c=n.connection,m=function(q){return!!(window.matchMedia&&matchMedia(q).matches)};try{t=localStorage.getItem('theme');f=localStorage.getItem('fx');r=localStorage.getItem('reduceMotion');k=localStorage.getItem('touches')}catch(e){}if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(f!=='full'&&f!=='lite'&&f!=='off'){f=(m('(max-width:600px)')||(n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(c&&c.saveData))?'lite':'full';d.setAttribute('data-fx-auto',f)}d.setAttribute('data-fx',f);d.setAttribute('data-touches',k==='0'?'off':'on');d.setAttribute('data-motion',r==='1'||(r!=='0'&&m('(prefers-reduced-motion: reduce)'))?'reduce':'ok')})(document.documentElement)</script>
 <title>QA writing samples | SleepyMie</title>
-<meta name="description" content="Sample bug reports, a test plan, an API test report and a fix verification log by SleepyMie, junior QA and game tester, based on real work on ChocoNeko, a Roblox game.">
+<meta name="description" content="Sample bug reports, a test plan, an API test report and a fix verification log by SleepyMie, junior QA and game tester, based on real work on Cannon Capture, a browser game, and ChocoNeko, a Roblox game.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SleepyMie">
 <meta property="og:title" content="QA writing samples">
-<meta property="og:description" content="Sample bug reports, a test plan, an API test report and a fix verification log by SleepyMie, junior QA and game tester, based on real work on ChocoNeko, a Roblox game.">
+<meta property="og:description" content="Sample bug reports, a test plan, an API test report and a fix verification log by SleepyMie, junior QA and game tester, based on real work on Cannon Capture, a browser game, and ChocoNeko, a Roblox game.">
 <meta property="og:url" content="https://sleepymiemoo.github.io/qa-samples.html">
 <meta property="og:image" content="https://sleepymiemoo.github.io/images/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -41,13 +41,43 @@
 <article class="cs qa">
 <h1>QA writing samples</h1>
 <p>These are writing samples to show how I write bug reports, test plans, test reports and fix verification notes. The two bug reports are retrospective write-ups of real bugs from ChocoNeko, my Roblox game, that have since been fixed. At the time I reported them in plain messages to the AI coding agents that write the code, so I've rewritten them here in a standard format. The test plan is a sample plan for a real change. The API test report is from my first real test run in Postman, on Roblox's public game APIs for ChocoNeko. The fix verification log covers three real fixes from Oct 7, 2026, which I playtested and verified. Where I don't have an exact detail, such as the build version, I've left a placeholder in <span class="ph">[brackets]</span>.</p>
+<p>The newest sample, from November 2026, is a bug report from <a href="cannon-capture.html">Cannon Capture</a>, my browser game. It has the build, browsers, devices and in-game numbers I sent at the time, so it needs no placeholders.</p>
 <ul class="toc">
+<li><a href="#bug-cc">New: Cannon Capture bug report: every battle freezes after an engine upgrade</a></li>
 <li><a href="#bug-1">Bug report 1: Phone and Backpack open, then close</a></li>
 <li><a href="#bug-2">Bug report 2: Free cam takes about 5 seconds to open</a></li>
 <li><a href="#test-plan">Test plan: HUD and chat day/night recolour</a></li>
 <li><a href="#api-report">API test report: Roblox public game APIs (Postman)</a></li>
 <li><a href="#fix-verification">Verification log: three Incrediblox and Settings fixes</a></li>
 </ul>
+<hr />
+<section class="report" id="bug-cc">
+<p class="kicker">Bug report &middot; Cannon Capture &middot; <span class="label">Real bug from November 2026, now fixed</span></p>
+<h2>CC-929: Battles freeze on their first frame on the live site after the Phaser 4 upgrade (every battle, every browser)</h2>
+<dl class="fields">
+<dt>ID</dt><dd>CC-929 (GitHub issue #929)</dd>
+<dt>Date found</dt><dd>Nov 10, 2026</dd>
+<dt>Reported by</dt><dd>SleepyMie</dd>
+<dt>Severity</dt><dd>Critical. No battle could be played on the live game. No workaround.</dd>
+<dt>Priority</dt><dd>P0. Affects every player in every mode that starts a battle.</dd>
+<dt>Component</dt><dd>Game loop / battle start (after the engine upgrade from Phaser 3 to Phaser 4)</dd>
+<dt>Status</dt><dd><span class="status">Closed: fixed in 0.100.39 and verified (Nov 10, 2026)</span></dd>
+</dl>
+<h3>Environment</h3><ul><li>Build: 0.100.38, commit <code>56f0853</code></li><li>Environment: live site, plain address with no extra settings</li><li>PC: Windows, GeForce GTX 1050 Ti, Brave (Chrome 157) and Google Chrome 156</li><li>Phone: Android (the same freeze)</li><li>Maps tried: Crossed (small) on Easy and on Nightmare</li></ul>
+<h3>Preconditions</h3><ul><li>The game has loaded and the main menu's background battle is moving.</li></ul>
+<h3>Steps to reproduce</h3><ol><li>Open the live game on its plain address (no <code>?debug</code> or other settings).</li><li>Press Play vs AI.</li><li>Pick Crossed and any difficulty, then Start battle.</li><li>Watch the board for 10 seconds.</li><li>Open the performance overlay and note the FPS.</li><li>Repeat in a second browser, then on a phone.</li></ol>
+<h3>Expected result</h3><p>The battle starts: cannons fire and can be aimed.</p>
+<h3>Actual result</h3><p>The board shows one frame and never moves. The cannons can't be aimed. The page buttons, Faye's tips and emotes still work, so the game looks alive. No error appears. The main menu's background battle also stops when Play vs AI is pressed.</p>
+<h3>Reproduction rate</h3><p>Every battle I started (2 of 2 browsers on PC, and on my phone).</p>
+<h3>Evidence</h3>
+<p>The performance line I copied from each browser:</p>
+<ul class="attach"><li><code>(Brave) build 56f0853 | Crossed (small, easy) | FPS 0.0 | frame - | logic 11.3/11.3 ms | render 7.50/7.50 ms | 6 cannons, 0 shots</code></li><li><code>(Chrome) build 56f0853 | Crossed (small, nightmare) | FPS 0.0 | frame - | logic - ms | render - ms | 6 cannons, 0 shots | ANGLE (NVIDIA GeForce GTX 1050 Ti)</code></li><li>Screenshots of the frozen board and the stopped menu battle.</li></ul>
+<h3>Notes</h3><ul><li>The coding agent's own test runs played normally, so I asked for a test on the plain address &ldquo;to match 1:1&rdquo; with what players get.</li><li>Cause, as found by the coding agent: a frame cap setting was set to 0, which Phaser 3 accepted but Phaser 4 turns into an invalid number, so the game loop silently stopped. Debug runs never switched that cap on, which is why every test and check missed it.</li><li>Fix: the cap never uses 0, debug runs keep the real cap, and a new test runs the engine's own step with the values the game uses.</li><li>Process change: checks now also play the plain address, not only debug runs.</li></ul>
+<h3>Status / verification</h3><p><strong>Closed: fixed and verified (Nov 10, 2026)</strong></p>
+<table class="stack"><thead><tr><th scope="col">Fix</th><th scope="col">My retest</th></tr></thead><tbody>
+<tr><td data-label="Fix">0.100.39 (no 0 frame cap; debug keeps the real cap)</td><td data-label="My retest">Retested on the plain address: battles run, cannons fire and can be aimed. Verified about an hour after the report. Closed.</td></tr>
+</tbody></table>
+</section>
 <hr />
 <section class="report" id="bug-1">
 <p class="kicker">Bug report 1 &middot; <span class="label">Retrospective write-up of a real bug, now fixed</span></p>

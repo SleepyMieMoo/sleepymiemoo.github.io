@@ -8,11 +8,11 @@
 <meta name="theme-color" content="#0e1626" media="(prefers-color-scheme: dark)">
 <script>(function(d){d.classList.add('js');var t,f,r,k,n=navigator,c=n.connection,m=function(q){return!!(window.matchMedia&&matchMedia(q).matches)};try{t=localStorage.getItem('theme');f=localStorage.getItem('fx');r=localStorage.getItem('reduceMotion');k=localStorage.getItem('touches')}catch(e){}if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(f!=='full'&&f!=='lite'&&f!=='off'){f=(m('(max-width:600px)')||(n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(c&&c.saveData))?'lite':'full';d.setAttribute('data-fx-auto',f)}d.setAttribute('data-fx',f);d.setAttribute('data-touches',k==='0'?'off':'on');d.setAttribute('data-motion',r==='1'||(r!=='0'&&m('(prefers-reduced-motion: reduce)'))?'reduce':'ok')})(document.documentElement)</script>
 <title>Cannon Capture | SleepyMie</title>
-<meta name="description" content="Cannon Capture, a browser strategy game SleepyMie worked on as producer and tester, also steering its direction: design calls, playtesting every change, and retesting before anything counted as verified.">
+<meta name="description" content="Cannon Capture, a browser strategy game SleepyMie produces and tests: 556 tracked issues, 524 verified after playtesting, on PC and a budget phone, from 0.7.5 to 0.100.118.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SleepyMie">
 <meta property="og:title" content="Cannon Capture">
-<meta property="og:description" content="Cannon Capture, a browser strategy game SleepyMie worked on as producer and tester, also steering its direction: design calls, playtesting every change, and retesting before anything counted as verified.">
+<meta property="og:description" content="Cannon Capture, a browser strategy game SleepyMie produces and tests: 556 tracked issues, 524 verified after playtesting, on PC and a budget phone, from 0.7.5 to 0.100.118.">
 <meta property="og:url" content="https://sleepymiemoo.github.io/cannon-capture.html">
 <meta property="og:image" content="https://sleepymiemoo.github.io/images/og-cannon-capture.png">
 <meta property="og:image:type" content="image/png">
@@ -40,44 +40,89 @@
 <main class="wrap">
 <article class="cs cannon">
 <h1>Cannon Capture: producing and testing a browser game</h1>
-<p><strong>In short:</strong> a browser strategy game I worked on as producer and tester. I also steered the game's direction. Gameu, an AI teammate, wrote the code, and I made the design calls and playtested every change.</p>
-<div class="btns"><a class="btn primary" href="https://cannon-capture.pages.dev/" target="_blank" rel="noopener">Play Cannon Capture in your browser</a></div>
-<p class="note">Web only for now. It can't be launched inside Discord yet.</p>
+<p class="dateline">Updated November 23, 2026</p>
+<p><strong>In short:</strong> a browser strategy game I've worked on as producer and tester since October 7, 2026. I set the direction, make the design calls and playtest every change. AI coding agents write the code. In about seven weeks it went from its first version to 0.100.118, and nothing was marked verified until I had played it myself.</p>
+<ul class="stats" aria-label="Cannon Capture in numbers">
+<li><strong>556</strong><span>tracked GitHub issues</span></li>
+<li><strong>524</strong><span>marked verified after playtesting</span></li>
+<li><strong>572</strong><span>merged changes</span></li>
+<li><strong>0.100.118</strong><span>current version (0.7.5 in October)</span></li>
+</ul>
+<div class="btns"><a class="btn primary" href="https://cannoncapture.com/" target="_blank" rel="noopener">Play Cannon Capture in your browser</a></div>
+<p class="note">Works on PC and phone browsers. Numbers are from the game's GitHub repository on November 23, 2026.</p>
 <h2>The game</h2>
 <p>Cannon Capture is a browser strategy game. It started as a memory of a small, niche Y8 game I loved, where you shoot and capture. That one was way simpler, so I followed my heart on what felt fun, and a few playtesters agreed.</p>
 <p>Cannons fire on their own, and you capture the other side's cannons by overpowering them.</p>
 <ul>
-<li>Matches against four AI bots, from Easy to Impossible</li>
-<li>Online player vs player</li>
-<li>Puzzle maps</li>
+<li>Six AI bots with their own personalities and chatter, from Easiest to Nightmare</li>
+<li>Online player vs player, free-for-all and 2v2 rooms</li>
+<li>Puzzle maps and a map editor for making and sharing your own boards</li>
+<li>Tower types from Sniper and Machine gun to Railgun, plus Booster, Hexer and a guided Missile</li>
 <li>Obstacles like portals, breakable walls and one-way glass</li>
+<li>Lit battles, a night mode and a Share a clip button</li>
 </ul>
 <p>It uses the ChocoNeko look, but none of ChocoNeko's characters or story.</p>
 <figure class="shot">
 <img data-shot="crossfire" src="images/cannon/crossfire-1280.webp" srcset="images/cannon/crossfire-640.webp 640w, images/cannon/crossfire-1280.webp 1280w" sizes="(min-width: 860px) 760px, calc(100vw - 40px)" width="1280" height="800" loading="lazy" decoding="async" alt="The Crossfire map in Cannon Capture. Yellow cannons on the left fire at neutral grey cannons in the middle, with red cannons on the right.">
-<figcaption>The Crossfire map.</figcaption>
+<figcaption>The Crossfire map (screenshot from an earlier version).</figcaption>
 </figure>
 <h2>My part: producer and tester</h2>
-<p>Gameu, an AI teammate, wrote the code. My part was the direction, the design calls and the testing:</p>
+<p>AI coding agents write the code and run the automated tests. My part is the direction, the design calls and the testing:</p>
 <ul>
-<li><strong>Direction and design calls.</strong> I set the direction and made the design calls. For example, I decided the sniper's balance, and I turned down walls that move or regenerate because they felt unfair.</li>
-<li><strong>Playtesting.</strong> I playtested every change.</li>
-<li><strong>Verifying.</strong> Every change was a GitHub issue, and it was only marked &ldquo;verified&rdquo; after I retested it myself.</li>
+<li><strong>Direction and design calls.</strong> For example, I decided the sniper's balance, and I turned down walls that move or regenerate because they felt unfair. When I tuned how the bots aim, I set the numbers: Rivet aims perfectly, while Pip, Faye and Astrea fix a miss in about 1, 3 and 4.5 seconds. The tutorial keeps the old aim, so its lessons stay balanced.</li>
+<li><strong>Playtesting.</strong> I play every change on PC and on my budget Android phone, and I bring in what other playtesters report.</li>
+<li><strong>Verifying.</strong> Every change is a GitHub issue. I only mark it &ldquo;verified&rdquo; after I've played it on the live game, and then it's closed.</li>
+<li><strong>Release calls.</strong> Risky changes, like the bots' thinking, go to a beta site first. I play the beta before I say yes to the live game.</li>
 </ul>
 <figure class="shot">
 <img data-shot="warp-works" src="images/cannon/warp-works-1280.webp" srcset="images/cannon/warp-works-640.webp 640w, images/cannon/warp-works-1280.webp 1024w" sizes="(min-width: 860px) 760px, calc(100vw - 40px)" width="1024" height="576" loading="lazy" decoding="async" alt="The Warp Works map, set up against Pip on Normal: three yellow cannons on the left, three red cannons on the right and four neutral grey cannons in the middle, with swirling portals and brick walls between them.">
-<figcaption>Warp Works, a regular map with portals and brick walls.</figcaption>
+<figcaption>Warp Works, a regular map with portals and brick walls (earlier version).</figcaption>
 </figure>
+<h2>How I test it: five real examples</h2>
+<div class="case">
+<h3>1. A freeze that only real players could see</h3>
+<p><strong>What I noticed:</strong> after a big engine upgrade (0.100.38), every battle froze on its first frame for me, on PC and on my phone. The menu buttons still worked, so nothing looked broken, but the cannons never moved. The agent's test runs played fine.</p>
+<p><strong>What I did:</strong> I reproduced it in two browsers, Brave and Chrome, and sent the in-game performance line from each: build, map, difficulty, <code>FPS 0.0</code>, browser and graphics card. Then I asked for a test on the plain game address, with no extra settings, &ldquo;to match 1:1&rdquo; with what players get.</p>
+<p><strong>Outcome:</strong> that was the key. The agent's runs used a debug setting that turned off the exact frame cap that had broken. It was fixed in 0.100.39 about an hour after the report, and I verified it. Since then, every check also plays the plain address. <a href="qa-samples.html#bug-cc">Full bug report</a></p>
+</div>
+<div class="case">
+<h3>2. Shots you couldn't see online</h3>
+<p><strong>What I noticed:</strong> playtesters said shots in online matches were just silhouettes. I joined a room and confirmed it, and noticed the two sides saw it differently: on my end there was no lighting at all, and on the other end no bullet image.</p>
+<p><strong>Outcome:</strong> the cause was a shot staying hidden &ldquo;inside the barrel&rdquo; because online views didn't know how far it had flown. Fixed in 0.100.109 within the hour, and I verified it in a room before closing.</p>
+</div>
+<div class="case">
+<h3>3. Testing on the phone players actually have</h3>
+<p>My test phone is a budget Redmi 14C. I connect it over USB so the agents can time the game on a real device, because a fast PC hides problems that a phone's graphics chip shows. For the new night mode I asked for it to be timed on the phone <em>first</em>. It held 58&ndash;60 fps before it shipped.</p>
+</div>
+<div class="case">
+<h3>4. Following up after &ldquo;it works&rdquo;</h3>
+<p>The new tower bar (0.100.91) worked, but in my own playtest I found three things that made it worse to use: dragging to aim over the bar stopped the aim, tapping one tower after another made the board zoom back and forth (dizzying), and pausing during slow motion left the slow effect hanging after Resume. Each one became its own issue, and all three were fixed and verified the same day (0.100.93 and 0.100.94).</p>
+</div>
+<div class="case">
+<h3>5. Checking that a visual upgrade didn't hurt readability</h3>
+<p>New lighting made battles look much better, but in a Gold vs Pip match (both gold) I found dark towers were hard to read, and machine-gun bullets glowed so much they looked like normal shots. I wrote down which towers and which match, and the fix (0.100.118) gives the enemy's light its own ring colour, a soft patch under each tower and a dimmer machine-gun glow.</p>
+</div>
+<h2>Tools I asked for</h2>
+<p>When I couldn't test something properly, I asked for a tool that made it testable:</p>
+<ul>
+<li><strong>A bot sandbox.</strong> Custom maps with infinite health and a capture % I set per tower, so I can trigger a bot's behaviour on purpose instead of waiting for it.</li>
+<li><strong>A bot reasoning log</strong> I can copy and read, to see <em>why</em> a bot made a move.</li>
+<li><strong>A checklist and the exact test maps</strong> from the agent, so my playtest and theirs compare 1:1.</li>
+<li><strong>A chat history</strong> for the bots' chatter, for players and for debugging timing.</li>
+<li><strong>Play stats</strong> that filter out my own and the agents' visits, so the numbers show real players.</li>
+</ul>
+<h2>How a change ships</h2>
+<p>Issue &rarr; branch &rarr; pull request &rarr; automated tests &rarr; deploy &rarr; 19 automated live checks against the real server &rarr; my playtest &rarr; verified &rarr; closed. The agents run the automated parts. The playtest and the &ldquo;verified&rdquo; are mine.</p>
 <h2>Where it got to</h2>
-<p>It reached 0.7.5 in two days, with music, visual effects, accessibility settings, win badges and smoother online play.</p>
-<p>The habit I'd keep from this: a change only counts as done after I've retested it.</p>
+<p>It reached 0.7.5 in two days, with music, visual effects, accessibility settings, win badges and smoother online play. Seven weeks later it's at 0.100.118, with free-for-all and 2v2, a map editor, six bots, lighting, night mode and clip sharing.</p>
+<p>The habit I'd keep from this: a change only counts as done after I've retested it, on the same address and the same kind of device players use.</p>
 <figure class="shot">
 <img data-shot="settings" src="images/cannon/settings-1280.webp" srcset="images/cannon/settings-640.webp 640w, images/cannon/settings-1280.webp 1280w" sizes="(min-width: 860px) 760px, calc(100vw - 40px)" width="1280" height="760" loading="lazy" decoding="async" alt="The in-battle Settings panel, showing sound and music options, Effects set to High, Low or Off, and Reduce motion set to Auto, On or Off.">
-<figcaption>The in-battle Settings, with Reduce motion and Effects options.</figcaption>
+<figcaption>The in-battle Settings, with Reduce motion and Effects options (earlier version).</figcaption>
 </figure>
 <figure class="shot">
 <img data-shot="win-vex" src="images/cannon/win-vex-1280.webp" srcset="images/cannon/win-vex-640.webp 640w, images/cannon/win-vex-1280.webp 1024w" sizes="(min-width: 860px) 760px, calc(100vw - 40px)" width="1024" height="576" loading="lazy" decoding="async" alt="The Cannon Capture win screen on the Warp Works map. It reads All cannons captured, lists the opponent as Vex on Impossible, and shows the badge line New badge! Beat Vex (Impossible).">
-<figcaption>The win screen, showing the badge for beating Vex on Impossible.</figcaption>
+<figcaption>The win screen, showing the badge for beating Vex on Impossible (earlier version).</figcaption>
 </figure>
 <a class="btn ghost back" href="index.html#work">&larr; Back to portfolio</a>
 </article>
