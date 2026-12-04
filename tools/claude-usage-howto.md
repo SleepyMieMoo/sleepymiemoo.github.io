@@ -13,7 +13,7 @@ python tools/claude_usage.py --check
 This writes `data/claude-usage.json` (counts only: no prompt text, paths or session names) and prints a summary. By default it counts whole days up to yesterday. Useful options:
 
 - `--until 2026-12-04`: stop at another day.
-- `--project <working folder>`: whose transcripts count. Repeat it for more than one. The default is `~/cannon-capture-game`.
+- `--project <working folder>`: whose transcripts count, along with the folders inside it (the worktrees sessions make, like `cc-fix` or `.claude/worktrees/x`). Repeat it for more than one. The default is `~/cannon-capture-game`.
 - `--examples <file outside the repo>`: write candidate example prompts that passed the privacy filter, to pick from by hand. The page's examples are written into `claude-code.html` and only change when I edit them.
 
 The script reads one line at a time and takes about 10 seconds, so it's fine on this PC.
@@ -39,7 +39,7 @@ Because the job pushes to `main` from elsewhere, pull before editing here, and d
 
 ## What counts
 
-- **Prompt:** a message I typed or a button I pressed (`turnOrigin` `human`), minus compaction summaries and text the app adds. Tasks one session hands to another count as `tasks`, not prompts. Forked sessions repeat their parent's messages, so prompts are deduplicated by message id.
+- **Prompt:** a message I typed or a button I pressed (`turnOrigin` `human`), minus compaction summaries and text the app adds. The app can put a note (`<system-reminder>`) in front of a typed message or a task, so those notes are skipped before the message is classified. Tasks one session hands to another count as `tasks`, not prompts. Forked sessions repeat their parent's messages, so prompts are deduplicated by message id.
 - **Step:** one API response. A response is spread over several transcript lines that share `message.id`, so usage is counted once per id (tool calls once per tool-use id).
 - **A prompt's cost and steps:** everything from that prompt to my next one in the same session, helper agents included.
 - **API price:** list prices in `PRICES` (checked December 5, 2026). Cache writes at 1.25x input (5-minute cache) or 2x (1-hour cache, which Claude Code mostly uses). I'm on the Max plan, so this is an equivalent, not a bill.

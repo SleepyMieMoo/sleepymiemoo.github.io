@@ -66,6 +66,9 @@ TASK_PREFIXES = ("Task (from the session", "Background (from the session")
 BLOCK_RE = re.compile(
     r"<(artifact-view-context|pasted_content|system-reminder|artifact-content[\w-]*)\b[^>]*?(/>|>.*?</\1>)",
     re.S)
+# The app can put notes ("Linked sessions now ...") in front of a typed message or
+# a task, so prefixes are checked after these.
+LEAD_RE = re.compile(r"^(?:\s*<system-reminder>.*?</system-reminder>)+\s*", re.S)
 IMAGE_RE = re.compile(r"\[Image[^\]]*\]")
 WORD_RE = re.compile(r"[^\W_]+(?:'[^\W_]+)?")
 
@@ -338,11 +341,12 @@ def scan(project_dirs, until, keep_text=False):
                 origin = d.get("turnOrigin")
                 uid = d.get("uuid")
                 ts = d.get("timestamp")
-                if not ts or not raw:
+                head = LEAD_RE.sub("", raw)
+                if not ts or not head:
                     continue
-                if raw.startswith(TASK_PREFIXES):
+                if head.startswith(TASK_PREFIXES):
                     kind = "task"
-                elif origin in ("human", None) and not raw.startswith(SKIP_PREFIXES):
+                elif origin in ("human", None) and not head.startswith(SKIP_PREFIXES):
                     kind = "prompt"
                 else:
                     continue  # app or session text: the current turn goes on
@@ -629,7 +633,7 @@ def publish(data_text, through):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--project", action="append", help="a working folder whose transcripts count (repeatable)")
+    ap.add_argument("--project", action="append", help="a working folder whose transcripts count, with the folders inside it (repeatable)")
     ap.add_argument("--until", help="last day to count, YYYY-MM-DD (default: yesterday, so every day is complete)")
     ap.add_argument("--check", action="store_true", help="print a summary")
     ap.add_argument("--examples", metavar="FILE", help="write privacy-filtered candidate example prompts to FILE")
@@ -640,10 +644,15 @@ def main():
     until = dt.date.fromisoformat(a.until) if a.until else dt.date.today() - dt.timedelta(days=1)
     dirs = []
     for p in a.project or DEFAULT_PROJECTS:
-        d = os.path.join(PROJECTS_DIR, project_folder(p))
-        if not os.path.isdir(d):
-            raise SystemExit(f"No transcripts for {p} (looked in {d})")
-        dirs.append(d)
+        # The folder itself plus every folder inside it, like the worktrees
+        # sessions make (C--a-b gets C--a-b-cc-fix and C--a-b-repo--claude-worktrees-x).
+        name = project_folder(p).lower()
+        found = sorted(os.path.join(PROJECTS_DIR, n) for n in os.listdir(PROJECTS_DIR)
+                       if (n.lower() == name or n.lower().startswith(name + "-"))
+                       and os.path.isdir(os.path.join(PROJECTS_DIR, n)))
+        if not found:
+            raise SystemExit(f"No transcripts for {p} (looked in {PROJECTS_DIR} for {project_folder(p)})")
+        dirs.extend(d for d in found if d not in dirs)
     # The text stays in memory only, for the go-ahead list and --examples.
     turns, days, tools, limits, sessions = scan(dirs, until, keep_text=True)
     data = build(turns, days, tools, limits, sessions, until)
