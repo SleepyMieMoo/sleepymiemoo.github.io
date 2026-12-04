@@ -553,6 +553,7 @@ main a:not([class]):not(.chips a):hover,main a:not([class]):not(.chips a):focus-
 .usage th{background:var(--tint);color:var(--strong);font-weight:600}
 .usage td{font-variant-numeric:tabular-nums}
 .usage tbody tr:last-child td{border-bottom:0}
+.usage table.limits td:nth-child(n+2){white-space:nowrap}
 @media(max-width:640px){
   .usage table.stack,.usage table.stack tbody,.usage table.stack tr,.usage table.stack td{display:block;width:100%}
   .usage .table-scroll:has(table.stack){border:0;background:none;overflow:visible}

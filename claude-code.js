@@ -109,13 +109,13 @@
       var tri = null;
       if (o.markLabel) {
         tri = el('li');
-        tri.appendChild(el('span', { class: 'tri', 'aria-hidden': 'true' }, '▲'));
+        tri.appendChild(el('span', { class: 'tri', 'aria-hidden': 'true' }, '▼'));
         tri.appendChild(document.createTextNode(o.markLabel));
       }
       box.appendChild(legend(o.series, tri));
     } else if (o.markLabel) {
       var only = el('ul', { class: 'legend' }), li = el('li');
-      li.appendChild(el('span', { class: 'tri', 'aria-hidden': 'true' }, '▲'));
+      li.appendChild(el('span', { class: 'tri', 'aria-hidden': 'true' }, '▼'));
       li.appendChild(document.createTextNode(o.markLabel));
       only.appendChild(li);
       box.appendChild(only);
@@ -139,7 +139,11 @@
     function tipRows(i) {
       var rows = [];
       if (o.series.length > 1) {
-        o.series.forEach(function (s) { rows.push([s.cls, o.fmt(s.values[i] || 0), s.name]); });
+        var none = o.fmt(0);
+        o.series.forEach(function (s) {
+          var v = o.fmt(s.values[i] || 0);
+          if (v !== none) rows.push([s.cls, v, s.name]);   // leave out series that round to nothing
+        });
         rows.push(['', o.fmt(totals[i]), 'in all']);
       } else {
         rows.push([o.series[0].cls, o.fmt(totals[i]), o.series[0].name]);
@@ -167,7 +171,7 @@
       });
       var marks = o.marks ? o.marks(i) : null;
       (marks || []).forEach(function (m) {
-        tip.appendChild(el('p', { class: 'warn' }, '▲ ' + m));
+        tip.appendChild(el('p', { class: 'warn' }, '▼ ' + m));
         said.push(m);
       });
       tip.removeAttribute('hidden');
@@ -454,7 +458,7 @@
     var lbox = slot('limits');
     lbox.textContent = '';
     var lwrap = el('div', { class: 'table-scroll', tabindex: '0', role: 'region', 'aria-label': 'Limits I hit' });
-    var lt = el('table', { class: 'stack limits' });
+    var lt = el('table', { class: 'limits' });   // three short columns fit a phone, so no stacking
     var lh = ['Date', 'Time', 'Limit'];
     var lth = el('thead'), ltr = el('tr');
     lh.forEach(function (h) { ltr.appendChild(el('th', { scope: 'col' }, h)); });
