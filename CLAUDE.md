@@ -22,11 +22,14 @@ Plain hand-written HTML, CSS and JavaScript. No build step, no framework, no pac
 | `about-me.html` | Who SleepyMie is, How I work, quotes from AI teammates |
 | `cannon-capture.html` | Cannon Capture: numbers, five real testing examples, tools asked for, how a change ships |
 | `qa-samples.html` | Written QA samples: bug reports, test plan, API test report, fix verification log |
+| `claude-code.html`, `claude-code.js` | How I use Claude Code: usage charts drawn from `data/claude-usage.json`, plus hand-picked example prompts |
+| `data/claude-usage.json` | Made by `tools/claude_usage.py` from the owner's Claude Code transcripts; a weekly job on the owner's PC pushes it to `main` (see `tools/claude-usage-howto.md`) |
 | `case-study-1.html`, `case-study-2.html` | ChocoNeko case studies |
 | `styles.css` | All styles. Blueberry light and Blueberry Night dark themes as CSS custom properties |
 | `theme.js`, `settings.js`, `menu.js`, `micro.js`, `fx.js` | Theme button, Site settings panel, phone menu, micro-interactions, night-sky effects (`fx.js` is on the home page and the portfolio only) |
 | `images/` | Link-preview images (1200x630 PNG) and Cannon Capture screenshots (`images/cannon/<name>-640.webp` and `-1280.webp`) |
 | `tools/check_site.py` | The site check (see Checks) |
+| `tools/claude_usage.py`, `tools/*weekly*.ps1` | The Claude Code usage counter and its weekly job (`tools/claude-usage-howto.md`) |
 
 ### Copied on every page: change one, change them all
 - The inline `<script>` at the top of `<head>` (applies theme, effects, touches and reduce motion before first paint). Keep it byte-identical everywhere.

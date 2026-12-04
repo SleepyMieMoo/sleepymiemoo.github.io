@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#e0eefc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1626" media="(prefers-color-scheme: dark)">
+<script>(function(d){d.classList.add('js');var t,f,r,k,n=navigator,c=n.connection,m=function(q){return!!(window.matchMedia&&matchMedia(q).matches)};try{t=localStorage.getItem('theme');f=localStorage.getItem('fx');r=localStorage.getItem('reduceMotion');k=localStorage.getItem('touches')}catch(e){}if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(f!=='full'&&f!=='lite'&&f!=='off'){f=(m('(max-width:600px)')||(n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(c&&c.saveData))?'lite':'full';d.setAttribute('data-fx-auto',f)}d.setAttribute('data-fx',f);d.setAttribute('data-touches',k==='0'?'off':'on');d.setAttribute('data-motion',r==='1'||(r!=='0'&&m('(prefers-reduced-motion: reduce)'))?'reduce':'ok')})(document.documentElement)</script>
+<title>How I use Claude Code | SleepyMie</title>
+<meta name="description" content="How SleepyMie directs Claude Code, the AI coding agent behind Cannon Capture: prompts, sessions, models and effort, usage limits and real example prompts, counted from their own transcripts and updated every week.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SleepyMie">
+<meta property="og:title" content="How I use Claude Code">
+<meta property="og:description" content="How SleepyMie directs Claude Code, the AI coding agent behind Cannon Capture: prompts, sessions, models and effort, usage limits and real example prompts, updated every week.">
+<meta property="og:url" content="https://sleepymiemoo.github.io/claude-code.html">
+<meta property="og:image" content="https://sleepymiemoo.github.io/images/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SleepyMie, junior QA tester, playtesting ChocoNeko and more. A cat mascot on a starry night-blue background.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script src="theme.js" defer></script>
+<script src="settings.js" defer></script>
+<script src="menu.js" defer></script>
+<script src="micro.js" defer></script>
+<script src="claude-code.js" defer></script>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27V9l6 5h8l6-5v18c0 1-1 2-2 2H8c-1 0-2-1-2-2z" fill="currentColor"/><circle class="logo-face" cx="12.5" cy="19" r="1.6"/><circle class="logo-face" cx="19.5" cy="19" r="1.6"/><path class="logo-mouth" d="M14.5 23q1.5 1.2 3 0" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>SleepyMie</a>
+  <nav aria-label="Main" id="main-nav"><ul><li class="hide-sm"><a href="portfolio.html">Portfolio</a></li><li><a href="portfolio.html#work">Work</a></li><li><a href="qa-samples.html">QA samples</a></li><li><a href="about-me.html">About me</a></li><li><a href="portfolio.html#contact">Contact</a></li></ul></nav>
+  <button type="button" class="theme-toggle" id="theme-toggle" data-mode="system" aria-label="Theme: System. Switch to Light" title="Theme: System" hidden><svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="theme-label">System</span></button>
+  <button type="button" class="settings-toggle" id="settings-toggle" aria-haspopup="dialog" aria-expanded="false" aria-label="Site settings" title="Site settings" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div></header>
+<main class="wrap">
+<article class="cs cannon usage" id="usage">
+<h1>How I use Claude Code</h1>
+<p class="dateline" data-k="dateline">Updated every week</p>
+<p><strong>In short:</strong> Claude Code is the AI coding agent that writes Cannon Capture's code. I set the direction, make the design calls, playtest every change and say when it ships. This page is counted from my own Claude Code transcripts on my PC: every prompt I typed, which model and effort answered it, and how much work each one took. A small script recounts it every week.</p>
+<p class="note">Money figures are what the same tokens would cost at Anthropic's API list prices. I'm on the Max plan, a flat monthly subscription, so I don't pay per token: the dollars are just a way to show size.</p>
+<noscript><p class="note">The numbers and charts on this page need JavaScript.</p></noscript>
+<ul class="stats" aria-label="My Claude Code use in numbers">
+<li><strong data-k="prompts">&hellip;</strong><span>prompts I typed</span></li>
+<li><strong data-k="sessions">&hellip;</strong><span>sessions</span></li>
+<li><strong data-k="days">&hellip;</strong><span data-k="days-label">days with work</span></li>
+<li><strong data-k="steps">&hellip;</strong><span>steps Claude took</span></li>
+<li><strong data-k="words">&hellip;</strong><span>words I typed</span></li>
+<li><strong data-k="images">&hellip;</strong><span>screenshots I shared</span></li>
+<li><strong data-k="tokens">&hellip;</strong><span>tokens read and written</span></li>
+<li><strong data-k="cost">&hellip;</strong><span>API-price equivalent</span></li>
+</ul>
+<p class="note">A <strong>step</strong> is one reply from the model. One prompt often turns into dozens of steps, as Claude reads files, runs commands, edits code and checks its work in a browser.</p>
+
+<h2 id="over-time">Over time</h2>
+<p>How much I used it each day or week. Pick what to show:</p>
+<div class="controls">
+<div class="seg" role="group" aria-label="What to show" data-ctl="metric">
+<button type="button" data-v="prompts" aria-pressed="true">Prompts</button><button type="button" data-v="sessions" aria-pressed="false">Sessions</button><button type="button" data-v="steps" aria-pressed="false">Steps</button><button type="button" data-v="out" aria-pressed="false">Tokens written</button><button type="button" data-v="cost" aria-pressed="false">API price</button>
+</div>
+<div class="seg" role="group" aria-label="Group by" data-ctl="group">
+<button type="button" data-v="day" aria-pressed="true">By day</button><button type="button" data-v="week" aria-pressed="false">By week</button>
+</div>
+</div>
+<div data-chart="time"></div>
+<p class="note" data-k="time-note"></p>
+
+<h2 id="models">Models and effort</h2>
+<p>Claude Code lets me pick the model and how hard it thinks (its <strong>effort</strong>: medium, high or extra high). I've used two models: <strong>Opus 5.5</strong>, and <strong>Fable 5.2</strong>, which is stronger and costs twice as much per token.</p>
+<div data-chart="settings-table"></div>
+<p class="note">Steps and price are averages per prompt, counting everything Claude did until my next prompt. Minutes is the median time from my prompt to Claude's last step. A quick &ldquo;Yes, merge it&rdquo; counts as a prompt too, so the averages mix big asks with small ones.</p>
+<h3>Which setting I used, week by week</h3>
+<div data-chart="settings-weeks"></div>
+<h3>What I settled on</h3>
+<p>After comparing these numbers on December 5, 2026, I settled on a split:</p>
+<ul>
+<li><strong>Opus 5.5, high:</strong> my everyday default, for features, fixes, pull requests, deploys and phone tests.</li>
+<li><strong>Fable 5.2, medium:</strong> visual and design work, like mockups, menu feel, polish and character dialogue.</li>
+<li><strong>Opus 5.5, extra high:</strong> hard problems, like the bots' thinking, frame rate, the server and accounts, and deep reviews.</li>
+<li><strong>Opus 5.5, medium:</strong> quick questions, status checks and one-line tweaks.</li>
+</ul>
+
+<h2 id="limits">Limits I hit</h2>
+<p>The Max plan has a 5-hour limit, a weekly limit and a separate limit for Fable. When one runs out, Claude stops until it resets.</p>
+<p data-k="limits-summary"></p>
+<div data-chart="limits"></div>
+
+<h2 id="asks">What I ask for</h2>
+<p data-k="kinds-intro">The prompts that weren't quick replies, by topic.</p>
+<div data-chart="kinds"></div>
+<p class="note">Rough: matched by keywords in my own words, and one prompt can count under more than one topic.</p>
+
+<h2 id="prompting">How I prompt</h2>
+<p data-k="quick-intro"></p>
+<div data-chart="quick"></div>
+<h3>My most-used replies</h3>
+<ul class="chips replies" data-chart="replies"></ul>
+<p class="note">Many of these are one click: Claude Code ends a task with a short question and buttons, and I press one.</p>
+<h3>Prompt length</h3>
+<p data-k="length-intro"></p>
+<div data-chart="lengths"></div>
+
+<h2 id="when">When I work</h2>
+<p data-k="when-intro">Prompts by hour of the day and day of the week.</p>
+<div data-chart="hours"></div>
+<div data-chart="weekdays"></div>
+
+<h2 id="tools">What Claude does for me</h2>
+<p>Every action Claude took, grouped. Running commands covers tests, builds, deploys and git. Browser use is mostly playing the game to check a change, on PC sizes and phone sizes.</p>
+<div data-chart="tools"></div>
+
+<h2 id="examples">Some real prompts</h2>
+<p>Typed as is, typos and all. I picked these by hand after a filter that leaves out other people's words, links and anything private. Each one shows the setting that answered and the work it led to.</p>
+<div class="case prompt">
+<h3>Asking for a bot sandbox</h3>
+<blockquote><p>no, just dont make him attack if he has no legal moves, it was an unfair map, we shouldnt give it intelligence because player made a one sided game, i think what we should focus on is shielding a bit more, so like
+
+to fully remove the one way wall in test, make add a feature in custom map, to give us infinite health, and if im right, a lot of ai conditions are based off % left to capture on tower, it should have control of that per tower, so we can see if he will trigger our future behaviour, its much more clearer for sandbox right?
+
+good idea right?</p></blockquote>
+<p class="meta">Nov 5, 2026 &middot; Opus 5.5, medium &middot; 3 steps &middot; $0.24</p>
+</div>
+<div class="case prompt">
+<h3>Setting how well each bot aims</h3>
+<blockquote><p>in their acc aiming, could you do rivet having 100% aim acc, while pip corrects in 1 sec, faye in 3 sec, astrea in 6 sec, doesnt have to be exact, but just a rough est, could you apply those changes, and only test their aim acc, not winrates or anything, its just a minor tweak on their aims, meant for players</p></blockquote>
+<p class="meta">Nov 16, 2026 &middot; Opus 5.5, high &middot; 15 steps &middot; $1.20</p>
+</div>
+<div class="case prompt">
+<h3>Asking for a visual review</h3>
+<blockquote><p>With the current addition of the lighting system, if you look at the real state of the game, what do you think can be visually enhanced even more? have a gameplay and explore around the current visuals, and let me know your verdict!</p></blockquote>
+<p class="meta">Nov 18, 2026 &middot; Opus 5.5, high &middot; 63 steps &middot; $2.74</p>
+</div>
+<div class="case prompt">
+<h3>Reporting what I found in a playtest</h3>
+<blockquote><p>found a problem:
+
+* hovering on those elements, cancel doesnt make it like aim, ensure when aiming while those ui is up, is fine, and letting go sets it, just for convenience!
+* this is not an issue but feels confusing and dizzying, when i expand tower, the entire zoom resizes, shouldnt do that since its a floating ui, why its dizzying is when user preses a lot of towers too much, always resizes back and forth</p></blockquote>
+<p class="meta">Nov 19, 2026 &middot; Opus 5.5, high &middot; 26 steps &middot; $4.36</p>
+</div>
+<div class="case prompt">
+<h3>Polishing the end of a battle</h3>
+<blockquote><p>speed up should prolly appear when x1.1 happens! the beams, try giving it a bit more variety in speed, like a parallax feel on smaller lines and faster on bigger lines! the yellow vignette and beams and sped time also slowly ease out if the enemy somehow made a comeback, instead of a snappier resume, the auto finish chip on top can prolly go, the current flow right now feels clean and seamless!</p></blockquote>
+<p class="meta">Dec 2, 2026 &middot; Fable 5.2, medium &middot; 12 steps &middot; $2.52</p>
+</div>
+<div class="case prompt">
+<h3>Handing over my phone for a test</h3>
+<blockquote><p>able to mcp test it? i have the phone connected, just so you can also verify on your own!</p></blockquote>
+<p class="meta">Nov 15, 2026 &middot; Opus 5.5, high &middot; 38 steps &middot; $3.12</p>
+</div>
+<div class="case prompt">
+<h3>Keeping test visits out of the player numbers</h3>
+<blockquote><p>when agents do playtesting via adb and whatnot, if im right, theres a ?[something] suffix to the address so the tracker doesnt count it? i noticed, i feel like when some agents test it, i think theres not a cleaner internal rule about it, and numbers kept getting ticked because of it, making it hard to differentiate players to tests, if theres a way to clean previous tests, thatd be appreciated but the main goal is ensure nothing done by agent ticks the visitor count during agent and dev (me) tests</p></blockquote>
+<p class="meta">Dec 3, 2026 &middot; Opus 5.5, extra high &middot; 82 steps &middot; $7.11</p>
+</div>
+<div class="case prompt">
+<h3>Asking for a design review</h3>
+<blockquote><p>Could you review the current progression of how xp is obtained, currently, i have no idea if players will find it balanced, or what people find fun in level progressing, so we can perhaps put some incentives or wow factors proven in games that make it another layer of engagement, since personally myself, i dont care about levels being 300 400, while some prolly do care grinding for the love of the game, i dont know myself of what itd be since it cant be like bonus attributes, which is the common usage of it</p></blockquote>
+<p class="meta">Dec 3, 2026 &middot; Opus 5.5, extra high &middot; 21 steps &middot; $1.69</p>
+</div>
+<div class="case prompt">
+<h3>Saying yes to a release</h3>
+<blockquote><p>ive played the beta, it seems ready for main!</p></blockquote>
+<p class="meta">Nov 10, 2026 &middot; Opus 5.5, high &middot; 8 steps &middot; $1.36</p>
+</div>
+<div class="case prompt">
+<h3>Early days: asking how the agent works best</h3>
+<blockquote><p>i am curious, does it give you value, if you make your own context? to make lookup easier or not at all? especially to new session of agents once your context goes even higher</p></blockquote>
+<p class="meta">Nov 5, 2026 &middot; Opus 5.5, medium &middot; 1 step &middot; $0.07</p>
+</div>
+
+<h2 id="how-made">How this page is made</h2>
+<ul>
+<li><strong>Where the numbers come from:</strong> Claude Code saves every session on my PC as a transcript. A script reads them one line at a time and keeps only counts: no prompt text, file names or session names leave my PC.</li>
+<li><strong>What counts as a prompt:</strong> a message I typed (or a button I pressed). Messages the app or another Claude session wrote, like &ldquo;a background job finished&rdquo;, don't count. A session can also hand a task to a new session; those tasks aren't counted as my prompts.</li>
+<li><strong>API price:</strong> each step's tokens at the list price per million tokens: Opus 5.5 $4 in and $20 out, Fable 5.2 $8 in and $40 out, $0.20 for tokens read from the cache, and cache writes at 1.25 times the input price (2 times for the 1-hour cache).</li>
+<li><strong>Times:</strong> my local time, <span data-k="tz">UTC+8</span>. Only whole days are counted, up to the day before each update.</li>
+<li><strong>Updates:</strong> a scheduled job on my PC reruns the script once a week and publishes just the new numbers. The example prompts above were picked by me once and don't change on their own.</li>
+<li><strong>The script:</strong> <a href="https://github.com/SleepyMieMoo/sleepymiemoo.github.io/blob/main/tools/claude_usage.py" target="_blank" rel="noopener">tools/claude_usage.py</a> in this site's repository.</li>
+</ul>
+<p>Want to see the game all this went into? <a href="cannon-capture.html">How I produce and test Cannon Capture</a>.</p>
+<a class="btn ghost back" href="portfolio.html#work">&larr; Back to portfolio</a>
+</article>
+</main>
+<footer><div class="wrap footer-row"><span>&copy; 2026 SleepyMie</span><span class="made">Made with <span aria-label="love" role="img">💙</span> and lots of playtesting.</span></div></footer>
+</body>
+</html>
