@@ -1,9 +1,9 @@
 /* Theme: Blueberry (light) and Blueberry Night (dark), from the ChocoNeko UI theme */
 :root{--radius:22px;--max:960px}
-:root,[data-theme='light']{color-scheme:light;--bg:#e0eefc;--card:#f4f9ff;--soft:#c8dcf4;--tint:#ecf6ff;--tint-2:#d2e4f8;--border:#a8bedc;--text:#1c304e;--muted:#4a5e84;--strong:#2c3c80;--accent:#4858a8;--accent-hover:#36448a;--on-accent:#ffffff;--pop:#6f86d6;--ok-bg:#dcf1e3;--ok-text:#1f5a36;--danger-bg:#ffe0da;--danger-text:#a83026;--header-bg:rgba(224,238,252,.92);--shadow:rgba(28,48,78,.06);--logo:#4858a8;--logo-face:#f4f9ff;--blob-a:#9cc0f4;--blob-b:#b7b4f2;--blob-c:#bfe4ff;--shadow-lift:rgba(28,48,78,.14);--spark:#6f86d6;--halo:#ffffff;--halo-2:rgba(150,190,245,.6);--orb:#2c4180;--cloud:#ffffff;--orbs-vis:hidden;--clouds-vis:visible;--haze-a:#c4d2f6;--haze-b:#bcdcf8;--haze-c:#d2c8f4;--star:#ffffff;--shine:rgba(255,255,255,.22);--shimmer-a:#1c304e;--shimmer-b:#1c304e}
-[data-theme='dark']{color-scheme:dark;--bg:#0e1626;--card:#16223a;--soft:#1f3052;--tint:#1a2844;--tint-2:#223459;--border:#33497a;--text:#e4eeff;--muted:#a6b8d8;--strong:#c6d2ff;--accent:#9fb2ff;--accent-hover:#c2ceff;--on-accent:#0e1626;--pop:#8a9cf0;--ok-bg:#173a29;--ok-text:#a6e3bb;--danger-bg:#3d1d22;--danger-text:#ffb4aa;--header-bg:rgba(14,22,38,.9);--shadow:rgba(0,0,0,.3);--logo:#9fb2ff;--logo-face:#0e1626;--blob-a:#2b4f9c;--blob-b:#3d3b96;--blob-c:#1d5b8f;--shadow-lift:rgba(0,0,0,.45);--spark:#9fb2ff;--halo:#2c4180;--halo-2:rgba(44,65,128,.5);--orb:#25366c;--cloud:#ffffff;--orbs-vis:visible;--clouds-vis:hidden;--haze-a:#3b4fa8;--haze-b:#1e4f94;--haze-c:#4b3c9e;--star:#e8eeff;--shine:rgba(255,255,255,.4);--shimmer-a:#b9c6ff;--shimmer-b:#d4ccff}
+:root,[data-theme='light']{color-scheme:light;--bg:#e0eefc;--card:#f4f9ff;--soft:#c8dcf4;--tint:#ecf6ff;--tint-2:#d2e4f8;--border:#a8bedc;--text:#1c304e;--muted:#4a5e84;--strong:#2c3c80;--accent:#4858a8;--accent-hover:#36448a;--on-accent:#ffffff;--pop:#6f86d6;--ok-bg:#dcf1e3;--ok-text:#1f5a36;--danger-bg:#ffe0da;--danger-text:#a83026;--header-bg:rgba(224,238,252,.92);--shadow:rgba(28,48,78,.06);--logo:#4858a8;--logo-face:#f4f9ff;--blob-a:#9cc0f4;--blob-b:#b7b4f2;--blob-c:#bfe4ff;--shadow-lift:rgba(28,48,78,.14);--spark:#6f86d6;--halo:#ffffff;--halo-2:rgba(150,190,245,.6);--orb:#2c4180;--cloud:#ffffff;--orbs-vis:hidden;--clouds-vis:visible;--haze-a:#c4d2f6;--haze-b:#bcdcf8;--haze-c:#d2c8f4;--star:#ffffff;--shine:rgba(255,255,255,.22);--shimmer-a:#1c304e;--shimmer-b:#1c304e;--moon:#ffffff;--moon-glow:rgba(255,255,255,.8);--firefly:#7d92dc;--cushion:#ffffff;--cushion-shade:#d4e3f7;--vignette:rgba(96,124,190,.22)}
+[data-theme='dark']{color-scheme:dark;--bg:#0e1626;--card:#16223a;--soft:#1f3052;--tint:#1a2844;--tint-2:#223459;--border:#33497a;--text:#e4eeff;--muted:#a6b8d8;--strong:#c6d2ff;--accent:#9fb2ff;--accent-hover:#c2ceff;--on-accent:#0e1626;--pop:#8a9cf0;--ok-bg:#173a29;--ok-text:#a6e3bb;--danger-bg:#3d1d22;--danger-text:#ffb4aa;--header-bg:rgba(14,22,38,.9);--shadow:rgba(0,0,0,.3);--logo:#9fb2ff;--logo-face:#0e1626;--blob-a:#2b4f9c;--blob-b:#3d3b96;--blob-c:#1d5b8f;--shadow-lift:rgba(0,0,0,.45);--spark:#9fb2ff;--halo:#2c4180;--halo-2:rgba(44,65,128,.5);--orb:#25366c;--cloud:#ffffff;--orbs-vis:visible;--clouds-vis:hidden;--haze-a:#3b4fa8;--haze-b:#1e4f94;--haze-c:#4b3c9e;--star:#e8eeff;--shine:rgba(255,255,255,.4);--shimmer-a:#b9c6ff;--shimmer-b:#d4ccff;--moon:#f1eeff;--moon-glow:rgba(170,185,255,.3);--firefly:#ffe2a0;--cushion:#43588f;--cushion-shade:#33467a;--vignette:rgba(2,5,14,.6)}
 @media (prefers-color-scheme: dark){
-  :root:not([data-theme]){color-scheme:dark;--bg:#0e1626;--card:#16223a;--soft:#1f3052;--tint:#1a2844;--tint-2:#223459;--border:#33497a;--text:#e4eeff;--muted:#a6b8d8;--strong:#c6d2ff;--accent:#9fb2ff;--accent-hover:#c2ceff;--on-accent:#0e1626;--pop:#8a9cf0;--ok-bg:#173a29;--ok-text:#a6e3bb;--danger-bg:#3d1d22;--danger-text:#ffb4aa;--header-bg:rgba(14,22,38,.9);--shadow:rgba(0,0,0,.3);--logo:#9fb2ff;--logo-face:#0e1626;--blob-a:#2b4f9c;--blob-b:#3d3b96;--blob-c:#1d5b8f;--shadow-lift:rgba(0,0,0,.45);--spark:#9fb2ff;--halo:#2c4180;--halo-2:rgba(44,65,128,.5);--orb:#25366c;--cloud:#ffffff;--orbs-vis:visible;--clouds-vis:hidden;--haze-a:#3b4fa8;--haze-b:#1e4f94;--haze-c:#4b3c9e;--star:#e8eeff;--shine:rgba(255,255,255,.4);--shimmer-a:#b9c6ff;--shimmer-b:#d4ccff}
+  :root:not([data-theme]){color-scheme:dark;--bg:#0e1626;--card:#16223a;--soft:#1f3052;--tint:#1a2844;--tint-2:#223459;--border:#33497a;--text:#e4eeff;--muted:#a6b8d8;--strong:#c6d2ff;--accent:#9fb2ff;--accent-hover:#c2ceff;--on-accent:#0e1626;--pop:#8a9cf0;--ok-bg:#173a29;--ok-text:#a6e3bb;--danger-bg:#3d1d22;--danger-text:#ffb4aa;--header-bg:rgba(14,22,38,.9);--shadow:rgba(0,0,0,.3);--logo:#9fb2ff;--logo-face:#0e1626;--blob-a:#2b4f9c;--blob-b:#3d3b96;--blob-c:#1d5b8f;--shadow-lift:rgba(0,0,0,.45);--spark:#9fb2ff;--halo:#2c4180;--halo-2:rgba(44,65,128,.5);--orb:#25366c;--cloud:#ffffff;--orbs-vis:visible;--clouds-vis:hidden;--haze-a:#3b4fa8;--haze-b:#1e4f94;--haze-c:#4b3c9e;--star:#e8eeff;--shine:rgba(255,255,255,.4);--shimmer-a:#b9c6ff;--shimmer-b:#d4ccff;--moon:#f1eeff;--moon-glow:rgba(170,185,255,.3);--firefly:#ffe2a0;--cushion:#43588f;--cushion-shade:#33467a;--vignette:rgba(2,5,14,.6)}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -429,12 +429,10 @@ main a:not([class]):not(.chips a):hover,main a:not([class]):not(.chips a):focus-
    Petting the cat (micro.js hop) opens its eyes for a moment. The z's are off under Effects Off and Reduce motion. */
 .chill main{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 170px);min-height:calc(100svh - 170px)}
 .hero.home{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 0 36px}
-.home .mascot{width:176px;height:176px;margin:0 0 2px}
+.home .mascot{width:176px;height:176px;margin:0 0 12px}
 .home .mascot-cat{width:134px;height:134px;animation:snooze 5s ease-in-out infinite}
 .home .mascot-cat .face{transform:none!important}
-.home .mascot-shadow{animation:none;opacity:.75}
 .home .mascot.hop .mascot-cat{animation:snooze 5s ease-in-out infinite,hop .6s cubic-bezier(.3,.7,.4,1)}
-.home .mascot.hop .mascot-shadow{animation:shadow-hop .6s cubic-bezier(.3,.7,.4,1)}
 @keyframes snooze{0%,100%{transform:scale(1)}50%{transform:scale(1.035,1.02)}}
 .mascot-cat .eyes-shut{fill:none;stroke:var(--logo-face);stroke-width:1.4;stroke-linecap:round;opacity:0}
 .home .mascot-cat .eyes{opacity:0;animation:none}
@@ -455,9 +453,49 @@ main a:not([class]):not(.chips a):hover,main a:not([class]):not(.chips a):focus-
 .home .now-title span{font-size:15px;letter-spacing:0}
 @media(max-width:760px){
   .hero.home{padding:16px 0 32px}
-  .home .mascot{order:0;width:150px;height:150px;margin:0}
+  .home .mascot{order:0;width:150px;height:150px;margin:0 0 8px}
   .home .mascot-cat{width:112px;height:112px}
-  .home .mascot-shadow{width:58px;height:9px;bottom:8px}
   .zzz{right:-14px;transform:scale(.82);transform-origin:0 100%}
   .home .lately{margin-top:30px}
+}
+/* Sleepy mood (index.html): a moon, shooting stars, fireflies, a cloud bed for the cat, and a soft vignette.
+   Transforms and opacity only. Lite: three fireflies and a still moon glow. Off: everything still, no shooting stars.
+   Reduce motion: everything still (the global rule), shooting stars stay hidden at opacity 0. */
+.chill::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 80% 75% at 50% 36%,transparent 50%,var(--vignette))}
+.dreams{position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none}
+.moon{position:absolute;top:92px;left:min(calc(50% + 290px),calc(100% - 96px));width:44px;height:44px;border-radius:50%;box-shadow:inset -11px 7px 0 0 var(--moon);transform:rotate(-12deg)}
+.moon::before{content:"";position:absolute;inset:-34px;border-radius:50%;background:radial-gradient(circle,var(--moon-glow),transparent 62%);animation:moon-glow 9s ease-in-out infinite}
+@keyframes moon-glow{0%,100%{opacity:.65}50%{opacity:1}}
+.shoot{position:absolute;width:110px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--star));opacity:0;visibility:var(--orbs-vis);animation:shoot var(--d) linear var(--dl) infinite}
+.sh1{--d:17s;--dl:5s;--r:18deg;top:70px;left:10%}
+.sh2{--d:29s;--dl:16s;--r:26deg;top:150px;left:56%}
+@keyframes shoot{0%{transform:rotate(var(--r)) translateX(0);opacity:0}1%{opacity:1}5%,100%{transform:rotate(var(--r)) translateX(300px);opacity:0}}
+.fireflies{position:absolute;z-index:-1;left:0;right:0;top:0;height:300px;pointer-events:none}
+.fireflies i{position:absolute;left:var(--x);top:var(--y);width:5px;height:5px;margin:-2px;border-radius:50%;background:var(--firefly);box-shadow:0 0 7px 2px color-mix(in srgb,var(--firefly) 65%,transparent);opacity:.35;animation:ff-drift var(--d) ease-in-out var(--dl) infinite alternate,ff-glow var(--g) ease-in-out var(--dl) infinite}
+.f1{--x:27%;--y:46px;--d:11s;--g:4.2s;--dl:-2s;--dx:22px;--dy:-16px}
+.f2{--x:71%;--y:74px;--d:13s;--g:5.1s;--dl:-5s;--dx:-18px;--dy:14px}
+.f3{--x:19%;--y:176px;--d:12s;--g:3.8s;--dl:-1s;--dx:16px;--dy:-20px}
+.f4{--x:81%;--y:196px;--d:14s;--g:4.7s;--dl:-7s;--dx:-20px;--dy:-12px}
+.f5{--x:36%;--y:262px;--d:10s;--g:5.6s;--dl:-3s;--dx:18px;--dy:12px}
+.f6{--x:62%;--y:16px;--d:15s;--g:4.4s;--dl:-9s;--dx:-14px;--dy:18px}
+.f7{--x:89%;--y:118px;--d:12.5s;--g:3.6s;--dl:-4s;--dx:-16px;--dy:-14px}
+@keyframes ff-drift{0%{transform:translate(0,0)}50%{transform:translate(var(--dx),var(--dy))}100%{transform:translate(calc(var(--dx)*-.6),calc(var(--dy)*.5))}}
+@keyframes ff-glow{0%,100%{opacity:.12}50%{opacity:.9}}
+.cushion{position:absolute;z-index:0;left:0;right:0;bottom:-10px;width:168px;height:56px;margin:0 auto;transform-origin:50% 100%;overflow:visible;filter:drop-shadow(0 5px 7px var(--shadow-lift))}
+.cushion-top{fill:var(--cushion)}
+.cushion-shade{fill:var(--cushion-shade)}
+.home .mascot-cat{z-index:1}
+.home .mascot::before{animation-duration:5s}
+.home .mascot.hop .cushion{animation:squish .6s cubic-bezier(.3,.7,.4,1)}
+@keyframes squish{0%,48%,100%{transform:scale(1)}18%{transform:scale(1.04,.93)}78%{transform:scale(1.07,.88)}}
+[data-fx='lite'] .fireflies i:nth-child(n+4){display:none}
+[data-fx='lite'] .moon::before{animation:none;opacity:.85}
+[data-fx='off'] .fireflies i,[data-fx='off'] .moon::before{animation:none}
+[data-fx='off'] .shoot{display:none}
+@media(max-width:760px){
+  .moon{top:96px;left:auto;right:8%;width:34px;height:34px;box-shadow:inset -8px 5px 0 0 var(--moon)}
+  .moon::before{inset:-26px}
+  .fireflies{height:240px}
+  .cushion{width:140px;height:47px;bottom:-6px}
+  .sh2{display:none}
 }
