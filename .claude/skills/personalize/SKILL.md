@@ -9,7 +9,7 @@ Read `CLAUDE.md` first, especially **Writing voice** and **Truth rules**. Person
 
 ## 1. See what's there
 
-Read `about-me.html` and the hero, "Right now" card and About section of `index.html`. Note what already says who SleepyMie is, and what's missing.
+Read `about-me.html`, the home page `index.html` (the quiet hello and "Lately" card), and the hero, "Right now" card and About section of `portfolio.html`. Note what already says who SleepyMie is, and what's missing.
 
 ## 2. Pick a focus with the owner
 
@@ -35,9 +35,9 @@ Before using any detail that identifies them or where they are (real name, age, 
 
 ## 5. Put it on the page
 
-- Prefer `about-me.html` for longer personal parts; keep the home page short (the hero lead, the "Right now" card, the games chips).
+- Prefer `about-me.html` for longer personal parts; keep the home page short and calm (the hello line, the "Lately" card) and the portfolio hero short (the lead, the "Right now" card, the games chips).
 - Reuse the site's building blocks and theme variables (see `CLAUDE.md`). A new section on About me is a `section` with an `h2` inside `article.cs.about`. Images the owner provides go in `images/` as WebP with alt text they approve.
-- If the home page or About me summary changes, update that page's meta description and `og:description` to match.
+- If the home page, portfolio or About me summary changes, update that page's meta description and `og:description` to match.
 
 ## 6. Check, preview, hand over
 

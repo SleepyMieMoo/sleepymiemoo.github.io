@@ -425,3 +425,39 @@ main a:not([class]):not(.chips a):hover,main a:not([class]):not(.chips a):focus-
 .cannon .case{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:12px;padding:14px 18px 2px;margin:0 0 12px}
 .cannon .case h3{font-size:1.05rem;margin:0 0 8px;color:var(--strong)}
 .cannon code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--tint);color:var(--strong);padding:1px 5px;border-radius:5px}
+/* Chill home (index.html): a sleeping cat under the same sky, a hello, and doors to the rest of the site.
+   Petting the cat (micro.js hop) opens its eyes for a moment. The z's are off under Effects Off and Reduce motion. */
+.chill main{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 170px);min-height:calc(100svh - 170px)}
+.hero.home{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 0 36px}
+.home .mascot{width:176px;height:176px;margin:0 0 2px}
+.home .mascot-cat{width:134px;height:134px;animation:snooze 5s ease-in-out infinite}
+.home .mascot-cat .face{transform:none!important}
+.home .mascot-shadow{animation:none;opacity:.75}
+.home .mascot.hop .mascot-cat{animation:snooze 5s ease-in-out infinite,hop .6s cubic-bezier(.3,.7,.4,1)}
+.home .mascot.hop .mascot-shadow{animation:shadow-hop .6s cubic-bezier(.3,.7,.4,1)}
+@keyframes snooze{0%,100%{transform:scale(1)}50%{transform:scale(1.035,1.02)}}
+.mascot-cat .eyes-shut{fill:none;stroke:var(--logo-face);stroke-width:1.4;stroke-linecap:round;opacity:0}
+.home .mascot-cat .eyes{opacity:0;animation:none}
+.home .mascot-cat .eyes-shut{opacity:1}
+.home .mascot.hop .mascot-cat .eyes{opacity:1;animation:blink-now .34s ease .2s}
+.home .mascot.hop .mascot-cat .eyes-shut{opacity:0}
+.zzz{position:absolute;top:2px;right:-16px;width:56px;height:64px;pointer-events:none;color:var(--strong);font-weight:700;line-height:1}
+.zzz i{position:absolute;font-style:normal;opacity:.75;animation:zz 4.8s ease-in-out infinite both}
+.zzz i:nth-child(1){left:0;bottom:0;font-size:14px}
+.zzz i:nth-child(2){left:15px;bottom:19px;font-size:18px;animation-delay:.8s}
+.zzz i:nth-child(3){left:32px;bottom:40px;font-size:23px;animation-delay:1.6s}
+@keyframes zz{0%,100%{opacity:0;transform:translate(0,4px)}20%,60%{opacity:.85;transform:translate(0,0)}85%{opacity:0;transform:translate(3px,-8px)}}
+[data-fx='off'] .zzz i{animation:none}
+.home h1{margin:0 auto 12px}
+.home p.lead{margin:0 auto 26px}
+.home .btns{justify-content:center}
+.home .lately{max-width:380px;margin:28px auto 0;text-align:left}
+.home .now-title span{font-size:15px;letter-spacing:0}
+@media(max-width:760px){
+  .hero.home{padding:16px 0 32px}
+  .home .mascot{order:0;width:150px;height:150px;margin:0}
+  .home .mascot-cat{width:112px;height:112px}
+  .home .mascot-shadow{width:58px;height:9px;bottom:8px}
+  .zzz{right:-14px;transform:scale(.82);transform-origin:0 100%}
+  .home .lately{margin-top:30px}
+}

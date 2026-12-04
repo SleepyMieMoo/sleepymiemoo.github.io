@@ -17,24 +17,25 @@ Plain hand-written HTML, CSS and JavaScript. No build step, no framework, no pac
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | Home: hero with the "Right now" card, About, Work cards, How I test, Contact |
+| `index.html` | Home: a quiet hello. The sleeping cat, a short line, doors to the portfolio, About me and Contact, and a small "Lately" card |
+| `portfolio.html` | Portfolio: hero with the "Right now" card, About, Work cards, How I test, Contact |
 | `about-me.html` | Who SleepyMie is, How I work, quotes from AI teammates |
 | `cannon-capture.html` | Cannon Capture: numbers, five real testing examples, tools asked for, how a change ships |
 | `qa-samples.html` | Written QA samples: bug reports, test plan, API test report, fix verification log |
 | `case-study-1.html`, `case-study-2.html` | ChocoNeko case studies |
 | `styles.css` | All styles. Blueberry light and Blueberry Night dark themes as CSS custom properties |
-| `theme.js`, `settings.js`, `menu.js`, `micro.js`, `fx.js` | Theme button, Site settings panel, phone menu, micro-interactions, night-sky effects (`fx.js` is on the home page only) |
+| `theme.js`, `settings.js`, `menu.js`, `micro.js`, `fx.js` | Theme button, Site settings panel, phone menu, micro-interactions, night-sky effects (`fx.js` is on the home page and the portfolio only) |
 | `images/` | Link-preview images (1200x630 PNG) and Cannon Capture screenshots (`images/cannon/<name>-640.webp` and `-1280.webp`) |
 | `tools/check_site.py` | The site check (see Checks) |
 
 ### Copied on every page: change one, change them all
 - The inline `<script>` at the top of `<head>` (applies theme, effects, touches and reduce motion before first paint). Keep it byte-identical everywhere.
-- The header: brand, nav, theme, settings and menu buttons. The home nav uses `#about`-style anchors and has the extra "How I test" item; other pages link to `index.html#...` and mark themselves with `aria-current="page"`.
+- The header: brand, nav, theme, settings and menu buttons. The brand links to `index.html` (the home page uses `#top`). The portfolio nav uses `#work`-style anchors and has the extra "How I test" item; other pages link to `portfolio.html#...`. Each page marks its own nav item with `aria-current="page"` (the home page has none).
 - The footer.
 - The meta block: `<title>Page | SleepyMie</title>`, description, `og:*` tags with an `og:url` that matches the page, `og:image`, `twitter:card`.
 
 ### Page building blocks (reuse these, don't invent new ones)
-- Article pages: `<article class="cs ...">`, ending with the `btn ghost back` link to `index.html#work`.
+- Article pages: `<article class="cs ...">`, ending with the `btn ghost back` link to `portfolio.html#work`.
 - QA samples: `section.report` with a `p.kicker` + `span.label`, `dl.fields`, `span.status` for outcomes, `span.ph` for `[placeholders]`, `ul.attach` for evidence. Each new sample also gets an entry in the `ul.toc` list at the top.
 - Tables: `table.stack` with a `data-label` on every `<td>` so they stack on phones. Wide tables go in `div.table-scroll` with the scroll hint.
 - Cannon Capture: `ul.stats`, `div.case` for each testing example, `figure.shot` for screenshots.
@@ -79,7 +80,8 @@ Read a page or two before writing. The site sounds like SleepyMie:
 
 ### Numbers live in several places: update them together
 When Cannon Capture numbers or the version change, update every one and the date they were taken:
-- `index.html`: the "Right now" card, the About paragraph ("over 500 changes", "Since October"), the Cannon Capture Work card (issues, verified, version range, weeks), the QA samples Work card if a new sample was added.
+- `index.html`: the "Testing" line in the "Lately" card, if what SleepyMie is testing changes.
+- `portfolio.html`: the "Right now" card, the About paragraph ("over 500 changes", "Since October"), the Cannon Capture Work card (issues, verified, version range, weeks), the QA samples Work card if a new sample was added.
 - `cannon-capture.html`: the "Updated ..." dateline, the "In short" paragraph, `ul.stats`, the "Numbers are from ... on <date>" note, and "Where it got to".
 - `qa-samples.html`: the intro paragraphs and the "New:" entry in the table of contents.
 - The `<meta name="description">` and `og:description` of any page whose summary changed.

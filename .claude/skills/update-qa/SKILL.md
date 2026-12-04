@@ -31,7 +31,7 @@ From the verified list, shortlist 3 to 6 candidates that show QA skill best. Goo
 ## 3. Check with the owner before writing
 
 Show a short summary: the new numbers next to the old ones, and the shortlist (one line each, with the issue link). Then ask, using AskUserQuestion where the answer is a choice:
-- Which stories to feature, and where: a new example on `cannon-capture.html`, a full bug report in `qa-samples.html`, a line on the home page, or not at all.
+- Which stories to feature, and where: a new example on `cannon-capture.html`, a full bug report in `qa-samples.html`, a line on the portfolio page, or not at all.
 - Whether a new example replaces one of the current five or is added (if added, the "five real examples" heading changes).
 - What only they know: what they noticed first, what it felt like as a player, which device or browser, what a playtester said.
 
@@ -44,7 +44,7 @@ Ideas for expanding the QA samples, when the owner has the real material: a Cann
 - Update every number in the **Numbers live in several places** list together, with the new date and version. Keep phrases like "in seven weeks" true (recount weeks from October 7, 2026, or reword).
 - New examples follow the existing `div.case` pattern: **What I noticed**, **What I did**, **Outcome**, with build numbers and a link to the full report if there is one.
 - New bug reports follow the CC-929 report in `qa-samples.html`: `section.report` with an id, kicker and label, `dl.fields` (ID, date found, reported by, severity, priority, component, status), environment, preconditions, steps, expected, actual, reproduction rate, evidence, notes, and a `table.stack` of fixes and retests. Add it to the `ul.toc` and update the intro paragraph that names the newest sample.
-- Update the home page's "Right now" card and the QA samples Work card if what's newest has changed.
+- Update the portfolio's "Right now" card and the QA samples Work card if what's newest has changed, and the "Testing" line of the home page's "Lately" card if the game being tested changes.
 - Follow the **Writing voice**: SleepyMie's first person, plain and specific. AI agents wrote the fixes; SleepyMie found, reported, retested and verified.
 
 ## 5. Check, preview, hand over
