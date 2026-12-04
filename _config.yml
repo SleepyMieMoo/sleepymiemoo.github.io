@@ -1,0 +1,6 @@
+# GitHub Pages builds this site with its default Jekyll. The pages are plain HTML;
+# this only keeps the repo's own tooling and notes off the live site.
+exclude:
+  - CLAUDE.md
+  - CLAUDE.local.md
+  - tools

@@ -1,0 +1,98 @@
+# SleepyMie's portfolio site
+
+The personal portfolio of SleepyMie, a junior QA / game tester looking for a remote junior QA or game tester role. Live at https://sleepymiemoo.github.io/. Its job is to get SleepyMie hired, so every change should make the site more truthful, more personal or easier for a hiring manager to read.
+
+The repository is **public** and GitHub Pages publishes `main` as soon as it is pushed. Anything committed can be read by anyone.
+
+## The two kinds of work here
+
+1. **Keeping the QA work current** (`/update-qa`). New numbers, verified fixes, bug reports and test samples from Cannon Capture and ChocoNeko, added from time to time.
+2. **Making it more personal** (`/personalize`). More of who SleepyMie is, in their own words. Personal facts only ever come from the owner.
+
+Smaller edits (a typo, a link, a style tweak) need neither skill: just make them, run the checks and preview.
+
+## How the site is built
+
+Plain hand-written HTML, CSS and JavaScript. No build step, no framework, no package.json. GitHub Pages builds it with its default Jekyll (`_config.yml` only keeps the repo's own tooling off the live site).
+
+| File | What it holds |
+| --- | --- |
+| `index.html` | Home: hero with the "Right now" card, About, Work cards, How I test, Contact |
+| `about-me.html` | Who SleepyMie is, How I work, quotes from AI teammates |
+| `cannon-capture.html` | Cannon Capture: numbers, five real testing examples, tools asked for, how a change ships |
+| `qa-samples.html` | Written QA samples: bug reports, test plan, API test report, fix verification log |
+| `case-study-1.html`, `case-study-2.html` | ChocoNeko case studies |
+| `styles.css` | All styles. Blueberry light and Blueberry Night dark themes as CSS custom properties |
+| `theme.js`, `settings.js`, `menu.js`, `micro.js`, `fx.js` | Theme button, Site settings panel, phone menu, micro-interactions, night-sky effects (`fx.js` is on the home page only) |
+| `images/` | Link-preview images (1200x630 PNG) and Cannon Capture screenshots (`images/cannon/<name>-640.webp` and `-1280.webp`) |
+| `tools/check_site.py` | The site check (see Checks) |
+
+### Copied on every page: change one, change them all
+- The inline `<script>` at the top of `<head>` (applies theme, effects, touches and reduce motion before first paint). Keep it byte-identical everywhere.
+- The header: brand, nav, theme, settings and menu buttons. The home nav uses `#about`-style anchors and has the extra "How I test" item; other pages link to `index.html#...` and mark themselves with `aria-current="page"`.
+- The footer.
+- The meta block: `<title>Page | SleepyMie</title>`, description, `og:*` tags with an `og:url` that matches the page, `og:image`, `twitter:card`.
+
+### Page building blocks (reuse these, don't invent new ones)
+- Article pages: `<article class="cs ...">`, ending with the `btn ghost back` link to `index.html#work`.
+- QA samples: `section.report` with a `p.kicker` + `span.label`, `dl.fields`, `span.status` for outcomes, `span.ph` for `[placeholders]`, `ul.attach` for evidence. Each new sample also gets an entry in the `ul.toc` list at the top.
+- Tables: `table.stack` with a `data-label` on every `<td>` so they stack on phones. Wide tables go in `div.table-scroll` with the scroll hint.
+- Cannon Capture: `ul.stats`, `div.case` for each testing example, `figure.shot` for screenshots.
+- Screenshots: WebP at 640 and 1280 wide with `srcset`, `sizes`, `width`, `height`, `loading="lazy"`, `decoding="async"` and alt text that describes what is on screen.
+- Case study media still to come: `div.media-ph` with `role="img"` and an `aria-label`.
+
+### Styling rules
+- Colours come from the theme's custom properties (`var(--accent)`, `var(--card)` ...). Never hard-code a colour; check both light and dark.
+- Any new animation must switch off under `[data-motion='reduce']` and respect `[data-fx='lite'|'off']`, like the existing ones in `styles.css`.
+- Keep it light. The site is meant to run well on a budget phone, like the games SleepyMie tests.
+- Accessibility is part of the pitch: real alt text, `aria-hidden` on decoration, visible focus, headings in order.
+
+## Writing voice
+
+Read a page or two before writing. The site sounds like SleepyMie:
+- First person, warm and plain. Short sentences, contractions, everyday words. A little playful in personal parts ("Heya!"), factual in QA parts.
+- Specific over general: builds, dates, devices, counts, what was seen. "Every battle froze on its first frame" beats "a critical issue".
+- Explain a technical term the first time, briefly: "a click probe (logging every step of a click)".
+- British spelling: colour, behaviour, optimisation, favourite.
+- In prose, prefer full stops, commas and colons to em dashes.
+- When text talks about SleepyMie in the third person (quotes, captions), it uses they/them.
+- Dates: "Nov 10, 2026" in report fields, "November 23, 2026" in datelines.
+
+## Truth rules (this is a job-hunting site)
+
+- **Never invent anything**: no numbers, dates, builds, devices, quotes, testimonials, employers, titles, skills or personal facts. Every new claim must trace to a GitHub issue, commit, log, or the owner's own words in chat.
+- **AI agents write the code.** SleepyMie sets the direction, makes design calls, playtests, reports, verifies and approves releases. Never say or imply SleepyMie wrote the code.
+- **ChocoNeko** is in development: its places are published but **not publicly launched**. Keep that wording.
+- A detail that isn't known goes in a placeholder, `<span class="ph">[version]</span>`, never a guess.
+- Write-ups made after the fact keep their "Retrospective write-up" label. Quotes from AI teammates are real, attributed and dated.
+- Contact details: only what is already on the site (the kokonutsupport address and the ChocoNeko links). Add no other email, real name, location, age or account unless the owner says so in chat.
+
+## Where QA facts come from
+
+- **Cannon Capture**: GitHub `SleepyMieMoo/cannon-capture`. Every change is an issue; the label `verified` means SleepyMie retested it live, `fixed - needs verify` means it is waiting for that. The live game is https://cannoncapture.com/. Counts the site uses:
+  - tracked issues: `gh api -X GET search/issues -f q="repo:SleepyMieMoo/cannon-capture is:issue" --jq .total_count`
+  - verified: same query plus `label:verified`
+  - merged changes: `repo:SleepyMieMoo/cannon-capture is:pr is:merged`
+  - current version: `gh api repos/SleepyMieMoo/cannon-capture/contents/package.json --jq .content | base64 -d`, the `"version"` line on `main`
+- **ChocoNeko**: QA tracker `SleepyMieMoo/choconeko-qa` (public). The Roblox game is https://www.roblox.com/games/129419556998762/Choco-Neko.
+- **The owner**: anything else (what they felt, what a playtester said, personal details) comes from asking them.
+
+### Numbers live in several places: update them together
+When Cannon Capture numbers or the version change, update every one and the date they were taken:
+- `index.html`: the "Right now" card, the About paragraph ("over 500 changes", "Since October"), the Cannon Capture Work card (issues, verified, version range, weeks), the QA samples Work card if a new sample was added.
+- `cannon-capture.html`: the "Updated ..." dateline, the "In short" paragraph, `ul.stats`, the "Numbers are from ... on <date>" note, and "Where it got to".
+- `qa-samples.html`: the intro paragraphs and the "New:" entry in the table of contents.
+- The `<meta name="description">` and `og:description` of any page whose summary changed.
+
+## Checks and preview
+
+- `python tools/check_site.py` checks every page: local links and `#anchors` resolve, images exist and have alt text, `stack` tables have `data-label`s, the head script and footer match on every page, and each page has its title and link-preview tags. Run it before every commit; it must print `OK`.
+- Preview locally: the `site` server in `.claude/launch.json` (`python -m http.server 8000`, open http://localhost:8000/). Look at the changed pages in light and dark, and at phone width (375px).
+
+## Git and publishing
+
+- Work on a branch, not `main`. Commit messages follow the history: a short summary line ("Update portfolio with Cannon Capture QA work through 0.100.118"), then a few plain lines on what changed per page.
+- **Merging or pushing to `main` publishes the live site.** Only do it when the owner says so in chat, after they've seen the preview.
+- After a publish, the Pages build takes a minute or two. Check https://sleepymiemoo.github.io/ shows the change.
+
+Machine-specific notes (local paths, this PC's limits) live in `CLAUDE.local.md`, which is not committed.
