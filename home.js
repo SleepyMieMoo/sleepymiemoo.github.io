@@ -35,8 +35,10 @@
     track.scrollTo({left:slides[i].offsetLeft,behavior:how||smooth()});
     show(i,dir);
   }
-  thumbs.forEach(function(t,i){t.addEventListener('click',function(){
+  thumbs.forEach(function(t,i){t.addEventListener('click',function(e){
     if(i===cur||Date.now()-swiped<350)return;
+    /* A short screen may need to scroll down to reach the strip. Start the new scene at the top. */
+    if(window.scrollY>0 && e.detail)window.scrollTo({top:0,behavior:smooth()});
     var d=((i-cur)%n+n)%n;go(i,d>n/2?-1:1);
   })});
   track.closest('.worlds').addEventListener('keydown',function(e){
@@ -154,7 +156,7 @@
         n=((mins-1080)%1440+1440)%1440/720,slide=document.getElementById('sleepy');
     if(moon&&slide&&n<=1){
       var r=moon.offsetWidth/2||30,pad=16,sy=scrollY,sl=slide.getBoundingClientRect().left,
-          cat=box('.w-sleepy .mascot'),text=box('#hi,.w-sleepy .btn,.w-sleepy .ph,.w-hint'),strip=box('.w-thumbs'),
+          cat=box('.w-sleepy .mascot'),text=box('#hi,.w-intro,.w-sleepy .btn,.w-sleepy .ph,.w-hint'),strip=box('.w-thumbs'),
           parts=[cat,text,strip].filter(Boolean),
           L=Math.min.apply(null,parts.map(function(p){return p.l}))-sl-r-pad,
           R=Math.max.apply(null,parts.map(function(p){return p.r}))-sl+r+pad,
@@ -213,7 +215,7 @@
     function sync(){sw.setAttribute('aria-checked',on()?'true':'false')}
     sw.addEventListener('click',function(){try{if(on())localStorage.setItem(KEY,'0');else localStorage.removeItem(KEY)}catch(e){}sync();render()});
     var reset=panel.querySelector('.sp-reset');
-    if(reset)reset.addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){}sync();render()});
+    if(reset)reset.addEventListener('click',function(e){try{localStorage.removeItem(KEY)}catch(e){}sync();render()});
     sync();
   });
 })();

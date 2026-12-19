@@ -64,11 +64,17 @@
 </ul>
 <p>It uses the ChocoNeko look, but none of ChocoNeko's characters or story.</p>
 <figure class="shot">
+<div class="annotated">
 <img data-shot="crossfire" src="images/cannon/crossfire-1280.webp" srcset="images/cannon/crossfire-640.webp 640w, images/cannon/crossfire-1280.webp 1280w" sizes="(min-width: 860px) 760px, calc(100vw - 40px)" width="1280" height="800" loading="lazy" decoding="async" alt="The Crossfire map in Cannon Capture. Yellow cannons on the left fire at neutral grey cannons in the middle, with red cannons on the right.">
-<figcaption>The Crossfire map (screenshot from an earlier version).</figcaption>
+<span aria-hidden="true">1</span><span aria-hidden="true">2</span><span aria-hidden="true">3</span>
+</div>
+<figcaption>Reading a battle &middot; Crossfire, earlier build</figcaption>
+<ol class="shot-key">
+<li>Yellow cannon firing</li><li>Shot in flight</li><li>Neutral target</li>
+</ol>
 </figure>
 <h2>My part: producer and tester</h2>
-<p>AI coding agents write the code and run the automated tests. My part is the direction, the design calls and the testing:</p>
+<p>I decide how the game plays, test each change and give the go-ahead to ship. AI coding agents write the code and run the automated tests.</p>
 <ul>
 <li><strong>Direction and design calls.</strong> For example, I decided the sniper's balance, and I turned down walls that move or regenerate because they felt unfair. When I tuned how the bots aim, I set the numbers: Rivet aims perfectly, while Pip, Faye and Astrea fix a miss in about 1, 3 and 4.5 seconds. The tutorial keeps the old aim, so its lessons stay balanced.</li>
 <li><strong>Playtesting.</strong> I play every change on PC and on my budget Android phone, and I bring in what other playtesters report.</li>
@@ -79,6 +85,17 @@
 <img data-shot="warp-works" src="images/cannon/warp-works-1280.webp" srcset="images/cannon/warp-works-640.webp 640w, images/cannon/warp-works-1280.webp 1024w" sizes="(min-width: 860px) 760px, calc(100vw - 40px)" width="1024" height="576" loading="lazy" decoding="async" alt="The Warp Works map, set up against Pip on Normal: three yellow cannons on the left, three red cannons on the right and four neutral grey cannons in the middle, with swirling portals and brick walls between them.">
 <figcaption>Warp Works, a regular map with portals and brick walls (earlier version).</figcaption>
 </figure>
+<h2>Watch a battle</h2>
+<div class="clips">
+<figure class="shot">
+<video controls playsinline preload="none" width="960" height="540" poster="images/cannon/void-gate-poster.webp" aria-label="Void Gate gameplay" aria-describedby="gate-note" src="videos/void-gate.mp4"></video>
+<figcaption id="gate-note"><strong>Void Gate &middot; 8 seconds</strong> Watch the left side. The pink cannons go dark one by one as they&rsquo;re captured.</figcaption>
+</figure>
+<figure class="shot">
+<video controls playsinline preload="none" width="960" height="540" poster="images/cannon/sandbox-poster.webp" aria-label="Sandbox gameplay" aria-describedby="sandbox-note" src="videos/sandbox.mp4"></video>
+<figcaption id="sandbox-note"><strong>Sandbox &middot; 5 seconds</strong> A ring of rainbow cannons fires towards the centre. Follow a single colour to see the shots travel.</figcaption>
+</figure>
+</div>
 <h2>How I test it: five real examples</h2>
 <div class="case">
 <h3>1. A freeze that only real players could see</h3>

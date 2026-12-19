@@ -76,7 +76,7 @@
           <h2 class="now-title"><span class="now-dot" aria-hidden="true"></span>Right now</h2>
           <ul>
             <li><span class="emo" aria-hidden="true">🎮</span><span><strong>Testing:</strong> <a href="cannon-capture.html">Cannon Capture</a> on PC and a budget phone</span></li>
-            <li><span class="emo" aria-hidden="true">✅</span><span><strong>Just finished:</strong> <a href="cannon-capture.html">524 verified changes</a> and a <a href="qa-samples.html#bug-cc">new bug report sample</a></span></li>
+            <li><span class="emo" aria-hidden="true">✅</span><span><strong>My work:</strong> <a href="cannon-capture.html">524 verified changes</a> and a <a href="qa-samples.html#bug-cc">freeze I caught on the live site</a></span></li>
             <li><span class="emo" aria-hidden="true">🔎</span><span><strong>Looking for:</strong> a remote junior QA / game tester role</span></li>
           </ul>
         </div>
@@ -86,7 +86,8 @@
 
   <section id="about">
     <h2>About</h2>
-    <p>I've finished school and have spent about a year building and testing games. On my Roblox game, ChocoNeko, AI agents write and fix the code. I set the direction, playtest in Studio and in the live game (the published version, not yet publicly launched), report what's wrong, and approve changes. Since October most of my time has gone into Cannon Capture, a browser game where I've playtested and verified over 500 changes on PC and on a budget Android phone.</p>
+    <p>I've finished school and spent about a year making and testing games. I lead ChocoNeko, a Roblox game that&rsquo;s published but not publicly launched yet. I check bugs in Studio and in the published game, then decide when a fix is ready.</p>
+    <p>Since October I&rsquo;ve verified over 500 changes in Cannon Capture on PC and a budget Android phone. I make the design calls and playtest each change. AI agents write and fix the code for both games.</p>
     <div class="inspire">
       <p class="inspire-title"><span aria-hidden="true">✨</span> Games that inspire me</p>
       <ul class="chips games" aria-label="Games that inspire me">
@@ -102,10 +103,23 @@
 
   <section id="work">
     <h2>Work</h2>
+    <div class="card highlight">
+      <div>
+        <p class="meta">Cannon Capture &middot; Bug CC-929</p>
+        <h3>The buttons worked. The battle froze.</h3>
+        <p>I got the same freeze in two browsers and on my phone. The agent&rsquo;s tests passed, so I asked for a run on the exact address players use. That exposed a frame cap the debug tests skipped.</p>
+        <a class="btn primary" href="qa-samples.html#bug-cc">Read my bug report</a>
+      </div>
+      <div class="retest">
+        <p><strong>0.100.38 &middot; Before</strong>0 FPS, 6 cannons, 0 shots</p>
+        <p><strong>0.100.39 &middot; My retest</strong>I could aim again and the cannons fired. I verified the fix on the live site.</p>
+      </div>
+    </div>
     <div class="grid two">
       <div class="card">
+        <img class="project-shot" src="images/choco/kitchen.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Cats at tables in an early build of ChocoNeko Cooking.">
         <h3>ChocoNeko</h3>
-        <p class="meta">Roblox game &middot; leading it since April 2026 (about 6 months)</p>
+        <p class="meta">Roblox game &middot; leading it since April 2026</p>
         <p>A Roblox game in development, with four published places that aren't publicly launched yet. I work alongside an artist, a writer and a world builder.</p>
         <ul class="chips" aria-label="Published places">
           <li>Hub</li><li>Incrediblox</li><li>Cooking</li><li>TD Survival (on a break)</li>
@@ -113,9 +127,10 @@
         <a class="btn" href="https://www.roblox.com/games/129419556998762/Choco-Neko" target="_blank" rel="noopener">View on Roblox (in development)</a>
       </div>
       <div class="card">
+        <img class="project-shot" src="images/cannon/void-gate-poster.webp" width="640" height="360" loading="lazy" decoding="async" alt="Pink and purple cannons exchanging fire across Void Gate.">
         <h3>Cannon Capture</h3>
         <p class="meta">Browser strategy game &middot; producer and tester since October 2026</p>
-        <p>A browser strategy game based on a game I played as a kid. Cannons fire on their own, and you capture the other side's by overpowering them. AI agents write the code; I set the direction and playtest every change. 556 tracked issues, 524 verified after my playtest, from 0.7.5 to 0.100.118 in seven weeks.</p>
+        <p>I produce and test this strategy game, inspired by a game I played as a kid. In seven weeks I verified 524 of 556 tracked issues by playtesting builds 0.7.5 through 0.100.118.</p>
         <div class="btns">
           <a class="btn primary" href="cannon-capture.html">Read how I test it</a>
           <a class="btn" href="https://cannoncapture.com/" target="_blank" rel="noopener">Play in your browser</a>
@@ -136,7 +151,7 @@
       <div class="card">
         <h3>QA samples: bug reports, a test plan, an API test report and a fix log</h3>
         <p class="meta">Written test documentation &middot; Cannon Capture and ChocoNeko</p>
-        <p>New: a full bug report for a Cannon Capture freeze that only showed on the live site. Also two ChocoNeko bug reports in a standard format, written up after the fact from real bugs that are now fixed, a short regression test plan for the HUD and chat day/night recolour, my first API test report (Roblox's public game APIs, tested in Postman), and a short log of real fixes I verified.</p>
+        <p>See my reports from both games, a regression plan for day and night colours, my first Postman API test and a log of fixes I checked.</p>
         <a class="btn primary" href="qa-samples.html">Read the QA samples</a>
       </div>
     </div>

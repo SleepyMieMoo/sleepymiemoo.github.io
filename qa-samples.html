@@ -41,10 +41,11 @@
 <main class="wrap">
 <article class="cs qa">
 <h1>QA writing samples</h1>
-<p>These are writing samples to show how I write bug reports, test plans, test reports and fix verification notes. The two bug reports are retrospective write-ups of real bugs from ChocoNeko, my Roblox game, that have since been fixed. At the time I reported them in plain messages to the AI coding agents that write the code, so I've rewritten them here in a standard format. The test plan is a sample plan for a real change. The API test report is from my first real test run in Postman, on Roblox's public game APIs for ChocoNeko. The fix verification log covers three real fixes from Oct 7, 2026, which I playtested and verified. Where I don't have an exact detail, such as the build version, I've left a placeholder in <span class="ph">[brackets]</span>.</p>
-<p>The newest sample, from November 2026, is a bug report from <a href="cannon-capture.html">Cannon Capture</a>, my browser game. It has the build, browsers, devices and in-game numbers I sent at the time, so it needs no placeholders.</p>
+<p>Every battle in <a href="cannon-capture.html">Cannon Capture</a> froze for me, even though the automated checks passed. I compared two browsers and a phone, then asked for a test on the same address players use.</p>
+<p>The Cannon Capture report includes my original build, device and performance details. I rewrote two older ChocoNeko reports from messages I sent to the coding agents. Missing details are in <span class="ph">[brackets]</span>.</p>
+
 <ul class="toc">
-<li><a href="#bug-cc">New: Cannon Capture bug report: every battle freezes after an engine upgrade</a></li>
+<li><a href="#bug-cc">Cannon Capture &middot; The freeze that passed the automated checks</a></li>
 <li><a href="#bug-1">Bug report 1: Phone and Backpack open, then close</a></li>
 <li><a href="#bug-2">Bug report 2: Free cam takes about 5 seconds to open</a></li>
 <li><a href="#test-plan">Test plan: HUD and chat day/night recolour</a></li>
@@ -225,7 +226,7 @@
 <section class="report" id="fix-verification">
 <p class="kicker">Fix verification log &middot; <span class="label">Real fixes, checked before I called them done</span></p>
 <h2>Verification log: three Incrediblox and Settings fixes (Oct 7, 2026)</h2>
-<p>A short log of three real fixes on ChocoNeko from Oct 7, 2026. The beat bounce issue came from code review, and my AI teammates found and fixed the Settings slider issue. AI agents wrote the code. My part, for all three, was playtesting the fixes and verifying them. The details come from that day's change notes and our QA tracker.</p>
+<p>I playtested and verified these three ChocoNeko fixes on Oct 7, 2026. The details come from that day&rsquo;s change notes and our QA tracker. Code review caught the beat bounce issue. My AI teammates found and fixed the Settings slider issue and wrote the code for all three fixes.</p>
 <h3>How I handle a fix</h3>
 <ol><li><strong>Spot the issue</strong> while playtesting.</li><li><strong>Report it clearly:</strong> what happens, where, and how to see it.</li><li><strong>Playtest the fix</strong> once the agents have made it.</li><li><strong>Verify before publishing</strong>, so nothing goes out untested.</li></ol>
 <p>In this log, my part was the last two steps.</p>

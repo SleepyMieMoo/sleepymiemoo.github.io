@@ -68,12 +68,13 @@ window.siteThemeAuto={mode:'clock',label:'Clock',pick:function(){try{if(localSto
               <svg class="cushion" viewBox="0 0 120 40" aria-hidden="true" focusable="false"><path class="cushion-top" d="M14 34C4 34 2 22 12 20 12 10 26 8 32 14 36 4 54 2 60 12 66 2 84 4 88 14 94 8 108 10 108 20 118 22 116 34 106 34Z"/><path class="cushion-shade" d="M14 34C8 34 5 30 7 27 30 32 90 32 113 27 115 30 112 34 106 34Z"/></svg>
             </div>
             <h1 id="hi" class="w-hello"><span class="w-greet" data-greet><span class="w-heya">Heya!</span> Come on&nbsp;in.</span></h1>
+            <p class="w-intro">I&rsquo;m <strong>SleepyMie</strong>, a game tester who loves finding the little things that break games.</p>
             <div class="btns">
               <a class="btn primary" href="portfolio.html">My QA work <span aria-hidden="true">&rarr;</span></a>
               <a class="btn ghost" href="about-me.html">About me</a>
               <a class="btn ghost" href="portfolio.html#contact">Say hi</a>
             </div>
-            <p class="w-hint">Swipe, or tap a picture below, to visit my <span class="nw">worlds <span class="go" aria-hidden="true">&rarr;</span></span></p>
+            <p class="w-hint">Swipe or tap a world below <span class="go" aria-hidden="true">&rarr;</span></p>
           </div>
         </div>
       </article>
@@ -81,20 +82,34 @@ window.siteThemeAuto={mode:'clock',label:'Clock',pick:function(){try{if(localSto
       <article class="world" id="cannon-capture" data-world="cannon" data-name="Cannon Capture" role="group" aria-roledescription="slide" aria-label="Cannon Capture, 2 of 3">
         <div class="wrap">
           <div class="w-split">
-            <figure class="w-shot">
+            <figure class="w-shot battlefield">
+              <div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <img src="images/cannon/crossfire-640.webp" srcset="images/cannon/crossfire-640.webp 640w, images/cannon/crossfire-1280.webp 1280w" sizes="(min-width: 820px) 480px, calc(100vw - 40px)" width="1280" height="800" loading="lazy" decoding="async" alt="The Crossfire map in Cannon Capture. Yellow cannons on the left fire at neutral grey cannons in the middle, with red cannons on the right.">
+              <svg class="volleys" viewBox="0 0 640 400" aria-hidden="true" focusable="false">
+                <g class="gold">
+                  <circle class="halo" cx="85" cy="247" r="19"/>
+                  <circle class="halo" cx="80" cy="130" r="19"/>
+                  <circle class="round" cx="104" cy="251" r="3"/>
+                  <circle class="round" cx="99" cy="129" r="3"/>
+                </g>
+                <g class="rose">
+                  <circle class="halo" cx="554" cy="114" r="19"/>
+                  <circle class="halo" cx="554" cy="247" r="19"/>
+                  <circle class="round" cx="535" cy="250" r="3"/>
+                  <circle class="round" cx="535" cy="115" r="3"/>
+                </g>
+              </svg>
             </figure>
             <div class="w-card">
               <p class="w-kicker">My web game</p>
               <h2>Cannon Capture</h2>
-              <p>A browser strategy game I produce and playtest. Cannons fire on their own, and you capture the other side&rsquo;s cannons by overpowering them.</p>
+              <p>I produce and test this strategy game. Aim your cannons and capture the other side.</p>
               <ul class="w-chips">
-                <li>Plays in your browser</li>
                 <li>Six AI bots</li>
-                <li>Tested on PC and a budget phone</li>
+                <li>PC &amp; budget Android</li>
               </ul>
               <div class="btns">
-                <a class="btn primary" href="https://cannoncapture.com/" target="_blank" rel="noopener">Play in your browser</a>
+                <a class="btn primary" href="https://cannoncapture.com/" target="_blank" rel="noopener">Play now</a>
                 <a class="btn ghost" href="cannon-capture.html">How I test it</a>
               </div>
             </div>
@@ -105,19 +120,31 @@ window.siteThemeAuto={mode:'clock',label:'Clock',pick:function(){try{if(localSto
       <article class="world" id="choconeko" data-world="choco" data-name="ChocoNeko" role="group" aria-roledescription="slide" aria-label="ChocoNeko, 3 of 3">
         <div class="wrap">
           <div class="w-split">
-            <div class="w-logo" aria-hidden="true">
-              <svg viewBox="0 0 64 64" focusable="false"><path d="M10 26 L14 6 L28 18 Z" fill="#6C442A" stroke="#442A1A" stroke-width="2" stroke-linejoin="round"/><path d="M54 26 L50 6 L36 18 Z" fill="#6C442A" stroke="#442A1A" stroke-width="2" stroke-linejoin="round"/><path d="M14 22 L16 12 L23 18 Z" fill="#F3E8D6"/><path d="M50 22 L48 12 L41 18 Z" fill="#F3E8D6"/><rect x="8" y="16" width="48" height="42" rx="20" fill="#5C3A24" stroke="#442A1A" stroke-width="2"/><ellipse cx="24" cy="36" rx="3.5" ry="4.5" fill="#FFF4E6"/><ellipse cx="40" cy="36" rx="3.5" ry="4.5" fill="#FFF4E6"/><path d="M29 44 Q32 47 35 44" fill="none" stroke="#FFF4E6" stroke-width="2.2" stroke-linecap="round"/><path d="M30.5 41 L33.5 41 L32 42.8 Z" fill="#FFC800"/></svg>
-            </div>
+            <figure class="w-shot kitchen">
+              <div class="treats" aria-hidden="true">
+                <i></i><i></i><i></i>
+                <svg viewBox="0 0 150 80" focusable="false">
+                  <g id="paw"><ellipse cy="7" rx="11" ry="8"/><ellipse cx="-12" cy="-3" rx="4" ry="5"/><ellipse cx="-5" cy="-10" rx="4" ry="6"/><ellipse cx="5" cy="-10" rx="4" ry="6"/><ellipse cx="12" cy="-3" rx="4" ry="5"/></g>
+                  <use href="#paw" transform="translate(62 8) rotate(42)"/>
+                  <use href="#paw" transform="translate(96 -32) rotate(25)"/>
+                </svg>
+              </div>
+              <img src="images/choco/kitchen.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="In the ChocoNeko Cooking prototype, an avatar stands between tables of cats in a sunny, pink-walled restaurant.">
+              <figcaption>Cooking &middot; prototype</figcaption>
+              <div class="w-logo" aria-hidden="true">
+                <svg viewBox="0 0 64 64" focusable="false"><path d="M10 26 L14 6 L28 18 Z" fill="#6C442A" stroke="#442A1A" stroke-width="2" stroke-linejoin="round"/><path d="M54 26 L50 6 L36 18 Z" fill="#6C442A" stroke="#442A1A" stroke-width="2" stroke-linejoin="round"/><path d="M14 22 L16 12 L23 18 Z" fill="#F3E8D6"/><path d="M50 22 L48 12 L41 18 Z" fill="#F3E8D6"/><rect x="8" y="16" width="48" height="42" rx="20" fill="#5C3A24" stroke="#442A1A" stroke-width="2"/><ellipse cx="24" cy="36" rx="3.5" ry="4.5" fill="#FFF4E6"/><ellipse cx="40" cy="36" rx="3.5" ry="4.5" fill="#FFF4E6"/><path d="M29 44 Q32 47 35 44" fill="none" stroke="#FFF4E6" stroke-width="2.2" stroke-linecap="round"/><path d="M30.5 41 L33.5 41 L32 42.8 Z" fill="#FFC800"/></svg>
+              </div>
+            </figure>
             <div class="w-card">
               <p class="w-kicker">My Roblox game</p>
               <h2>ChocoNeko</h2>
               <ul class="w-chips">
-                <li>In development: published, not publicly launched yet</li>
+                <li>In development &middot; Published, not publicly launched yet</li>
               </ul>
-              <p>AI agents write and fix the code. I set the direction, playtest in Studio and in the live game, report what&rsquo;s wrong, and approve changes.</p>
+              <p>I lead ChocoNeko, test in Studio and live, and decide what ships. AI agents write the code.</p>
               <div class="btns">
-                <a class="btn primary" href="https://www.roblox.com/games/129419556998762/Choco-Neko" target="_blank" rel="noopener">View on Roblox</a>
-                <a class="btn ghost" href="case-study-1.html">Read a case study</a>
+                <a class="btn primary" href="case-study-1.html">How I test it</a>
+                <a class="btn ghost" href="https://www.roblox.com/games/129419556998762/Choco-Neko" target="_blank" rel="noopener">Roblox</a>
                 <a class="btn ghost" href="https://sleepymiemoo.github.io/choconeko-site/" target="_blank" rel="noopener">Team site</a>
               </div>
             </div>
