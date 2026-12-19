@@ -5,9 +5,11 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme]){color-scheme:dark;--bg:#0e1626;--card:#16223a;--soft:#1f3052;--tint:#1a2844;--tint-2:#223459;--border:#33497a;--text:#e4eeff;--muted:#a6b8d8;--strong:#c6d2ff;--accent:#9fb2ff;--accent-hover:#c2ceff;--on-accent:#0e1626;--pop:#8a9cf0;--ok-bg:#173a29;--ok-text:#a6e3bb;--danger-bg:#3d1d22;--danger-text:#ffb4aa;--header-bg:rgba(14,22,38,.9);--shadow:rgba(0,0,0,.3);--logo:#9fb2ff;--logo-face:#0e1626;--blob-a:#2b4f9c;--blob-b:#3d3b96;--blob-c:#1d5b8f;--shadow-lift:rgba(0,0,0,.45);--spark:#9fb2ff;--halo:#2c4180;--halo-2:rgba(44,65,128,.5);--orb:#25366c;--cloud:#ffffff;--orbs-vis:visible;--clouds-vis:hidden;--haze-a:#3b4fa8;--haze-b:#1e4f94;--haze-c:#4b3c9e;--star:#e8eeff;--shine:rgba(255,255,255,.4);--shimmer-a:#b9c6ff;--shimmer-b:#d4ccff;--moon:#f1eeff;--moon-glow:rgba(170,185,255,.3);--firefly:#ffe2a0;--cushion:#43588f;--cushion-shade:#33467a;--vignette:rgba(2,5,14,.6);--viz-main:#7593ec;--viz-med:#4a6fd6;--viz-high:#7593ec;--viz-xhigh:#b4c4fd;--viz-fable:#df7b2c}
 }
+/* Nunito, kept on the site itself (SIL Open Font License, see fonts/OFL-nunito.txt). Latin only, one file for every weight. */
+@font-face{font-family:"Nunito";src:url(fonts/nunito-latin.woff2) format("woff2");font-weight:200 1000;font-style:normal;font-display:swap}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 "Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-underline-offset:3px}
 a:hover{color:var(--accent-hover)}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}

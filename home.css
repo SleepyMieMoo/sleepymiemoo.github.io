@@ -1,0 +1,322 @@
+/* Home page: the worlds carousel and its night/day scene (landscape, canopy, clouds, golden hour, moon).
+   Only index.html loads this; everything shared lives in styles.css. */
+:root[data-world='cannon']{--bg:#F2F3F7;--card:#FFFFFF;--soft:#E4E6EE;--tint:#ECEDF2;--tint-2:#DCDEE8;--border:#BEC2CE;--text:#16181E;--muted:#5A5E6C;--strong:#16181E;--accent:#865609;--accent-hover:#6B4507;--on-accent:#FFFFFF;--w-fill:#FFC800;--w-on-fill:#16181E;--pop:#C23A57;--header-bg:rgba(242,243,247,.92);--wb1:#FFC800;--wb2:#F2637E;--wb3:#7CBCF0;--wb4:#E03A3A}
+:root[data-world='planet']{--bg:#F7EEF8;--card:#FFFAFE;--soft:#EEDDF2;--tint:#F4E8F6;--tint-2:#E9D6EE;--border:#D9BEE0;--text:#33204A;--muted:#66507A;--strong:#4A2C6E;--accent:#9A3D78;--accent-hover:#7E2F62;--on-accent:#FFFFFF;--w-fill:#9A3D78;--w-on-fill:#FFFFFF;--pop:#D2537E;--header-bg:rgba(247,238,248,.92);--wb1:#FFC9B5;--wb2:#BDEBD8;--wb3:#D7C8FF;--wb4:#FFE7A3}
+:root[data-world='choco']{--bg:#F3E8D6;--card:#FFF6EA;--soft:#E4D2BC;--tint:#EBDCC8;--tint-2:#DAC6AC;--border:#C6AC8E;--text:#3E2A1C;--muted:#674E39;--strong:#3E2A1C;--accent:#734907;--accent-hover:#5A3905;--on-accent:#FFF6EA;--w-fill:#FFC800;--w-on-fill:#3E2A1C;--pop:#D2436A;--header-bg:rgba(243,232,214,.92);--wb1:#D9A06E;--wb2:#FF8FA8;--wb3:#F2DDB0;--wb4:#FFC800}
+:root[data-theme='dark'][data-world='cannon']{color-scheme:dark;--bg:#140E0C;--card:#201612;--soft:#2A1E18;--tint:#1C1410;--tint-2:#2A1E18;--border:#48342A;--text:#F3E6D8;--muted:#B49E8A;--strong:#FFC800;--accent:#FFC800;--accent-hover:#FFE68C;--on-accent:#140E0C;--w-fill:#FFC800;--w-on-fill:#140E0C;--pop:#F2637E;--header-bg:rgba(20,14,12,.9);--wb1:#FFC800;--wb2:#F2637E;--wb3:#7CBCF0;--wb4:#E03A3A}
+:root[data-theme='dark'][data-world='planet']{color-scheme:dark;--bg:#1C1530;--card:#271D40;--soft:#33274F;--tint:#221A38;--tint-2:#33274F;--border:#4A3B6E;--text:#F4EEFF;--muted:#BFB0DA;--strong:#FFD6EA;--accent:#FFB3D4;--accent-hover:#FFD1E4;--on-accent:#2A1538;--w-fill:#FFB3D4;--w-on-fill:#2A1538;--pop:#E07AA8;--header-bg:rgba(28,21,48,.9);--wb1:#6E4FA8;--wb2:#E07AA8;--wb3:#4FA88C;--wb4:#F0B67A}
+:root[data-theme='dark'][data-world='choco']{color-scheme:dark;--bg:#4A2E1C;--card:#5C3A24;--soft:#6C442A;--tint:#442A1A;--tint-2:#6C442A;--border:#825C44;--text:#FFF4E6;--muted:#DDC3AC;--strong:#FFF4E6;--accent:#FFC800;--accent-hover:#FFE68C;--on-accent:#4A2E1C;--w-fill:#FFC800;--w-on-fill:#4A2E1C;--pop:#FF8FA8;--header-bg:rgba(68,42,26,.92);--wb1:#2E1C10;--wb2:#FF8FA8;--wb3:#D9A06E;--wb4:#FFC800}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme])[data-world='cannon']{color-scheme:dark;--bg:#140E0C;--card:#201612;--soft:#2A1E18;--tint:#1C1410;--tint-2:#2A1E18;--border:#48342A;--text:#F3E6D8;--muted:#B49E8A;--strong:#FFC800;--accent:#FFC800;--accent-hover:#FFE68C;--on-accent:#140E0C;--w-fill:#FFC800;--w-on-fill:#140E0C;--pop:#F2637E;--header-bg:rgba(20,14,12,.9);--wb1:#FFC800;--wb2:#F2637E;--wb3:#7CBCF0;--wb4:#E03A3A}
+  :root:not([data-theme])[data-world='planet']{color-scheme:dark;--bg:#1C1530;--card:#271D40;--soft:#33274F;--tint:#221A38;--tint-2:#33274F;--border:#4A3B6E;--text:#F4EEFF;--muted:#BFB0DA;--strong:#FFD6EA;--accent:#FFB3D4;--accent-hover:#FFD1E4;--on-accent:#2A1538;--w-fill:#FFB3D4;--w-on-fill:#2A1538;--pop:#E07AA8;--header-bg:rgba(28,21,48,.9);--wb1:#6E4FA8;--wb2:#E07AA8;--wb3:#4FA88C;--wb4:#F0B67A}
+  :root:not([data-theme])[data-world='choco']{color-scheme:dark;--bg:#4A2E1C;--card:#5C3A24;--soft:#6C442A;--tint:#442A1A;--tint-2:#6C442A;--border:#825C44;--text:#FFF4E6;--muted:#DDC3AC;--strong:#FFF4E6;--accent:#FFC800;--accent-hover:#FFE68C;--on-accent:#4A2E1C;--w-fill:#FFC800;--w-on-fill:#4A2E1C;--pop:#FF8FA8;--header-bg:rgba(68,42,26,.92);--wb1:#2E1C10;--wb2:#FF8FA8;--wb3:#D9A06E;--wb4:#FFC800}
+}
+.wt-img[data-w='cannon']{--bg:#F2F3F7;--border:#BEC2CE;--accent:#865609;--wb1:#FFC800;--wb2:#F2637E;--wb3:#7CBCF0;--wb4:#E03A3A}
+.wt-img[data-w='planet']{--bg:#F7EEF8;--border:#D9BEE0;--accent:#9A3D78;--wb1:#FFC9B5;--wb2:#BDEBD8;--wb3:#D7C8FF;--wb4:#FFE7A3}
+.wt-img[data-w='choco']{--bg:#F3E8D6;--border:#C6AC8E;--accent:#734907;--wb1:#D9A06E;--wb2:#FF8FA8;--wb3:#F2DDB0;--wb4:#FFC800}
+.wt-img[data-w='sleepy']{--bg:#e0eefc;--border:#a8bedc;--accent:#4858a8;--wb1:#9cc0f4;--wb2:#b7b4f2;--wb3:#bfe4ff;--wb4:#ffffff;--logo:#4858a8;--moon:#ffffff}
+[data-theme='dark'] .wt-img[data-w='cannon']{--bg:#140E0C;--border:#48342A;--accent:#FFC800;--wb1:#FFC800;--wb2:#F2637E;--wb3:#7CBCF0;--wb4:#E03A3A}
+[data-theme='dark'] .wt-img[data-w='planet']{--bg:#1C1530;--border:#4A3B6E;--accent:#FFB3D4;--wb1:#6E4FA8;--wb2:#E07AA8;--wb3:#4FA88C;--wb4:#F0B67A}
+[data-theme='dark'] .wt-img[data-w='choco']{--bg:#4A2E1C;--border:#825C44;--accent:#FFC800;--wb1:#2E1C10;--wb2:#FF8FA8;--wb3:#D9A06E;--wb4:#FFC800}
+[data-theme='dark'] .wt-img[data-w='sleepy']{--bg:#0e1626;--border:#33497a;--accent:#9fb2ff;--wb1:#2b4f9c;--wb2:#3d3b96;--wb3:#1d5b8f;--wb4:#e8eeff;--logo:#9fb2ff;--moon:#f1eeff}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme]) .wt-img[data-w='cannon']{--bg:#140E0C;--border:#48342A;--accent:#FFC800;--wb1:#FFC800;--wb2:#F2637E;--wb3:#7CBCF0;--wb4:#E03A3A}
+  :root:not([data-theme]) .wt-img[data-w='planet']{--bg:#1C1530;--border:#4A3B6E;--accent:#FFB3D4;--wb1:#6E4FA8;--wb2:#E07AA8;--wb3:#4FA88C;--wb4:#F0B67A}
+  :root:not([data-theme]) .wt-img[data-w='choco']{--bg:#4A2E1C;--border:#825C44;--accent:#FFC800;--wb1:#2E1C10;--wb2:#FF8FA8;--wb3:#D9A06E;--wb4:#FFC800}
+  :root:not([data-theme]) .wt-img[data-w='sleepy']{--bg:#0e1626;--border:#33497a;--accent:#9fb2ff;--wb1:#2b4f9c;--wb2:#3d3b96;--wb3:#1d5b8f;--wb4:#e8eeff;--logo:#9fb2ff;--moon:#f1eeff}
+}
+/* Prototype styles for the worlds carousel. If the owner likes it, this moves into styles.css. */
+.worlds .ph{background:var(--tint);border:1px dashed var(--accent);border-radius:7px 5px 8px 6px;padding:0 5px;color:var(--strong);font-size:.92em}
+main.worlds-main{padding:0;max-width:none}
+section.worlds{padding:0;position:relative}
+.worlds h2::before{display:none}
+
+/* The track: native horizontal scroll with snap = swipe on phones, trackpad and arrows on desktop */
+.w-track{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;outline:none}
+.w-track::-webkit-scrollbar{display:none}
+.world{scroll-snap-align:start;scroll-snap-stop:always;min-width:0;display:flex;align-items:center;min-height:calc(100vh - 190px);min-height:calc(100svh - 190px);padding:18px 0 28px}
+.world>.wrap{width:100%;box-sizing:border-box}
+
+/* Soft, slightly uneven shapes */
+.w-card{background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--border);border-radius:34px 26px 38px 24px/28px 36px 24px 32px;padding:20px 22px;box-shadow:0 14px 30px -18px var(--shadow-lift)}
+.worlds .btn{border-radius:24px 18px 22px 16px/20px 24px 16px 22px}
+.worlds .btn.primary{background:var(--w-fill,var(--accent));border-color:var(--w-fill,var(--accent));color:var(--w-on-fill,var(--on-accent))}
+.worlds .btn.primary:hover{filter:brightness(1.06)}
+.w-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0}
+.w-chips li{background:var(--soft);color:var(--strong);font-size:14px;font-weight:600;padding:4px 12px;border-radius:14px 10px 13px 9px/11px 14px 9px 13px}
+.w-kicker{margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.world h2{font-size:clamp(2rem,6vw,2.8rem);line-height:1.1;margin:0 0 10px;color:var(--strong)}
+.world p{margin:0 0 14px}
+.world .btns{gap:10px}
+
+/* Colours ease from one world to the next */
+body,header.nav,.w-card,.w-chips li,.worlds .btn,.world h2,.w-kicker,.worlds a{transition:background-color .55s ease,color .55s ease,border-color .55s ease,transform .18s cubic-bezier(.34,1.56,.64,1)}
+
+/* World blobs: uneven ovals behind the page, coloured by the current world */
+.w-blobs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .6s ease}
+:root[data-world]:not([data-world='sleepy']) .w-blobs{opacity:1}
+.wblob{position:absolute;display:block;opacity:.28;transition:background-color .6s ease;animation:wobble 18s ease-in-out infinite alternate}
+[data-theme='dark'] .wblob{opacity:.22}
+.wb1{background:var(--wb1);width:46vmax;height:38vmax;top:-12vmax;left:-14vmax;border-radius:58% 42% 61% 39%/46% 57% 43% 54%}
+.wb2{background:var(--wb2);width:30vmax;height:26vmax;top:8vh;right:-10vmax;border-radius:41% 59% 37% 63%/58% 40% 60% 42%;animation-duration:22s;animation-delay:-6s}
+.wb3{background:var(--wb3);width:34vmax;height:28vmax;bottom:-12vmax;left:18vw;border-radius:63% 37% 52% 48%/44% 61% 39% 56%;animation-duration:26s;animation-delay:-11s}
+.wb4{background:var(--wb4);width:14vmax;height:11vmax;bottom:16vh;right:12vw;border-radius:47% 53% 66% 34%/55% 38% 62% 45%;animation-duration:15s;animation-delay:-3s;opacity:.35}
+@keyframes wobble{0%{transform:translate(0,0) rotate(0deg)}50%{border-radius:44% 56% 39% 61%/57% 43% 58% 42%}100%{transform:translate(2vmax,1.5vmax) rotate(8deg)}}
+[data-fx='lite'] .wblob,[data-fx='off'] .wblob{animation:none}
+
+/* The night sky belongs to the sleepy world: it fades and pauses elsewhere */
+.sky,.nightfx,.dreams,.land,.fore,.sparkles{transition:opacity .6s ease}
+:root[data-world]:not([data-world='sleepy']) :is(.sky,.nightfx,.dreams,.land,.fore,.sparkles){opacity:0}
+:root[data-world]:not([data-world='sleepy']) :is(.sky,.nightfx,.dreams,.land,.fore,.sparkles) *{animation-play-state:paused}
+/* Soft mountains and forest along the bottom of the Sleepy cat world */
+:root,[data-theme='light']{--land-far:#c8daf3;--land-mid:#aec6ec;--land-forest:#93afdd;--land-hedge:#86a3d6;--land-mist:#e0eefc;--land-rim:#eef5fe;--land-trunk:#6d86b8;--tree-rim:transparent;--trunk-op:.5;--hero-mist:color-mix(in srgb,var(--bg) 90%,transparent)}
+[data-theme='dark']{--land-far:#22345c;--land-mid:#172642;--land-forest:#0b1424;--land-hedge:#070d19;--land-mist:#2a3f6b;--land-rim:#3d5694;--land-trunk:#03070f;--tree-rim:#3a5088;--trunk-op:.92;--hero-mist:transparent}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--land-far:#22345c;--land-mid:#172642;--land-forest:#0b1424;--land-hedge:#070d19;--land-mist:#2a3f6b;--land-rim:#3d5694;--land-trunk:#03070f;--tree-rim:#3a5088;--trunk-op:.92;--hero-mist:transparent}}
+.land{position:fixed;left:0;right:0;bottom:0;z-index:-1;height:clamp(230px,50vh,480px);pointer-events:none;overflow:hidden}
+/* Each layer is wider than the screen so it can slide for the parallax camera without showing an edge */
+.ly{position:absolute;left:-90px;bottom:0;display:block;width:calc(100% + 180px);height:100%;will-change:transform}
+.l-hedge{fill:var(--land-hedge)}
+.l-hedge-rim{fill:none;stroke:var(--land-rim);stroke-width:5;stroke-opacity:.55}
+/* Fireflies over the hills and the forest, drifting and glowing like the ones around the cat */
+.ly-flies i{position:absolute;left:var(--x);top:var(--y);width:4px;height:4px;margin:-2px;border-radius:50%;background:var(--firefly);box-shadow:0 0 8px 3px color-mix(in srgb,var(--firefly) 60%,transparent);opacity:.3;animation:ff-drift var(--d) ease-in-out var(--dl) infinite alternate,ff-glow var(--g) ease-in-out var(--dl) infinite}
+.far-flies i{width:3px;height:3px;box-shadow:0 0 6px 2px color-mix(in srgb,var(--firefly) 55%,transparent)}
+/* Foreground, closest to the camera: two big old trees with leafy crowns, bushes and out-of-focus fireflies */
+.fore{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:var(--trunk-op)}
+:root[data-world]:not([data-world='sleepy']) .fore{opacity:0}
+@media(min-width:1100px){.fore{z-index:4}}
+.trunk{position:absolute;will-change:transform}
+.trunk svg{display:block;width:100%;height:100%;overflow:visible}
+.l-trunk{fill:var(--land-trunk)}
+/* Moonlight catching the outer edge of the trees, so they show against the night sky */
+.l-rim{fill:none;stroke:var(--tree-rim);stroke-width:12;stroke-linejoin:round}
+path.l-rim{stroke-width:7}
+.t-left{left:-3vw;bottom:-6vh;width:clamp(96px,15vw,260px);height:114vh}
+.t-right{right:-2.5vw;bottom:-6vh;width:clamp(72px,10vw,180px);height:112vh}
+.crown{top:-5vh;aspect-ratio:400/260}
+.c-left{left:-4vw;width:clamp(230px,32vw,520px)}
+.c-right{right:-4vw;width:clamp(190px,26vw,420px)}
+.bush{bottom:-6vh;width:clamp(210px,30vw,480px);height:clamp(100px,14vw,230px)}
+.b-left{left:-8vw}.b-right{right:-10vw}.b-right svg{transform:scaleX(-1)}
+[data-fx='full'] .trunk{filter:blur(6px)}
+[data-fx='full'] .crown{filter:blur(7px)}
+[data-fx='full'] .bush{filter:blur(8px)}
+.bokeh{position:absolute;inset:0;will-change:transform}
+.bokeh i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--firefly) 85%,transparent) 0 16%,color-mix(in srgb,var(--firefly) 35%,transparent) 40%,transparent 68%);opacity:.12;animation:ff-drift var(--d) ease-in-out var(--dl) infinite alternate,bk-glow var(--g) ease-in-out var(--dl) infinite}
+@keyframes bk-glow{0%,100%{opacity:.1}50%{opacity:.75}}
+[data-fx='lite'] .ly-flies i:nth-child(n+4),[data-fx='lite'] .bokeh i:nth-child(n+3){display:none}
+[data-fx='off'] .ly-flies i{animation:none}
+[data-fx='off'] .fore{display:none}
+@media(max-width:600px){.t-left{left:-48px;width:80px}.t-right{right:-36px;width:56px}path.l-rim{stroke-width:4;stroke-opacity:.6}.c-left{left:-40px;width:200px;top:-24px}.c-right{right:-40px;width:170px;top:-24px}.bush{bottom:-7vh}.bokeh i:nth-child(n+6){display:none}}
+/* Stars: crisp twinkling dots, four-pointed glints and one star that sparkles now and then (night only) */
+.sparkles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;visibility:var(--orbs-vis);color:var(--star)}
+.sd{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:currentColor;box-shadow:0 0 calc(var(--s)*2.5) calc(var(--s)*.5) color-mix(in srgb,var(--accent) 70%,transparent);opacity:.85;animation:sd-tw var(--d) ease-in-out var(--dl) infinite}
+@keyframes sd-tw{0%,100%{opacity:.35}50%{opacity:1}}
+.gl{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);animation:gl-tw var(--d) ease-in-out var(--dl) infinite}
+.gl svg{position:relative;display:block;width:100%;height:100%;fill:currentColor;overflow:visible}
+.gl .g2{opacity:.7}
+.gl::before{content:"";position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 55%,transparent),transparent 62%)}
+@keyframes gl-tw{0%,100%{transform:scale(.72) rotate(0);opacity:.75}50%{transform:scale(1) rotate(12deg);opacity:1}}
+/* The sparkle: rests small, then flares, turns a quarter and settles. A four-pointed star looks the same after a quarter turn, so the loop is seamless */
+.spark{animation:gl-spark 7s ease-in-out -1.5s infinite}
+.spark::before{inset:-110%;animation:gl-flare 7s ease-in-out -1.5s infinite}
+@keyframes gl-spark{0%,58%{transform:scale(.5) rotate(0)}66%{transform:scale(1.45) rotate(45deg)}72%{transform:scale(.85) rotate(68deg)}80%{transform:scale(1.15) rotate(90deg)}90%,100%{transform:scale(.5) rotate(90deg)}}
+@keyframes gl-flare{0%,58%,100%{opacity:.35;transform:scale(.7)}66%{opacity:1;transform:scale(1.25)}80%{opacity:.6;transform:scale(1)}}
+[data-fx='lite'] .sd,[data-fx='lite'] .gl:not(.spark){animation:none}
+[data-fx='off'] .sparkles *,[data-fx='off'] .spark::before{animation:none}
+/* A bigger moon, kept clear of the right-hand tree crown */
+.moon{top:112px;left:min(calc(50% + 300px),calc(100% - clamp(190px,26vw,420px) - 70px));width:66px;height:66px;box-shadow:inset -17px 10px 0 0 var(--moon)}
+.moon::before{inset:-54px}
+@media(max-width:760px){.moon{top:120px;left:auto;right:12%;width:50px;height:50px;box-shadow:inset -13px 8px 0 0 var(--moon)}.moon::before{inset:-40px}}
+.l-far{fill:var(--land-far);stroke:var(--land-rim);stroke-width:2.5;stroke-opacity:.7}.l-mid{fill:var(--land-mid);stroke:var(--land-rim);stroke-width:1.5;stroke-opacity:.45}.l-forest{fill:var(--land-forest)}
+/* Text that can sit over the hills gets a soft backing so it stays readable */
+.w-sleepy .btn.ghost{background:color-mix(in srgb,var(--card) 88%,transparent)}
+:root[data-world]:not([data-world='sleepy']) body.chill::after{opacity:0}
+
+/* Sleepy world: the familiar hello */
+.w-sleepy .hero.home{padding:0}
+/* One calm greeting line under the cat (the name is already in the menu bar). No night shimmer on a full sentence. */
+.w-sleepy .hero h1.w-hello{max-width:22ch;margin:6px auto 26px;font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.25;font-weight:700;letter-spacing:-.01em;color:var(--text);text-wrap:balance}
+.w-heya,.w-time{color:var(--strong);font-weight:800}
+.w-time{font-variant-numeric:tabular-nums;white-space:nowrap}
+.w-sleepy .name-shine{display:none!important}
+/* Day mode: a soft patch of morning mist behind the hello, so the hills never sit right behind the grey text */
+.w-sleepy .hero.home::before{content:"";position:absolute;z-index:-1;left:50%;top:30%;width:min(780px,124%);height:80%;transform:translateX(-50%);background:radial-gradient(closest-side,var(--hero-mist) 62%,transparent);pointer-events:none}
+.w-socials{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0;padding:0}
+.w-socials span{display:inline-block;padding:5px 13px;font-size:14px;font-weight:600;color:var(--strong);background:var(--tint);border:1px dashed var(--accent);border-radius:14px 10px 13px 9px/11px 14px 9px 13px}
+.w-hint{display:inline-block;margin:18px 0 0;padding:4px 14px;font-size:14px;color:var(--muted);background:color-mix(in srgb,var(--card) 88%,transparent);border-radius:14px 10px 13px 9px/11px 14px 9px 13px}
+.w-hint .nw{white-space:nowrap}.w-hint .go{display:inline-block;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,60%,100%{transform:translateX(0)}30%{transform:translateX(6px)}}
+
+/* Game worlds: picture and words side by side on wide screens */
+.w-split{display:grid;gap:26px;align-items:center}
+@media(min-width:820px){.w-split{grid-template-columns:1.15fr 1fr}.w-split.flip>:first-child{order:2}}
+.w-shot{margin:0}
+.w-shot img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:42px 28px 46px 30px/32px 44px 28px 40px;box-shadow:0 18px 36px -20px var(--shadow-lift)}
+.w-logo{display:grid;place-items:center;aspect-ratio:1.15;max-width:360px;margin:0 auto;width:100%;background:var(--soft);border-radius:58% 42% 55% 45%/48% 56% 44% 52%}
+.w-logo svg{width:52%;height:auto}
+
+/* Petit Planet: mostly media */
+.w-media{display:grid;gap:12px;grid-template-columns:1.4fr 1fr;grid-template-rows:1fr 1fr}
+.w-media .media-ph{margin:0;min-height:120px;font-size:14px}
+.w-media .m1{grid-row:1/3;min-height:260px;border-radius:52% 48% 44% 56%/46% 54% 46% 54%}
+.w-media .m2{border-radius:46% 54% 58% 42%/56% 44% 56% 44%}
+.w-media .m3{border-radius:56% 44% 47% 53%/43% 57% 43% 57%}
+
+/* Thumbnail carousel: previous, current and next world, with titles */
+.w-thumbs{position:sticky;bottom:10px;z-index:6;width:min(560px,calc(100% - 24px));height:152px;margin:0 auto 16px;background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--border);border-radius:46px 30px 50px 28px/36px 48px 30px 42px;box-shadow:0 18px 36px -20px var(--shadow-lift),inset 0 2px 0 color-mix(in srgb,var(--accent) 14%,transparent);overflow:hidden;touch-action:pan-y;transition:background-color .55s ease,border-color .55s ease}
+.wt{--x:0;position:absolute;top:20px;left:50%;width:156px;margin-left:-78px;padding:0;border:0;background:none;color:inherit;font:inherit;line-height:1.3;text-align:center;cursor:pointer;transform:translateX(calc(var(--x)*112%));transition:transform .45s cubic-bezier(.3,.7,.4,1),opacity .45s ease,visibility .45s}
+.wt-img{position:relative;z-index:1;display:block;height:88px;overflow:hidden;background:var(--bg);border:2px solid var(--border);border-radius:30px 22px 28px 20px/24px 30px 20px 26px;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.34,1.5,.6,1),box-shadow .35s ease,border-color .35s ease}
+.wt-title{display:inline-block;margin-top:8px;padding:1px 12px 2px;border-radius:14px 11px 15px 10px/12px 14px 10px 13px;font-size:14px;font-weight:700;color:var(--strong);white-space:nowrap;transition:color .55s ease,background-color .35s ease}
+.wt[aria-current='true'] .wt-img{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent),0 10px 26px -8px color-mix(in srgb,var(--accent) 65%,transparent)}
+.wt[aria-current='true'] .wt-title{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.wt[aria-current='true']{animation:wt-bob 4.6s ease-in-out infinite alternate}
+@keyframes wt-bob{from{translate:0 1px}to{translate:0 -4px}}
+.wt.is-prev .wt-img{transform:scale(.8) rotate(-5deg)}.wt.is-next .wt-img{transform:scale(.8) rotate(5deg)}
+.wt.is-prev .wt-title,.wt.is-next .wt-title{color:var(--muted);font-weight:600}
+.wt.is-prev .wt-title::before{content:"\2039\00a0"}
+.wt.is-next .wt-title::after{content:"\00a0\203A"}
+.wt.is-prev:hover .wt-img{transform:scale(.87) rotate(-2deg)}.wt.is-next:hover .wt-img{transform:scale(.87) rotate(2deg)}
+.wt.is-prev:hover .wt-title,.wt.is-next:hover .wt-title{color:var(--strong)}
+.wt.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.wt:focus-visible{outline:none}
+.wt:focus-visible .wt-img{outline:3px solid var(--accent);outline-offset:2px}
+.wt[aria-current='true']{cursor:default}
+/* What each thumbnail shows */
+.wt-img img{display:block;width:100%;height:100%;object-fit:cover}
+.wt-b{position:absolute;display:block;border-radius:58% 42% 61% 39%/46% 57% 43% 54%;opacity:.6}
+.wt-b1{background:var(--wb1);width:70%;height:90%;left:-18%;top:-30%}
+.wt-b2{background:var(--wb2);width:55%;height:75%;right:-14%;bottom:-32%;border-radius:41% 59% 37% 63%/58% 40% 60% 42%}
+.wt-b3{background:var(--wb3);width:34%;height:44%;left:12%;bottom:-14%;border-radius:63% 37% 52% 48%/44% 61% 39% 56%}
+.wt-cat{position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-46%);color:var(--logo)}
+.wt-moon{position:absolute;top:12px;right:20px;width:12px;height:12px;border-radius:50%;background:var(--moon);box-shadow:0 0 10px var(--moon)}
+.wt-planet{position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);border-radius:52% 48% 50% 50%/48% 54% 46% 52%;background:var(--accent)}
+.wt-ring{position:absolute;left:50%;top:50%;width:66px;height:18px;transform:translate(-50%,-50%) rotate(-14deg);border:3px solid var(--wb2);border-radius:50%}
+.wt-logo{position:absolute;left:50%;top:50%;width:46px;height:46px;transform:translate(-50%,-50%)}
+/* Strip glow-up: a soft spotlight behind the current world, cat ears that pop up on its frame
+   (with the odd twitch), a gentle float, side worlds tilted like cards in a hand, and three
+   little sparkles that twinkle round the middle. All of it stops for reduce motion and lite. */
+.w-thumbs::before{content:"";position:absolute;left:50%;top:46%;width:300px;height:190px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 24%,transparent),transparent);pointer-events:none;transition:background .55s ease}
+.wt::before,.wt::after{content:"";position:absolute;z-index:0;top:-9px;width:22px;height:22px;background:var(--accent);border-radius:7px 3px 3px 3px;opacity:0;transform:translateY(14px) rotate(45deg) scale(.5);transition:transform .45s cubic-bezier(.34,1.6,.6,1),opacity .25s ease,background-color .35s ease}
+.wt::before{left:20px}
+.wt::after{right:20px}
+.wt[aria-current='true']::before,.wt[aria-current='true']::after{opacity:1;transition-delay:.12s}
+.wt[aria-current='true']::before{transform:translateY(0) rotate(38deg) scale(1)}
+.wt[aria-current='true']::after{transform:translateY(0) rotate(52deg) scale(1);animation:ear-twitch 7s ease-in-out 2s infinite}
+@keyframes ear-twitch{0%,88%,100%{rotate:0deg}91%{rotate:-16deg}94%{rotate:7deg}97%{rotate:-3deg}}
+.wt-spark{position:absolute;z-index:2;display:block;width:11px;height:11px;background:var(--accent);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);pointer-events:none;animation:wt-spark 2.8s ease-in-out infinite;transition:background-color .35s ease}
+.wt-spark.s1{left:calc(50% - 98px);top:16px}
+.wt-spark.s2{left:calc(50% + 84px);top:78px;width:9px;height:9px;animation-duration:3.4s;animation-delay:-1.2s}
+.wt-spark.s3{left:calc(50% + 66px);top:8px;width:7px;height:7px;animation-duration:2.4s;animation-delay:-.6s}
+@keyframes wt-spark{0%,100%{transform:scale(.35) rotate(0deg);opacity:.35}50%{transform:scale(1) rotate(45deg);opacity:1}}
+[data-fx='lite'] .wt[aria-current='true'],[data-fx='off'] .wt[aria-current='true'],
+[data-fx='lite'] .wt[aria-current='true']::after,[data-fx='off'] .wt[aria-current='true']::after,
+[data-fx='lite'] .wt-spark,[data-fx='off'] .wt-spark{animation:none}
+[data-fx='lite'] .wt-spark,[data-fx='off'] .wt-spark,[data-motion='reduce'] .wt-spark{transform:scale(.8) rotate(45deg);opacity:.85}
+html:not(.js) .w-thumbs{display:none}
+@media(max-width:600px){
+  .world{padding-top:8px;align-items:flex-start}.w-logo{max-width:200px}.w-split{gap:18px}
+  .w-thumbs{height:124px;bottom:8px}
+  .wt{top:17px;width:100px;margin-left:-50px;transform:translateX(calc(var(--x)*106%))}
+  .wt-img{height:60px}
+  .wt-title{font-size:12.5px;margin-top:6px;padding:0 8px 1px}
+  .wt::before,.wt::after{width:15px;height:15px;top:-6px}.wt::before{left:12px}.wt::after{right:12px}
+  .wt-spark.s1{left:calc(50% - 66px);top:12px}.wt-spark.s2{left:calc(50% + 52px);top:52px}.wt-spark.s3{left:calc(50% + 40px);top:6px}
+  .wt-cat,.wt-logo{width:34px;height:34px}.wt-ring{width:52px;height:14px}.wt-planet{width:26px;height:26px}
+}
+[data-motion='reduce'] .w-hint .go,[data-motion='reduce'] .wblob{animation:none}
+
+/* Theme button while the sky follows the clock */
+.theme-toggle[data-mode="clock"] .i-clock{display:block}
+/* The menu bar joins the canopy in the Sleepy cat world: it takes the trees' colour and grows a leafy edge
+   that hangs lower at the corners, where it meets the tree crowns. Menu text keeps 4.5:1 contrast on it. */
+:root,[data-theme='light']{--canopy:color-mix(in srgb,var(--land-trunk) 20%,var(--bg));--fringe-rim:color-mix(in srgb,var(--land-trunk) 45%,transparent);--vine:color-mix(in srgb,var(--land-trunk) 55%,var(--bg))}
+[data-theme='dark']{--canopy:color-mix(in srgb,var(--land-trunk) 60%,var(--bg));--fringe-rim:var(--tree-rim);--vine:var(--canopy)}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--canopy:color-mix(in srgb,var(--land-trunk) 60%,var(--bg));--fringe-rim:var(--tree-rim);--vine:var(--canopy)}}
+header.nav{transition:background-color .6s ease,border-color .6s ease}
+:is(:root:not([data-world]),:root[data-world='sleepy']) header.nav{background:var(--canopy);border-bottom-color:transparent}
+header.nav::before,header.nav::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:100%;height:100px;pointer-events:none;opacity:0;transition:opacity .6s ease;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 100' preserveAspectRatio='none'%3E%3Cg%3E%3Cpath d='M0,0L0,39.0C1.6,89.3 37.5,83.5 39.1,33.4C41.8,72.7 104.8,59.8 107.6,23.4C109.0,52.1 141.2,49.2 142.6,23.6C144.9,45.1 198.5,40.6 200.8,18.7C202.1,36.1 232.9,32.1 234.2,14.2C235.8,32.1 272.5,28.3 274.1,11.5C276.9,26.1 341.3,20.0 344.1,4.5C345.6,18.8 380.9,15.8 382.5,8.6C385.6,17.0 456.9,14.6 460.0,5.0L460,0Z'/%3E%3C/g%3E%3C/svg%3E") left top/460px 100px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 100' preserveAspectRatio='none'%3E%3Cg transform='translate(460 0) scale(-1 1)'%3E%3Cpath d='M0,0L0,39.0C1.6,89.3 37.5,83.5 39.1,33.4C41.8,72.7 104.8,59.8 107.6,23.4C109.0,52.1 141.2,49.2 142.6,23.6C144.9,45.1 198.5,40.6 200.8,18.7C202.1,36.1 232.9,32.1 234.2,14.2C235.8,32.1 272.5,28.3 274.1,11.5C276.9,26.1 341.3,20.0 344.1,4.5C345.6,18.8 380.9,15.8 382.5,8.6C385.6,17.0 456.9,14.6 460.0,5.0L460,0Z'/%3E%3C/g%3E%3C/svg%3E") right top/460px 100px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 48' preserveAspectRatio='none'%3E%3Cg%3E%3Cpath d='M0,0L0,5.0C1.4,14.5 32.7,13.5 34.1,4.7C35.1,21.8 58.1,24.9 59.1,7.0C60.9,16.0 102.2,15.3 104.0,8.7C105.1,30.8 131.4,30.6 132.5,6.1C133.4,11.1 154.2,11.3 155.1,7.8C156.9,38.1 198.6,37.7 200.4,5.1C203.6,17.4 277.6,16.3 280.8,4.1C283.7,15.3 350.3,10.5 353.2,3.4C356.0,9.2 420.4,14.1 423.3,4.7C424.6,20.9 455.0,22.2 456.3,3.1C458.5,26.5 508.7,26.6 510.8,7.1C512.3,19.4 546.2,20.9 547.7,8.8C548.8,11.4 576.2,14.0 577.4,9.0C578.4,11.5 601.6,11.2 602.6,7.4C603.9,32.6 633.9,31.2 635.2,9.0C638.6,21.8 716.6,19.9 720.0,5.0L720,0Z'/%3E%3C/g%3E%3C/svg%3E") left top/720px 48px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 100' preserveAspectRatio='none'%3E%3Cg%3E%3Cpath d='M0,0L0,39.0C1.6,89.3 37.5,83.5 39.1,33.4C41.8,72.7 104.8,59.8 107.6,23.4C109.0,52.1 141.2,49.2 142.6,23.6C144.9,45.1 198.5,40.6 200.8,18.7C202.1,36.1 232.9,32.1 234.2,14.2C235.8,32.1 272.5,28.3 274.1,11.5C276.9,26.1 341.3,20.0 344.1,4.5C345.6,18.8 380.9,15.8 382.5,8.6C385.6,17.0 456.9,14.6 460.0,5.0L460,0Z'/%3E%3C/g%3E%3C/svg%3E") left top/460px 100px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 100' preserveAspectRatio='none'%3E%3Cg transform='translate(460 0) scale(-1 1)'%3E%3Cpath d='M0,0L0,39.0C1.6,89.3 37.5,83.5 39.1,33.4C41.8,72.7 104.8,59.8 107.6,23.4C109.0,52.1 141.2,49.2 142.6,23.6C144.9,45.1 198.5,40.6 200.8,18.7C202.1,36.1 232.9,32.1 234.2,14.2C235.8,32.1 272.5,28.3 274.1,11.5C276.9,26.1 341.3,20.0 344.1,4.5C345.6,18.8 380.9,15.8 382.5,8.6C385.6,17.0 456.9,14.6 460.0,5.0L460,0Z'/%3E%3C/g%3E%3C/svg%3E") right top/460px 100px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 48' preserveAspectRatio='none'%3E%3Cg%3E%3Cpath d='M0,0L0,5.0C1.4,14.5 32.7,13.5 34.1,4.7C35.1,21.8 58.1,24.9 59.1,7.0C60.9,16.0 102.2,15.3 104.0,8.7C105.1,30.8 131.4,30.6 132.5,6.1C133.4,11.1 154.2,11.3 155.1,7.8C156.9,38.1 198.6,37.7 200.4,5.1C203.6,17.4 277.6,16.3 280.8,4.1C283.7,15.3 350.3,10.5 353.2,3.4C356.0,9.2 420.4,14.1 423.3,4.7C424.6,20.9 455.0,22.2 456.3,3.1C458.5,26.5 508.7,26.6 510.8,7.1C512.3,19.4 546.2,20.9 547.7,8.8C548.8,11.4 576.2,14.0 577.4,9.0C578.4,11.5 601.6,11.2 602.6,7.4C603.9,32.6 633.9,31.2 635.2,9.0C638.6,21.8 716.6,19.9 720.0,5.0L720,0Z'/%3E%3C/g%3E%3C/svg%3E") left top/720px 48px repeat-x}
+header.nav::after{background:var(--canopy)}
+/* The edge of the leaves catches a little moonlight (a soft shade by day) */
+header.nav::before{background:var(--fringe-rim);transform:translateY(3px)}
+:is(:root:not([data-world]),:root[data-world='sleepy']) header.nav::after{opacity:1}
+:is(:root:not([data-world]),:root[data-world='sleepy']) header.nav::before{opacity:.8}
+@media(max-width:600px){header.nav::before,header.nav::after{height:46px;-webkit-mask-size:207px 45px,207px 45px,360px 24px;mask-size:207px 45px,207px 45px,360px 24px}}
+/* Vines hanging from the leafy edge of the menu bar, swaying a little, and fireflies resting under the leaves */
+.vines{position:fixed;left:0;right:0;top:56px;height:240px;z-index:-1;pointer-events:none;overflow:hidden;transition:opacity .6s ease}
+@media(min-width:1100px){.vines{z-index:4}}
+:root[data-world]:not([data-world='sleepy']) .vines{opacity:0}
+:root[data-world]:not([data-world='sleepy']) .vines *{animation-play-state:paused}
+.vine{position:absolute;top:-4px;left:var(--vx);margin-left:-35px;transform-origin:50% 0;animation:vine-sway var(--vd) ease-in-out var(--vdl) infinite alternate}
+.vine svg{display:block;overflow:visible}
+.v1{--vx:13%;--vd:5.2s;--vdl:-1s}.v2{--vx:33%;--vd:6.4s;--vdl:-3s}.v3{--vx:81%;--vd:5.8s;--vdl:-2s}
+.v-stem{fill:none;stroke:var(--fringe-rim);stroke-width:2.4;stroke-linecap:round}
+.v-leaf{fill:var(--vine);stroke:var(--fringe-rim);stroke-width:1.6}
+@keyframes vine-sway{0%{transform:rotate(-4deg)}100%{transform:rotate(4deg)}}
+.canopy-flies i{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;margin:-1.5px;border-radius:50%;background:var(--firefly);box-shadow:0 0 7px 3px color-mix(in srgb,var(--firefly) 60%,transparent);opacity:.2;animation:ff-glow var(--g) ease-in-out var(--dl) infinite}
+[data-fx='lite'] .vine{animation:none}
+[data-fx='lite'] .canopy-flies i:nth-child(n+3){display:none}
+[data-fx='off'] .vine,[data-fx='off'] .canopy-flies i{animation:none}
+@media(max-width:600px){.v2{display:none}.v1{--vx:11%}.v3{--vx:62%}.vine svg{width:44px;height:auto}.vine{margin-left:-22px}.canopy-flies i:nth-child(3),.canopy-flies i:nth-child(5){display:none}}
+/* Keep the prototype note clear of the leaves */
+/* Clouds: soft lumpy puffs that drift slowly across the sky, in front of the moon and stars
+   and behind the hills. By day they are white with a blue underside; at night they are dark
+   with a moonlit top edge. Far clouds are smaller, fainter and slower. */
+:root,[data-theme='light']{--cl-body:#fdfeff;--cl-rim:#fdfeff;--cl-shade:#cfdff5;--cl-far-op:.7;--cl-near-op:.95}
+[data-theme='dark']{--cl-body:#1c2a49;--cl-rim:#6f86c2;--cl-shade:#121c33;--cl-far-op:.55;--cl-near-op:.9}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--cl-body:#1c2a49;--cl-rim:#6f86c2;--cl-shade:#121c33;--cl-far-op:.55;--cl-near-op:.9}}
+.sky .clouds{display:none}
+.clouds2{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;transition:opacity .6s ease}
+.cl-defs{position:absolute;width:0;height:0}
+.cl-ly{position:absolute;inset:0;will-change:transform}
+.cl{position:absolute;display:block;left:var(--x);top:var(--y);width:var(--w);animation:cl-drift var(--d) linear infinite;animation-delay:var(--dl,0s)}
+.cl svg{display:block;width:100%;height:auto;overflow:visible}
+.cl-body{fill:var(--cl-body)}.cl-rim{fill:var(--cl-rim)}.cl-shade{fill:var(--cl-shade)}
+.cl-far .cl{opacity:var(--cl-far-op)}
+.cl-near .cl{opacity:var(--cl-near-op)}
+[data-fx='full'] .cl-far .cl svg{filter:blur(1.2px)}
+@keyframes cl-drift{from{transform:translateX(calc(-1*var(--x) - var(--w) - 40px))}to{transform:translateX(calc(100vw - var(--x) + 40px))}}
+.k2{--x:60vw;--y:250px;--w:160px;--d:340s}
+.k4{--x:48vw;--y:128px;--w:260px;--d:190s}
+.k5{--x:3vw;--y:290px;--w:280px;--d:220s}
+.k6{--x:82vw;--y:360px;--w:180px;--d:170s}
+@media(max-width:600px){
+  .k2,.k6{display:none}
+  .k4{--x:44vw;--y:176px;--w:160px;--d:150s}
+  .k5{--x:-6vw;--y:340px;--w:170px;--d:170s}
+}
+[data-fx='lite'] .cl,[data-fx='off'] .cl{animation:none}
+:root[data-world]:not([data-world='sleepy']) .clouds2{opacity:0}
+:root[data-world]:not([data-world='sleepy']) .cl{animation-play-state:paused}
+/* Golden hour: while the sky follows the clock, dawn (5 to 7 am) and dusk (5 to 7 pm) warm the
+   scene. A glow rises behind the hills, the hills and cloud undersides take on warm colours, and in
+   daylight a low sun sits behind the far hills. data-golden is set from the visitor's clock (see the
+   hook in <head> and the time hello script). Dawn is rosy, dusk is amber; after dark (5 to 6 am,
+   6 to 7 pm) it is a deeper afterglow under the stars. */
+.golden{position:fixed;left:0;right:0;bottom:0;z-index:-1;height:88vh;pointer-events:none;overflow:hidden;opacity:0;transition:opacity 1.2s ease;background:linear-gradient(to top,var(--gold-low) 0%,var(--gold-low) 34%,var(--gold-mid) 58%,transparent 100%)}
+:root[data-golden] .golden{opacity:1}
+.sun{display:none;position:absolute;left:var(--sun-x);bottom:var(--sun-b,calc(clamp(230px,50vh,480px)*.64 - 85px));width:170px;height:170px;margin-left:-85px;border-radius:50%;background:radial-gradient(circle,var(--sun) 0 25%,color-mix(in srgb,var(--sun) 70%,transparent) 27%,color-mix(in srgb,var(--sun) 35%,transparent) 42%,transparent 70%)}
+:root[data-theme='light'][data-golden] .sun{display:block}
+:root[data-world]:not([data-world='sleepy']) .golden{opacity:0}
+
+/* Sunrise (6 to 7 am): rose and apricot, the sun low on the left */
+:root[data-theme='light'][data-golden='dawn']{--gold-low:#ffd0c6;--gold-mid:#ffe6d6;--sun:#fff6dc;--sun-x:28%;
+  --land-far:#e8d2e2;--land-mid:#d3c0de;--land-forest:#b4a8d6;--land-hedge:#a79dd0;--land-mist:#fde6de;--land-rim:#fff4ee;
+  --cl-body:#fff9f6;--cl-rim:#fffbf8;--cl-shade:#f6c3c2}
+/* Golden hour (5 to 6 pm): amber and peach, the sun low on the right */
+:root[data-theme='light'][data-golden='dusk']{--gold-low:#ffc596;--gold-mid:#ffe0b6;--sun:#fff1c2;--sun-x:72%;
+  --land-far:#ebd1cc;--land-mid:#d7bfd3;--land-forest:#b8a5cd;--land-hedge:#aa98c6;--land-mist:#ffe6cf;--land-rim:#fff2e2;
+  --cl-body:#fff8ee;--cl-rim:#fffaf3;--cl-shade:#f3bd8c}
+/* Before sunrise (5 to 6 am): a rosy glow under the night sky */
+:root[data-theme='dark'][data-golden='dawn']{--gold-low:#6f4878;--gold-mid:#36335f;
+  --land-far:#3a3560;--land-mid:#29264a;--land-forest:#141429;--land-hedge:#0c0c1c;--land-mist:#4b3d6c;--land-rim:#8a6c9c;
+  --cl-body:#29294c;--cl-rim:#4c4f86;--cl-shade:#a87394}
+/* After sunset (6 to 7 pm): an ember afterglow, cloud undersides still lit */
+:root[data-theme='dark'][data-golden='dusk']{--gold-low:#94503f;--gold-mid:#472d52;
+  --land-far:#3d2c50;--land-mid:#2b2140;--land-forest:#161126;--land-hedge:#0e0a1a;--land-mist:#573657;--land-rim:#a6645a;
+  --cl-body:#2e2445;--cl-rim:#57487a;--cl-shade:#c8735a}
+
+/* The moon follows the clock too (positions come from the time hello script). Until the script has
+   placed it, it waits off screen, so it never jumps; after that it glides between minutes. */
+:root[data-sky='clock'] .dreams .moon{left:var(--moon-x,-200px);top:var(--moon-y,-200px);right:auto}
+:root[data-sky='clock'][data-moon-set] .dreams .moon{transition:left 1.2s ease,top 1.2s ease}
+:root[data-sky='clock'][data-theme='light'] .dreams .moon{visibility:hidden}

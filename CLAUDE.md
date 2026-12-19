@@ -17,7 +17,7 @@ Plain hand-written HTML, CSS and JavaScript. No build step, no framework, no pac
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | Home: a quiet hello. The sleeping cat, a short line, doors to the portfolio, About me and Contact, and a small "Lately" card |
+| `index.html`, `home.css`, `home.js` | Home: a swipeable carousel of "worlds" (Sleepy cat, Cannon Capture, ChocoNeko), each re-theming the page, with a thumbnail strip to switch. The Sleepy cat world is a night/day forest scene with a time hello ("It's 9:30 pm, good evening!") and a sky that follows the visitor's clock (golden light at dawn and dusk, a moon that crosses the night). "Use my clock" in Site settings turns that off. Only the home page loads `home.css` and `home.js` |
 | `portfolio.html` | Portfolio: hero with the "Right now" card, About, Work cards, How I test, Contact |
 | `about-me.html` | Who SleepyMie is, How I work, quotes from AI teammates |
 | `cannon-capture.html` | Cannon Capture: numbers, five real testing examples, tools asked for, how a change ships |
@@ -28,14 +28,15 @@ Plain hand-written HTML, CSS and JavaScript. No build step, no framework, no pac
 | `styles.css` | All styles. Blueberry light and Blueberry Night dark themes as CSS custom properties |
 | `theme.js`, `settings.js`, `menu.js`, `micro.js`, `fx.js` | Theme button, Site settings panel, phone menu, micro-interactions, night-sky effects (`fx.js` is on the home page and the portfolio only) |
 | `images/` | Link-preview images (1200x630 PNG) and Cannon Capture screenshots (`images/cannon/<name>-640.webp` and `-1280.webp`) |
+| `fonts/` | Nunito, the site font: one Latin-only variable WOFF2 for every weight, kept on the site (not loaded from Google), with its SIL Open Font License (`OFL-nunito.txt`) |
 | `tools/check_site.py` | The site check (see Checks) |
 | `tools/claude_usage.py`, `tools/*weekly*.ps1` | The Claude Code usage counter and its weekly job (`tools/claude-usage-howto.md`) |
 
 ### Copied on every page: change one, change them all
-- The inline `<script>` at the top of `<head>` (applies theme, effects, touches and reduce motion before first paint). Keep it byte-identical everywhere.
+- The inline `<script>` at the top of `<head>` (applies theme, effects, touches and reduce motion before first paint). Keep it byte-identical everywhere. The home page has a second inline script right after it (the clock sky hook that `theme.js` reads); that one is home-only.
 - The header: brand, nav, theme, settings and menu buttons. The brand links to `index.html` (the home page uses `#top`). The portfolio nav uses `#work`-style anchors and has the extra "How I test" item; other pages link to `portfolio.html#...`. Each page marks its own nav item with `aria-current="page"` (the home page has none).
 - The footer.
-- The meta block: `<title>Page | SleepyMie</title>`, description, `og:*` tags with an `og:url` that matches the page, `og:image`, `twitter:card`.
+- The meta block: `<title>Page | SleepyMie</title>`, description, `og:*` tags with an `og:url` that matches the page, `og:image`, `twitter:card`, and the `<link rel="preload">` for `fonts/nunito-latin.woff2` just before the stylesheet link.
 
 ### Page building blocks (reuse these, don't invent new ones)
 - Article pages: `<article class="cs ...">`, ending with the `btn ghost back` link to `portfolio.html#work`.
@@ -83,7 +84,7 @@ Read a page or two before writing. The site sounds like SleepyMie:
 
 ### Numbers live in several places: update them together
 When Cannon Capture numbers or the version change, update every one and the date they were taken:
-- `index.html`: the "Testing" line in the "Lately" card, if what SleepyMie is testing changes.
+- `index.html`: the Cannon Capture world's card, if what it says about the game changes.
 - `portfolio.html`: the "Right now" card, the About paragraph ("over 500 changes", "Since October"), the Cannon Capture Work card (issues, verified, version range, weeks), the QA samples Work card if a new sample was added.
 - `cannon-capture.html`: the "Updated ..." dateline, the "In short" paragraph, `ul.stats`, the "Numbers are from ... on <date>" note, and "Where it got to".
 - `qa-samples.html`: the intro paragraphs and the "New:" entry in the table of contents.
