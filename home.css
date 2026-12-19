@@ -73,7 +73,19 @@ body,header.nav,.w-card,.w-chips li,.worlds .btn,.world h2,.w-kicker,.worlds a{t
 [data-theme='dark']{--land-far:#22345c;--land-mid:#172642;--land-forest:#0b1424;--land-hedge:#070d19;--land-mist:#2a3f6b;--land-rim:#3d5694;--land-trunk:#03070f;--tree-rim:#3a5088;--trunk-op:.92;--hero-mist:transparent}
 @media(prefers-color-scheme:dark){:root:not([data-theme]){--land-far:#22345c;--land-mid:#172642;--land-forest:#0b1424;--land-hedge:#070d19;--land-mist:#2a3f6b;--land-rim:#3d5694;--land-trunk:#03070f;--tree-rim:#3a5088;--trunk-op:.92;--hero-mist:transparent}}
 .land{position:fixed;left:0;right:0;bottom:0;z-index:-1;height:clamp(230px,50vh,480px);pointer-events:none;overflow:hidden}
-/* Each layer is wider than the screen so it can slide for the parallax camera without showing an edge */
+/* Each SVG holds two periods. Keep the old camera transform on the outer layer.
+   The middle of the first period starts at the centre of the screen, even in portrait. */
+.pan{position:absolute;left:50%;bottom:0;height:100%;width:auto;min-width:200%;aspect-ratio:3200/440;translate:-25% 0;animation:pass-by var(--lap) linear infinite}
+.ly-far{--lap:324s}.ly-mid{--lap:173s}.ly-forest{--lap:96s}.ly-hedge{--lap:63s}
+@keyframes pass-by{to{transform:translate3d(-50%,0,0)}}
+.fly-band{position:absolute;inset:0;animation:fly-by 105s linear infinite}
+.far-flies .fly-band{animation-duration:158s}
+.fly-band+.fly-band{left:100%;right:-100%}
+[data-fx="lite"] .fly-band+.fly-band,[data-fx="off"] .fly-band+.fly-band,[data-motion="reduce"] .fly-band+.fly-band{display:none}
+@keyframes fly-by{to{transform:translate3d(-100%,0,0)}}
+[data-fx='off'] :is(.pan,.fly-band){animation:none}
+[data-fx='lite'] .pan{animation-duration:calc(var(--lap) * 1.28)}
+[data-fx='lite'] .fly-band{animation:none}
 .ly{position:absolute;left:-90px;bottom:0;display:block;width:calc(100% + 180px);height:100%;will-change:transform}
 .l-hedge{fill:var(--land-hedge)}
 .l-hedge-rim{fill:none;stroke:var(--land-rim);stroke-width:5;stroke-opacity:.55}
@@ -163,7 +175,25 @@ path.l-rim{stroke-width:7}
 .w-media .m3{border-radius:56% 44% 47% 53%/43% 57% 43% 57%}
 
 /* Thumbnail carousel: previous, current and next world, with titles */
-.w-thumbs{position:relative;z-index:6;width:min(560px,calc(100% - 24px));height:152px;margin:0 auto 16px;background:color-mix(in srgb,var(--card) 90%,transparent);border:1px solid var(--border);border-radius:46px 30px 50px 28px/36px 48px 30px 42px;box-shadow:0 18px 36px -20px var(--shadow-lift),inset 0 2px 0 color-mix(in srgb,var(--accent) 14%,transparent);overflow:hidden;touch-action:pan-y;transition:background-color .55s ease,border-color .55s ease}
+.w-thumbs{
+  --thread:color-mix(in srgb,var(--accent) 46%,var(--border));
+  --piping:color-mix(in srgb,var(--accent) 38%,var(--card));
+  position:relative;z-index:6;width:min(560px,calc(100% - 24px));height:152px;margin:0 auto 16px;
+  background:
+    radial-gradient(ellipse at 50% 10%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 64%),
+    linear-gradient(175deg,color-mix(in srgb,var(--accent) 14%,var(--card)),var(--card) 68%,var(--tint));
+  border:2px solid var(--piping);border-radius:54px 50px 52px 48px/44px 42px 46px 45px;
+  box-shadow:0 5px 0 var(--border),0 15px 24px -10px var(--shadow-lift),
+    inset 0 4px 0 color-mix(in srgb,var(--card) 55%,transparent),
+    inset 0 -7px 14px var(--shadow),inset 0 0 0 5px color-mix(in srgb,var(--accent) 9%,transparent);
+  overflow:hidden;touch-action:pan-y;transition:border-color .55s ease,box-shadow .55s ease
+}
+.thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:var(--thread)}
+.seam,.stitch-leaf{stroke:var(--thread);stroke-linecap:round;stroke-width:1.7;fill:none}
+.seam{stroke-dasharray:4 6;opacity:.82}
+.stitch-star{fill:color-mix(in srgb,var(--accent) 70%,var(--card))}
+.stitch-leaf{fill:color-mix(in srgb,var(--accent) 18%,transparent);stroke-width:1.3}
+@media(max-width:600px){.w-thumbs{border-radius:32px 30px 34px 29px}.stitch-leaf{display:none}.seam{stroke-width:2}}
 .wt{--x:0;position:absolute;top:20px;left:50%;width:156px;margin-left:-78px;padding:0;border:0;background:none;color:inherit;font:inherit;line-height:1.3;text-align:center;cursor:pointer;transform:translateX(calc(var(--x)*112%));transition:transform .45s cubic-bezier(.3,.7,.4,1),opacity .45s ease,visibility .45s}
 .wt-img{position:relative;z-index:1;display:block;height:88px;overflow:hidden;background:var(--bg);border:2px solid var(--border);border-radius:30px 22px 28px 20px/24px 30px 20px 26px;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.34,1.5,.6,1),box-shadow .35s ease,border-color .35s ease}
 .wt-title{display:inline-block;margin-top:8px;padding:1px 12px 2px;border-radius:14px 11px 15px 10px/12px 14px 10px 13px;font-size:14px;font-weight:700;color:var(--strong);white-space:nowrap;transition:color .55s ease,background-color .35s ease}
@@ -172,7 +202,7 @@ path.l-rim{stroke-width:7}
 .wt[aria-current='true']{animation:wt-bob 4.6s ease-in-out infinite alternate}
 @keyframes wt-bob{from{translate:0 1px}to{translate:0 -4px}}
 .wt.is-prev .wt-img{transform:scale(.8) rotate(-5deg)}.wt.is-next .wt-img{transform:scale(.8) rotate(5deg)}
-.wt.is-prev .wt-title,.wt.is-next .wt-title{color:var(--muted);font-weight:600}
+.wt.is-prev .wt-title,.wt.is-next .wt-title{color:color-mix(in srgb,var(--text) 80%,var(--accent));font-weight:700}
 .wt.is-prev .wt-title::before{content:"\2039\00a0"}
 .wt.is-next .wt-title::after{content:"\00a0\203A"}
 .wt.is-prev:hover .wt-img{transform:scale(.87) rotate(-2deg)}.wt.is-next:hover .wt-img{transform:scale(.87) rotate(2deg)}
@@ -246,18 +276,30 @@ header.nav::before{background:var(--fringe-rim);transform:translateY(3px)}
 @media(min-width:1100px){.vines{z-index:4}}
 :root[data-world]:not([data-world='sleepy']) .vines{opacity:0}
 :root[data-world]:not([data-world='sleepy']) .vines *{animation-play-state:paused}
-.vine{position:absolute;top:-4px;left:var(--vx);margin-left:-35px;transform-origin:50% 0;animation:vine-sway var(--vd) ease-in-out var(--vdl) infinite alternate}
-.vine svg{display:block;overflow:visible}
-.v1{--vx:13%;--vd:5.2s;--vdl:-1s}.v2{--vx:33%;--vd:6.4s;--vdl:-3s}.v3{--vx:81%;--vd:5.8s;--vdl:-2s}
-.v-stem{fill:none;stroke:var(--fringe-rim);stroke-width:2.4;stroke-linecap:round}
-.v-leaf{fill:var(--vine);stroke:var(--fringe-rim);stroke-width:1.6}
-@keyframes vine-sway{0%{transform:rotate(-4deg)}100%{transform:rotate(4deg)}}
+/* The stem hangs from the canopy. The tip keeps bending after a breeze passes. */
+.vine{position:absolute;top:-6px;left:var(--vx);width:calc(60px * var(--size));translate:-50% 0;transform-origin:50% 0;animation:vine-rest 4.7s ease-in-out infinite alternate}
+.vine:nth-child(odd){animation-duration:3.6s;animation-delay:-2s}
+.vine:nth-child(3n){animation-delay:-3s}
+.vine svg{display:block;width:100%;height:auto;overflow:visible}
+.v-stem,.v-vein{fill:none;stroke:var(--fringe-rim);stroke-width:2.6;stroke-linecap:round}
+.v-vein{stroke-width:1;opacity:.8}
+.v-leaf{fill:color-mix(in srgb,var(--vine) 77%,var(--land-forest));stroke:var(--fringe-rim);stroke-width:1.5;stroke-linejoin:round}
+.v-tip{transform-origin:0 0}
+.loose-leaf{position:absolute;width:19px;top:0;left:0;opacity:0}
+.loose-leaf+.loose-leaf{width:14px}
+.loose-leaf .v-leaf{fill:var(--land-forest)}
+@media(max-width:1000px){.loose-leaf{display:none}}
+@keyframes vine-rest{from{rotate:-2deg}to{rotate:2deg}}
+@media(max-width:1000px){
+  .vine{width:calc(49px * var(--size))}
+  .v4,.v5{display:none}
+}
 .canopy-flies i{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;margin:-1.5px;border-radius:50%;background:var(--firefly);box-shadow:0 0 7px 3px color-mix(in srgb,var(--firefly) 60%,transparent);opacity:.2;animation:ff-glow var(--g) ease-in-out var(--dl) infinite}
 [data-fx='lite'] .vine{animation:none}
 [data-fx='lite'] .canopy-flies i:nth-child(n+3){display:none}
 [data-fx='off'] .vine,[data-fx='off'] .canopy-flies i{animation:none}
-@media(max-width:600px){.v2{display:none}.v1{--vx:11%}.v3{--vx:62%}.vine svg{width:44px;height:auto}.vine{margin-left:-22px}.canopy-flies i:nth-child(3),.canopy-flies i:nth-child(5){display:none}}
-/* Keep the prototype note clear of the leaves */
+@media(max-width:600px){.vine{width:calc(34px * var(--size))}.v2,.v7{display:none}.v6{left:75%}.v8{left:94%;width:21px}.v3{left:21%;width:23px}.canopy-flies i:nth-child(3),.canopy-flies i:nth-child(5){display:none}}
+@media(max-height:540px){.vine{width:calc(26px * var(--size))}.v3,.v4,.v5,.v7{display:none}}
 /* Clouds: soft lumpy puffs that drift slowly across the sky, in front of the moon and stars
    and behind the hills. By day they are white with a blue underside; at night they are dark
    with a moonlit top edge. Far clouds are smaller, fainter and slower. */
@@ -268,7 +310,7 @@ header.nav::before{background:var(--fringe-rim);transform:translateY(3px)}
 .clouds2{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;transition:opacity .6s ease}
 .cl-defs{position:absolute;width:0;height:0}
 .cl-ly{position:absolute;inset:0;will-change:transform}
-.cl{position:absolute;display:block;left:var(--x);top:var(--y);width:var(--w);animation:cl-drift var(--d) linear infinite;animation-delay:var(--dl,0s)}
+.cl{position:absolute;display:block;left:var(--x);top:var(--y);width:var(--w);animation:cl-drift var(--d) linear infinite reverse;animation-delay:var(--dl,0s)}
 .cl svg{display:block;width:100%;height:auto;overflow:visible}
 .cl-body{fill:var(--cl-body)}.cl-rim{fill:var(--cl-rim)}.cl-shade{fill:var(--cl-shade)}
 .cl-far .cl{opacity:var(--cl-far-op)}
@@ -281,10 +323,10 @@ header.nav::before{background:var(--fringe-rim);transform:translateY(3px)}
 .k6{--x:82vw;--y:360px;--w:180px;--d:170s}
 @media(max-width:600px){
   .k2,.k6{display:none}
-  .k4{--x:44vw;--y:176px;--w:160px;--d:150s}
-  .k5{--x:-6vw;--y:340px;--w:170px;--d:170s}
+  .k4{--x:44vw;--y:176px;--w:160px;--d:83s}
+  .k5{--x:-6vw;--y:340px;--w:170px;--d:104s}
 }
-[data-fx='lite'] .cl,[data-fx='off'] .cl{animation:none}
+[data-fx='off'] .cl{animation:none}
 :root[data-world]:not([data-world='sleepy']) .clouds2{opacity:0}
 :root[data-world]:not([data-world='sleepy']) .cl{animation-play-state:paused}
 /* Golden hour: while the sky follows the clock, dawn (5 to 7 am) and dusk (5 to 7 pm) warm the

@@ -73,7 +73,7 @@
   var layers=[].slice.call(document.querySelectorAll('.clouds2 [data-depth],.land [data-depth],.fore [data-depth]'));
   if(!track||!layers.length)return;
   var depth=layers.map(function(l){return parseFloat(l.getAttribute('data-depth'))});
-  var swipe=0,introX=0,introY=0,sway=0,swayTo=0,raf=0,t0=0,DUR=2600,FROM_X=1.6,FROM_Y=1;
+  var swipe=0,introX=0,introY=0,sway=0,swayTo=0,raf=0,t0=0,DUR=2600,FROM_X=-.65,FROM_Y=1;
   function still(){return root.getAttribute('data-motion')==='reduce'||root.getAttribute('data-fx')==='off'}
   function ease(t){return 1-Math.pow(1-t,3)}
   function unit(){return Math.min(70,innerWidth*0.06)}
@@ -106,13 +106,83 @@
   /* If the visitor changes motion or effects in Site settings, settle straight away */
   new MutationObserver(kick).observe(root,{attributes:true,attributeFilter:['data-motion','data-fx']});
 })();
-/* Clouds start where they are drawn, then drift slowly to the right and come round again */
+/* Two matching bands let the lights travel with the forest, independent of each glow. */
+document.querySelectorAll('.ly-flies').forEach(function(layer){
+  var band=document.createElement('div');
+  band.className='fly-band';
+  while(layer.firstChild)band.appendChild(layer.firstChild);
+  layer.append(band,band.cloneNode(true));
+});
+/* Drift left from the cloud's original position, wrapping outside the viewport. */
 (function(){
   [].forEach.call(document.querySelectorAll('.cl'),function(c){
     var w=c.offsetWidth,d=parseFloat(getComputedStyle(c).getPropertyValue('--d'))||200;
     if(!w)return;
-    c.style.animationDelay=(-(c.offsetLeft+w+40)/(innerWidth+w+80)*d).toFixed(1)+'s';
+    c.style.animationDelay=(-(innerWidth+40-c.offsetLeft)/(innerWidth+w+80)*d).toFixed(1)+'s';
   });
+})();
+/* A breeze passes from right to left. Each stem follows the same gust, with a
+   little extra lag and spring at its tip. Animate local transforms only. */
+(function(){
+  var root=document.documentElement,vines=document.querySelectorAll('.vine');
+  if(!vines.length||!root.animate)return;
+  var timer,active=[];
+  function between(a,b){return a+Math.random()*(b-a)}
+  function bend(el,angle,delay,duration){
+    var frames=[0,1,.54,.79,-.23,.1,0].map(function(amount,i){
+      return {transform:'rotate('+(angle*amount)+'deg)',offset:[0,.28,.4,.51,.72,.88,1][i],easing:'ease-in-out'};
+    });
+    active.push(el.animate(frames,{delay:delay,duration:duration}));
+  }
+  /* A stronger gust sometimes carries a leaf away from each edge of the canopy. */
+  function shedLeaves(power,crossing,duration){
+    if(power<.6||innerWidth<=1000)return;
+    document.querySelectorAll('.loose-leaf').forEach(function(leaf,i){
+      var x=i?between(75,85):between(14,24),drift=between(90,160)*power;
+      leaf.style.left=x+'%';
+      active.push(leaf.animate([
+        {transform:'translate(0,10px) rotate(20deg)',opacity:0},
+        {transform:'translate(-20px,54px) rotate(-38deg)',opacity:.85,offset:.22},
+        {transform:'translate(-'+drift*.7+'px,87px) rotate(-125deg) scaleY(.55)',opacity:.75,offset:.5},
+        {transform:'translate(-'+drift*.88+'px,145px) rotate(-202deg)',opacity:.55,offset:.8},
+        {transform:'translate(-'+drift+'px,200px) rotate(-254deg)',opacity:0}
+      ],{duration:duration,delay:crossing*(1-x/100)+duration*.22,easing:'ease-out'}));
+    });
+  }
+  function blow(){
+    var power=between(.28,1),duration=between(3200,5200),crossing=between(600,1450);
+    var full=root.dataset.fx==='full';
+    active=[];
+    vines.forEach(function(vine){
+      if(!vine.offsetWidth)return;
+      var delay=crossing*(1-vine.offsetLeft/innerWidth);
+      var scale=parseFloat(vine.style.getPropertyValue('--size'));
+      var angle=power*(full?18:13)*between(.9,1.12)/Math.sqrt(scale);
+      bend(vine,angle,delay,duration);
+      if(full)bend(vine.querySelector('.v-tip'),angle*.85,delay+160,duration);
+    });
+    if(full){
+      shedLeaves(power,crossing,duration);
+      document.querySelectorAll('.cl-ly,.bokeh,.bush,.crown').forEach(function(layer){
+        var distance=power*parseFloat(layer.dataset.depth)*18;
+        var delay=layer.classList.contains('b-left')||layer.classList.contains('c-left')?crossing:0;
+        active.push(layer.animate([
+          {translate:'0 0'},{translate:-distance+'px -3px',offset:.38},{translate:'0 0'}
+        ],{delay:delay,duration:duration+600,easing:'ease-in-out'}));
+      });
+    }
+    timer=setTimeout(blow,duration+crossing+between(1100,4300));
+  }
+  function sync(){
+    clearTimeout(timer);
+    active.forEach(function(animation){animation.cancel()});
+    active=[];
+    if(document.hidden||root.dataset.world!=='sleepy'||root.dataset.motion==='reduce'||root.dataset.fx==='off')return;
+    timer=setTimeout(blow,between(500,1500));
+  }
+  new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-world','data-fx','data-motion']});
+  document.addEventListener('visibilitychange',sync);
+  sync();
 })();
 /* Time hello: "It's 9:41 pm, good evening!" from the visitor's own clock, in their usual
    12- or 24-hour style. It updates on the minute, and the sky follows the same clock (the hook
