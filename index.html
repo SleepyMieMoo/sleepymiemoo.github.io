@@ -173,7 +173,13 @@ window.siteThemeAuto={mode:'clock',label:'Clock',pick:function(){try{if(localSto
             <span class="rose-team"><span id="rose-count"></span> <span class="sr-only">Rose cannons</span><img src="images/cannon/faye-neutral.svg" alt="Faye" width="42" height="42"></span>
           </div>
           <div class="battle-lane">
-            <svg class="aim-lines" aria-hidden="true" focusable="false"></svg>
+            <i class="battle-gauge" aria-hidden="true"></i>
+            <canvas class="battle-lights" aria-hidden="true"></canvas>
+            <svg class="aim-lines" aria-hidden="true" focusable="false"><circle r="12"/></svg>
+            <canvas class="battle-action" aria-hidden="true"></canvas>
+            <span class="battle-result" role="status" hidden></span>
+            <span class="battle-status sr-only" role="status"></span>
+            <span class="sr-only" id="battle-help">Select a coloured cannon, then choose a target. Escape cancels.</span>
           </div>
         </div>
         <div class="wrap">
@@ -190,7 +196,7 @@ window.siteThemeAuto={mode:'clock',label:'Clock',pick:function(){try{if(localSto
             <div class="w-card">
               <p class="w-kicker">My browser game</p>
               <h2>Cannon Capture</h2>
-              <p>I produce and test this game. Tap a cannon to help Pip or Faye!</p>
+              <p>I produce and test this game. <span class="battle-invite" hidden>Help Pip or Faye! Drag a coloured cannon to aim, or tap it and then a target.</span></p>
               <ul class="w-chips">
                 <li>Six AI bots</li>
                 <li>PC &amp; budget Android</li>
@@ -261,44 +267,6 @@ window.siteThemeAuto={mode:'clock',label:'Clock',pick:function(){try{if(localSto
 
 <footer><div class="wrap footer-row"><span>&copy; 2026 SleepyMie</span><span class="made">Made with <span aria-label="love" role="img">💙</span> and lots of playtesting.</span></div></footer>
 <script src="home.js"></script>
-<!-- The board uses the game's 26-unit cannon radius. Each gun gets its own
-     rotating barrel and capture arc. The team can change mid-reload. -->
-<template id="battle-tower">
-  <svg class="turret-base" viewBox="-34 -34 68 68" aria-hidden="true" focusable="false">
-    <g class="supports">
-      <path d="M-6 -30v-10h12v10z"/>
-      <path d="M-6 -30v-10h12v10z" transform="rotate(120)"/>
-      <path d="M-6 -30v-10h12v10z" transform="rotate(240)"/>
-    </g>
-    <circle class="owner" r="32"/>
-    <path class="gear"/>
-    <circle class="body-round" r="26"/>
-    <path class="body-hex" d="M-26 0l13 -22.5h26l13 22.5 -13 22.5h-26z"/>
-    <circle cx="-6" cy="-7" r="10.9" fill="white" opacity=".24"/>
-    <circle class="capture-ring" r="36.5" pathLength="100" transform="rotate(-90)"/>
-    <g class="turret-barrel">
-      <circle class="badge" cx="-11.5" r="9"/>
-      <circle class="single" cx="-11.5" r="4.5" fill="currentColor"/>
-      <path class="twin" d="M-16 -4h9m-9 4h9m-9 4h9" stroke="currentColor" stroke-width="2.5"/>
-      <g class="gun">
-        <g class="single">
-          <rect x="5.2" y="-6.72" width="48" height="13.44" rx="5"/>
-          <rect class="tip" x="43.36" y="-7.84" width="14.4" height="15.68" rx="5"/>
-        </g>
-        <g class="twin">
-          <rect x="8.84" y="-11.76" width="43.2" height="8.96" rx="3.36"/>
-          <rect x="8.84" y="2.8" width="43.2" height="8.96" rx="3.36"/>
-          <rect class="tip" x="44.84" y="-12.88" width="7.2" height="11.2" rx="1.68"/>
-          <rect class="tip" x="44.84" y="1.68" width="7.2" height="11.2" rx="1.68"/>
-        </g>
-        <rect class="tip" x="4" y="-16" width="9" height="32" rx="2.5"/>
-        <rect class="mount" x="2" y="-13" width="16" height="26" rx="4.5"/>
-        <path d="M5 -10h.1M14 -10h.1M5 10h.1M14 10h.1" stroke-linecap="round" stroke-width="3.5"/>
-      </g>
-    </g>
-  </svg>
-  <span class="reload"><i></i></span>
-</template>
 <script src="battle.js"></script>
 </body>
 </html>

@@ -66,7 +66,7 @@
 
 /* The territory meter sits on the navigation seam. The small plate under
    it reports the number of cannons belonging to each side. */
-#cannon-capture{position:relative;--lane:clamp(142px,20svh,230px);padding:var(--lane) 0 38px}
+#cannon-capture{position:relative;--lane:clamp(clamp(142px,10.5vw,166px),20svh,230px);padding:var(--lane) 0 38px}
 .skirmish{position:absolute;top:0;left:0;width:100%;height:var(--lane)}
 .battle-score{
   position:absolute;z-index:2;top:5px;left:50%;transform:translateX(-50%);display:flex;align-items:center;
@@ -87,57 +87,47 @@
 .battle-toggle.paused::before,.clip-icon{width:0;height:0;border:6px solid transparent;border-right:0;border-left:9px solid currentColor;margin-left:3px}
 .battle-toggle:hover,.clip-control:hover{border-color:var(--accent)}
 .battle-lane{position:absolute;inset:0;max-width:1620px;margin:auto;--diameter:clamp(38px,3.8vw,60px)}
-.aim-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.aim-lines path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:7 6;opacity:.44}
+.battle-gauge{position:absolute;width:var(--diameter);visibility:hidden}
+.battle-lights,.battle-action,.aim-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.battle-lights{mask-image:linear-gradient(to bottom,#000 72%,transparent)}
+@media(min-width:1621px){
+  .battle-lights{
+    mask-image:linear-gradient(to bottom,#000 72%,transparent),linear-gradient(to right,transparent,#000 5% 95%,transparent);
+    mask-composite:intersect
+  }
+}
+.battle-action{z-index:1}
+.aim-lines path{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:8 7;opacity:.48}
+.aim-lines path.manual{stroke:var(--team);stroke-width:4;opacity:1;filter:drop-shadow(0 1px 1px var(--metal))}
+.aim-lines circle{fill:none;stroke:var(--text);stroke-width:2.5;stroke-dasharray:6 5}
 .turret{
-  --edge:color-mix(in srgb,var(--team) 20%,black);
-  --shade:color-mix(in srgb,var(--team) 40%,black);
-  --aura:color-mix(in srgb,var(--team) 40%,transparent);
   position:absolute;translate:-50% -50%;width:max(44px,var(--diameter));height:max(44px,var(--diameter));
-  padding:0;display:grid;place-items:center;background:none;border:none;border-radius:50%;cursor:pointer;
-  color:var(--team);-webkit-tap-highlight-color:transparent;isolation:isolate
+  padding:0;display:grid;place-items:center;background:none;border:none;border-radius:50%;cursor:crosshair;
+  color:var(--team);-webkit-tap-highlight-color:transparent;isolation:isolate;user-select:none;-webkit-user-select:none;
+  -webkit-touch-callout:none
 }
+.turret:not(.free-team){cursor:grab;touch-action:none}
+.turret:not(.free-team):active{cursor:grabbing}
 .turret:focus-visible,.battle-toggle:focus-visible,.clip-control:focus-visible{outline:3px solid var(--text);outline-offset:4px}
-.turret-base{
-  width:var(--diameter);height:var(--diameter);overflow:visible;border-radius:50%;
-  box-shadow:0 0 9px 2px var(--aura),0 0 32px 9px var(--aura);transition:scale .25s,box-shadow .25s
+.turret-base{width:var(--diameter);height:var(--diameter);overflow:visible;pointer-events:none}
+.turret:is(:hover,:focus-visible,.selected,.targeted) .turret-base{filter:drop-shadow(0 0 4px currentColor)}
+.turret.selected::after,.turret.ordered::after{
+  content:"";position:absolute;width:calc(var(--diameter)*1.3);aspect-ratio:1;border-radius:50%;pointer-events:none;
+  border:2px solid var(--text)
 }
-.turret:is(:hover,:focus-visible) .turret-base{scale:1.08;box-shadow:0 0 28px 12px var(--aura)}
-.turret .supports{fill:color-mix(in srgb,currentColor 82%,black);stroke:var(--edge);stroke-linejoin:round;stroke-width:1.6}
-.turret .owner,.turret .gear{fill:var(--ring);stroke:var(--edge);stroke-width:1.5;stroke-linejoin:round}
-.turret .body-round,.turret .body-hex{fill:currentColor;stroke:var(--shade);stroke-width:3}
-.turret .body-hex{stroke-width:4;stroke-linejoin:round}
-.turret:not(.sun-team) :is(.gear,.body-hex),.turret.sun-team .body-round,
-.turret:not(.double) .twin,.turret.double .single,.free-team .reload,.free-team .supports{display:none}
-.capture-ring{fill:none;stroke:var(--challenger,transparent);stroke-width:4;stroke-dasharray:var(--progress,0) 100}
-/* The SVG viewBox runs from -34 to 34. Rotate at the cannon's local origin. */
-.turret-barrel{transform-origin:0 0;transition:rotate .36s ease-in-out}
-.turret .badge,.turret .gun{fill:color-mix(in srgb,currentColor 62%,black);stroke:var(--shade);stroke-width:1.6}
-.turret .gun{stroke:var(--edge);stroke-width:1.35}
-.turret .tip{fill:var(--shade)}
-.turret .mount{fill:color-mix(in srgb,currentColor 50%,black)}
+.turret.ordered:not(.selected)::after{border:1px dashed var(--ink)}
+.capture-ring{fill:none;stroke:var(--challenger,transparent);stroke-width:5;stroke-dasharray:var(--progress,0) 100}
+.free-team .reload{display:none}
 .turret .reload{
-  position:absolute;top:calc(50% + var(--diameter)*.66);width:calc(var(--diameter)*.54);
+  position:absolute;top:calc(50% + var(--diameter)*.73);width:calc(var(--diameter)*.64);
   height:clamp(4px,calc(var(--diameter)*.1),6px);overflow:hidden;
-  background:color-mix(in srgb,var(--edge) 80%,white);border:1px solid var(--edge);border-radius:3px
+  background:var(--metal);border:1px solid var(--metal);border-radius:3px;pointer-events:none
 }
 .reload i{display:block;height:100%;transform-origin:left;background:color-mix(in srgb,currentColor 72%,white)}
-.battle-round,.battle-flash,.battle-spark{
-  position:absolute;pointer-events:none;left:0;top:0;translate:-50% -50%;color:var(--team);border-radius:50%;background:currentColor
+.battle-result{
+  position:absolute;z-index:2;left:50%;top:58%;translate:-50% -50%;padding:6px 16px;border-radius:24px;
+  font-weight:900;color:var(--strong);background:var(--card);border:2px solid var(--border);box-shadow:0 4px 10px var(--shadow-lift)
 }
-.battle-round{
-  width:8px;height:8px;box-shadow:inset 0 0 2px 1px white,0 0 8px 2px currentColor,0 0 18px currentColor;
-  outline:1px solid color-mix(in srgb,var(--metal) 30%,transparent)
-}
-.battle-round::before{content:"";position:absolute;right:65%;top:22%;width:30px;height:55%;border-radius:50%;background:linear-gradient(90deg,transparent,currentColor);opacity:.8}
-.battle-round:not(.special){color:color-mix(in srgb,var(--team) 80%,var(--ink));outline-color:color-mix(in srgb,var(--ink) 70%,transparent)}
-.battle-round:not(.special)::after{content:"";position:absolute;inset:27%;background:white;border-radius:inherit}
-.battle-round.dart{border-radius:1px;width:9px;height:4px}
-.battle-round.dart::before{width:14px}
-.battle-round.special{height:12px;width:12px;background:#fff8cc;color:#ffc433;box-shadow:0 0 5px 2px white,0 0 14px 6px currentColor}
-.battle-round.special::after{content:"";position:absolute;inset:-7px;rotate:45deg;background:inherit;clip-path:polygon(50% 0,59% 41%,100% 50%,59% 59%,50% 100%,41% 59%,0 50%,41% 41%)}
-.battle-flash{width:var(--diameter);height:var(--diameter);background:none;border:2px solid currentColor;box-shadow:0 0 9px currentColor}
-.battle-spark{width:5px;height:5px;box-shadow:0 0 5px currentColor}
 
 /* Keep the board visible until the first frame of Void Gate is ready. */
 .battlefield{
@@ -192,8 +182,6 @@
 @media(max-width:600px){
   :root[data-world="cannon"] .world:not(#cannon-capture){contain:size}
   .battle-lane{--diameter:clamp(27px,8vw,34px)}
-  .battle-round::before{width:16px}
-  .battle-round:not(.special,.dart){width:7px;height:7px}
   .battlefield{width:min(86%,36svh)}
   #cannon-capture .w-card{padding:12px 14px}
   #cannon-capture .w-card :is(h2,p,ul){margin-bottom:8px}
