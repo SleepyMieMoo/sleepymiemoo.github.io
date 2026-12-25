@@ -8,11 +8,11 @@
 <meta name="theme-color" content="#0e1626" media="(prefers-color-scheme: dark)">
 <script>(function(d){d.classList.add('js');var t,f,r,k,n=navigator,c=n.connection,m=function(q){return!!(window.matchMedia&&matchMedia(q).matches)};try{t=localStorage.getItem('theme');f=localStorage.getItem('fx');r=localStorage.getItem('reduceMotion');k=localStorage.getItem('touches')}catch(e){}if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(f!=='full'&&f!=='lite'&&f!=='off'){f=(m('(max-width:600px)')||(n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(c&&c.saveData))?'lite':'full';d.setAttribute('data-fx-auto',f)}d.setAttribute('data-fx',f);d.setAttribute('data-touches',k==='0'?'off':'on');d.setAttribute('data-motion',r==='1'||(r!=='0'&&m('(prefers-reduced-motion: reduce)'))?'reduce':'ok')})(document.documentElement)</script>
 <title>QA writing samples | SleepyMie</title>
-<meta name="description" content="Sample bug reports, a test plan, an API test report and a fix verification log by SleepyMie, junior QA and game tester, based on real work on Cannon Capture, a browser game, and ChocoNeko, a Roblox game.">
+<meta name="description" content="Bug reports, a playtest log, an API test report, a fix verification log and a test plan by SleepyMie, junior QA and game tester, based on real work on Cannon Capture, a browser game, and ChocoNeko, a Roblox game.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SleepyMie">
 <meta property="og:title" content="QA writing samples">
-<meta property="og:description" content="Sample bug reports, a test plan, an API test report and a fix verification log by SleepyMie, junior QA and game tester, based on real work on Cannon Capture, a browser game, and ChocoNeko, a Roblox game.">
+<meta property="og:description" content="Bug reports, a playtest log, an API test report, a fix verification log and a test plan by SleepyMie, junior QA and game tester, based on real work on Cannon Capture, a browser game, and ChocoNeko, a Roblox game.">
 <meta property="og:url" content="https://sleepymiemoo.github.io/qa-samples.html">
 <meta property="og:image" content="https://sleepymiemoo.github.io/images/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -33,7 +33,7 @@
 <body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27V9l6 5h8l6-5v18c0 1-1 2-2 2H8c-1 0-2-1-2-2z" fill="currentColor"/><circle class="logo-face" cx="12.5" cy="19" r="1.6"/><circle class="logo-face" cx="19.5" cy="19" r="1.6"/><path class="logo-mouth" d="M14.5 23q1.5 1.2 3 0" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>SleepyMie</a>
-  <nav aria-label="Main" id="main-nav"><ul><li class="hide-sm"><a href="portfolio.html">Portfolio</a></li><li><a href="portfolio.html#work">Work</a></li><li><a href="qa-samples.html" aria-current="page">QA samples</a></li><li><a href="about-me.html">About me</a></li><li><a href="portfolio.html#contact">Contact</a></li></ul></nav>
+  <nav aria-label="Main" id="main-nav"><ul><li class="hide-sm"><a href="portfolio.html">Portfolio</a></li><li><a href="portfolio.html#work">Work</a></li><li><a href="qa-samples.html" aria-current="page">QA samples</a></li><li><a href="resume.html">R&eacute;sum&eacute;</a></li><li><a href="about-me.html">About me</a></li><li><a href="portfolio.html#contact">Contact</a></li></ul></nav>
   <button type="button" class="theme-toggle" id="theme-toggle" data-mode="system" aria-label="Theme: System. Switch to Light" title="Theme: System" hidden><svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="theme-label">System</span></button>
   <button type="button" class="settings-toggle" id="settings-toggle" aria-haspopup="dialog" aria-expanded="false" aria-label="Site settings" title="Site settings" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -41,150 +41,226 @@
 <main class="wrap">
 <article class="cs qa">
 <h1>QA writing samples</h1>
-<p>Every battle in <a href="cannon-capture.html">Cannon Capture</a> froze for me, even though the automated checks passed. I compared two browsers and a phone, then asked for a test on the same address players use.</p>
-<p>The Cannon Capture report includes my original build, device and performance details. I rewrote two older ChocoNeko reports from messages I sent to the coding agents. Missing details are in <span class="ph">[brackets]</span>.</p>
+<p>Bug reports, a playtest log, a log of fixes I checked, an API test report and a test plan, all from my own two games. If you only read one, make it <a href="#bug-cc">CC-929</a>. It has the report, my first note and how the day went.</p>
+<p>The testing and the raw notes are mine. AI helped me tidy them into these write-ups. The two older ChocoNeko reports come from messages I sent to the coding agents, so anything I didn't write down at the time is marked <span class="ph">[like this]</span>.</p>
 
 <ul class="toc">
 <li><a href="#bug-cc">Cannon Capture &middot; The freeze that passed the automated checks</a></li>
-<li><a href="#bug-1">Bug report 1: Phone and Backpack open, then close</a></li>
+<li><a href="#playtest-log">Cannon Capture &middot; A tutorial playtest: 36 notes in one day</a></li>
+<li><a href="#bug-1">Bug report 1: Phone and Backpack open, then&nbsp;close</a></li>
 <li><a href="#bug-2">Bug report 2: Free cam takes about 5 seconds to open</a></li>
-<li><a href="#test-plan">Test plan: HUD and chat day/night recolour</a></li>
+<li><a href="#fix-verification">Verification log: four lag fixes I retested</a></li>
 <li><a href="#api-report">API test report: Roblox public game APIs (Postman)</a></li>
-<li><a href="#fix-verification">Verification log: three Incrediblox and Settings fixes</a></li>
+<li><a href="#test-plan">Test plan: HUD and chat day/night recolour</a></li>
 </ul>
 <hr />
 <section class="report" id="bug-cc">
-<p class="kicker">Bug report &middot; Cannon Capture &middot; <span class="label">Real bug from November 2026, now fixed</span></p>
-<h2>CC-929: Battles freeze on their first frame on the live site after the Phaser 4 upgrade (every battle, every browser)</h2>
+<p class="kicker">Bug report &middot; Cannon Capture &middot; <span class="label">November 2026, now fixed</span></p>
+<h2>CC-929: Battles freeze on their first frame on the live site after the Phaser 4 upgrade (Brave, Chrome and Android)</h2>
 <dl class="fields">
 <dt>ID</dt><dd>CC-929 (GitHub issue #929)</dd>
 <dt>Date found</dt><dd>Nov 10, 2026</dd>
-<dt>Reported by</dt><dd>SleepyMie</dd>
+<dt>Who did what</dt><dd>I found it, saw it in two browsers and on my phone, and verified the fix. The coding agent found the cause and wrote the fix.</dd>
 <dt>Severity</dt><dd>Critical. No battle could be played on the live game. No workaround.</dd>
-<dt>Priority</dt><dd>P0. Affects every player in every mode that starts a battle.</dd>
+<dt>Priority</dt><dd>P0. Battles are the whole game, and this was the live site.</dd>
 <dt>Component</dt><dd>Game loop / battle start (after the engine upgrade from Phaser 3 to Phaser 4)</dd>
 <dt>Status</dt><dd><span class="status">Closed: fixed in 0.100.39 and verified (Nov 10, 2026)</span></dd>
 </dl>
-<h3>Environment</h3><ul><li>Build: 0.100.38, commit <code>56f0853</code></li><li>Environment: live site, plain address with no extra settings</li><li>PC: Windows, GeForce GTX 1050 Ti, Brave (Chrome 157) and Google Chrome 156</li><li>Phone: Android (the same freeze)</li><li>Maps tried: Crossed (small) on Easy and on Nightmare</li></ul>
+<h3>Environment</h3><ul><li>Build: 0.100.38, commit <code>56f0853</code></li><li>Environment: live site, plain address with no extra settings</li><li>PC: Windows, GeForce GTX 1050 Ti, Brave (Chrome 157) and Google Chrome 156</li><li>Phone: Redmi 14C, Android 16 (the same freeze)</li><li>Maps tried: Crossed (small) on Easy and on Nightmare</li></ul>
 <h3>Preconditions</h3><ul><li>The game has loaded and the main menu's background battle is moving.</li></ul>
 <h3>Steps to reproduce</h3><ol><li>Open the live game on its plain address (no <code>?debug</code> or other settings).</li><li>Press Play vs AI.</li><li>Pick Crossed and any difficulty, then Start battle.</li><li>Watch the board for 10 seconds.</li><li>Open the performance overlay and note the FPS.</li><li>Repeat in a second browser, then on a phone.</li></ol>
 <h3>Expected result</h3><p>The battle starts: cannons fire and can be aimed.</p>
-<h3>Actual result</h3><p>The board shows one frame and never moves. The cannons can't be aimed. The page buttons, Faye's tips and emotes still work, so the game looks alive. No error appears. The main menu's background battle also stops when Play vs AI is pressed.</p>
+<h3>Actual result</h3><p>The board shows one frame and never moves. The cannons can't be aimed. The page buttons, the emotes and the tips from Faye (one of the game's characters) still work, so the game looks alive. No error appears. The main menu's background battle also stops when Play vs AI is pressed.</p>
 <h3>Reproduction rate</h3><p>Every battle I started (2 of 2 browsers on PC, and on my phone).</p>
 <h3>Evidence</h3>
-<p>The performance line I copied from each browser:</p>
-<ul class="attach"><li><code>(Brave) build 56f0853 | Crossed (small, easy) | FPS 0.0 | frame - | logic 11.3/11.3 ms | render 7.50/7.50 ms | 6 cannons, 0 shots</code></li><li><code>(Chrome) build 56f0853 | Crossed (small, nightmare) | FPS 0.0 | frame - | logic - ms | render - ms | 6 cannons, 0 shots | ANGLE (NVIDIA GeForce GTX 1050 Ti)</code></li><li>Screenshots of the frozen board and the stopped menu battle.</li></ul>
-<h3>Notes</h3><ul><li>The coding agent's own test runs played normally, so I asked for a test on the plain address &ldquo;to match 1:1&rdquo; with what players get.</li><li>Cause, as found by the coding agent: a frame cap setting was set to 0, which Phaser 3 accepted but Phaser 4 turns into an invalid number, so the game loop silently stopped. Debug runs never switched that cap on, which is why every test and check missed it.</li><li>Fix: the cap never uses 0, debug runs keep the real cap, and a new test runs the engine's own step with the values the game uses.</li><li>Process change: checks now also play the plain address, not only debug runs.</li></ul>
-<h3>Status / verification</h3><p><strong>Closed: fixed and verified (Nov 10, 2026)</strong></p>
+<p>The performance line I copied from each browser, shortened:</p>
+<ul class="attach"><li><code>(Brave) build 56f0853 | Crossed (small, easy) | FPS 0.0 | frame - | logic 11.3/11.3 ms | render 7.50/7.50 ms | 6 cannons, 0 shots</code></li><li><code>(Chrome) build 56f0853 | Crossed (small, nightmare) | FPS 0.0 | frame - | logic - ms | render - ms | 6 cannons, 0 shots | ANGLE (NVIDIA GeForce GTX 1050 Ti)</code></li></ul>
+<figure class="shot">
+<div class="annotated frozen">
+<img src="images/cannon/freeze-1280.webp" srcset="images/cannon/freeze-640.webp 640w, images/cannon/freeze-1280.webp 1280w" sizes="(min-width: 860px) 820px, calc(100vw - 40px)" width="1280" height="670" loading="lazy" decoding="async" alt="Cannon Capture stuck on the first frame of a battle on the Crossed map. Six cannons, an empty countdown ring in the middle, a match clock at 0:00, and a performance panel that reads 6 cannons, 0 shots.">
+<span aria-hidden="true">1</span><span aria-hidden="true">2</span><span aria-hidden="true">3</span>
+</div>
+<figcaption>The screenshot I sent: the first frame of a battle, and the only one it ever drew.</figcaption>
+<ol class="shot-key">
+<li>The countdown ring is empty</li><li>The clock stays at 0:00</li><li>6 cannons, 0 shots, no FPS</li>
+</ol>
+</figure>
+<h3>Notes</h3><ul><li>The coding agent's own test runs played normally, so I asked for a test on the plain address &ldquo;to match 1:1&rdquo; with what players get.</li><li>Cause, as found by the coding agent: a frame cap setting was set to 0, which Phaser 3 accepted but Phaser 4 turns into an invalid number, so the game loop silently stopped. Debug runs never switched that cap on, which is why every test and check missed it.</li><li>Fix: the cap never uses 0, debug runs keep the real cap, and a new test runs the engine's own step with the values the game uses.</li><li>Process change: before shipping a change to the game loop, the drawing or the menus, the agents now play the plain address too.</li></ul>
+<h3>Status / verification</h3><p><strong>Closed: fixed and verified (Nov&nbsp;10,&nbsp;2026)</strong></p>
 <table class="stack"><thead><tr><th scope="col">Fix</th><th scope="col">My retest</th></tr></thead><tbody>
-<tr><td data-label="Fix">0.100.39 (no 0 frame cap; debug keeps the real cap)</td><td data-label="My retest">Retested on the plain address: battles run, cannons fire and can be aimed. Verified about an hour after the report. Closed.</td></tr>
+<tr><td data-label="Fix">0.100.39 (no 0 frame cap; debug keeps the real cap)</td><td data-label="My retest">Verified on the live site about an hour after the report. Closed.</td></tr>
 </tbody></table>
+<h3>How that day went</h3>
+<p>My first hunch to a verified fix took under an hour and a half. These are my local times on Nov&nbsp;10,&nbsp;2026.</p>
+<dl class="fields times">
+<dt>2:19 am</dt><dd>I've played the beta, and I say this release is ready. So the freeze got past me too.</dd>
+<dt>11:12 am</dt><dd>I say I think the game freezes when you play it, and ask for a live match in a browser, not just tests.</dd>
+<dt>11:21 am</dt><dd>The coding agent has played the live site twice: with a mouse, and on my phone, which is plugged in over USB. No freeze.</dd>
+<dt>11:23 am</dt><dd>I write down what a player sees and attach two screenshots. The agent suspects my browser, Brave.</dd>
+<dt>11:30 am</dt><dd>I show the same freeze in Chrome, send the performance line from both, and ask for a run on the plain address.</dd>
+<dt>11:33 am</dt><dd>The agent sees the freeze too, finds the cause and opens issue #929.</dd>
+<dt>11:45 am</dt><dd>The fix has passed its tests. I say yes to shipping it.</dd>
+<dt>12:31 pm</dt><dd>0.100.39 is live. The agent has played the plain address in both browsers and on my phone.</dd>
+<dt>12:36 pm</dt><dd>I say it's verified. Closed.</dd>
+</dl>
+<figure class="quote-card">
+<blockquote><p>okay hold on, idk why yours work exactly fine, but ill tell you from user side: im using brave browser, both happens in mobile and pc:</p><p>when you start battle, it freezes, no warn at all, then the gameplay is frozen, and but the buttons work fine, this feature (screenshot) also stopped running when i press play vs ai, but works in main menu. 2nd screenshot is the gameplay, that frames been stuck, faye tip works normally, same with emote, cannons arent interactable</p></blockquote>
+<figcaption>&mdash; My 11:23 am note, typos and all. The report above is the tidy version.</figcaption>
+</figure>
+</section>
+<hr />
+<section class="report" id="playtest-log">
+<p class="kicker">Playtest log &middot; Cannon Capture &middot; <span class="label">One day in December 2026, written up from my notes</span></p>
+<h2>Tutorial playtest, Levels 1 to 5: 36 notes over 11 rebuilds (Dec 21, 2026)</h2>
+<dl class="fields">
+<dt>Goal</dt><dd>My words that day: &ldquo;ensure the players really understand tutorial, ensure everything is properly pointed out both in ui design and dialogue&rdquo;</dd>
+<dt>Time</dt><dd>1:50 pm (first build ready) to 8:39 pm (my sign-off)</dd>
+<dt>Build</dt><dd>Prototype builds, released that evening in 0.100.250</dd>
+<dt>Who did what</dt><dd>I played the builds, wrote the notes and signed it off. The coding agent made the changes.</dd>
+<dt>Result</dt><dd><span class="status">Prototype signed off</span> The released version still needs my retest, so issue #1430 is open (December 25, 2026).</dd>
+<dt>Missing</dt><dd><span class="ph">[Not written down at the time: browser, device, and how often I played each level]</span></dd>
+</dl>
+<p>I play a build, write down everything that feels off, then play the next one. I started with Level 1 and worked up. Some notes were ideas, like a win that feels better. These six looked wrong on screen.</p>
+<h3>Six of the 36 notes</h3>
+<table class="stack log"><thead><tr><th scope="col">When</th><th scope="col">What I saw</th><th scope="col">What changed</th><th scope="col">My retest</th></tr></thead><tbody>
+<tr><td data-label="When">3:49 pm, Level 1</td><td data-label="What I saw">The spotlight on the cannon and the yellow box around its reload bar were both slightly off.</td><td data-label="What changed">Both line up. The agent had guessed where the reload bar sits.</td><td data-label="My retest">4:27 pm: passed.</td></tr>
+<tr><td data-label="When">4:27 pm, Level 3</td><td data-label="What I saw">The level seemed to end by itself the moment Faye said &ldquo;Ouch!&rdquo;.</td><td data-label="What changed">It waited until you could read her line: about 3.5 seconds, not 1.6.</td><td data-label="My retest">4:50 pm: no new note on it. At 5:12 pm I asked for a better ending, so now it ends when you capture her cannon.</td></tr>
+<tr><td data-label="When">5:12 pm</td><td data-label="What I saw">The new slow zoom clashed with the zoom on the final hit. It looked different every time, so I said so, and guessed the two were fighting each other.</td><td data-label="What changed">They were, in Levels 1 and 3. Each could overwrite the other, so timing changed the result. Now it's one camera move.</td><td data-label="My retest">5:44 pm: passed.</td></tr>
+<tr><td data-label="When">5:44 pm, Level 3</td><td data-label="What I saw">As the camera zooms back out, the spotlight stays where the cannon used to be.</td><td data-label="What changed">The light follows the cannon until it has faded.</td><td data-label="My retest">No note of its own. Covered by my sign-off.</td></tr>
+<tr><td data-label="When">7:20 pm, back in Level 3</td><td data-label="What I saw">The chains I'd asked for in Level 4 cover the capture meter here.</td><td data-label="What changed">The meter shows through the chains.</td><td data-label="My retest">Covered by my sign-off.</td></tr>
+<tr><td data-label="When">7:21 pm</td><td data-label="What I saw">The chains stay behind when the camera moves, with the same offset as the spotlight earlier.</td><td data-label="What changed">It was the same cause. They follow the cannon too.</td><td data-label="My retest">8:39 pm: signed off.</td></tr>
+</tbody></table>
+<div class="clips">
+<figure class="shot"><img src="images/cannon/tutorial-spotlight.webp" width="535" height="401" loading="lazy" decoding="async" alt="A cannon at 50% captured. The round spotlight sits to the right of the cannon instead of around it."><figcaption><strong>5:44 pm &middot; The spotlight</strong> The camera has moved. The light hasn't.</figcaption></figure>
+<figure class="shot"><img src="images/cannon/tutorial-chains.webp" width="478" height="358" loading="lazy" decoding="async" alt="A cannon wrapped in a square of white chains. The chains hide part of the pink ring that shows how far it has been captured."><figcaption><strong>7:20 pm &middot; The chains</strong> The pink ring is the capture meter, and the chains cover part of it.</figcaption></figure>
+</div>
+<h3>Still open</h3>
+<p>The released version needs the same pass on the live game, with the browser and device written down this time.</p>
 </section>
 <hr />
 <section class="report" id="bug-1">
-<p class="kicker">Bug report 1 &middot; <span class="label">Retrospective write-up of a real bug, now fixed</span></p>
+<p class="kicker">Bug report 1 &middot; <span class="label">Retrospective write-up, now fixed</span></p>
 <h2>CN-BUG-001: HUD Phone and Backpack panels open and immediately close on click (about 4 in 10 clicks, depends on the join)</h2>
 <dl class="fields">
 <dt>ID</dt><dd>CN-BUG-001</dd>
 <dt>Date found</dt><dd>Sep 3, 2026</dd>
-<dt>Reported by</dt><dd>SleepyMie (first spotted by a friend playtesting the live game, which is published but not yet publicly launched)</dd>
+<dt>Who did what</dt><dd>A friend spotted it first while playtesting the live game, which is published but not yet publicly launched. I narrowed it down, retested every fix and asked for the click log. The coding agents found the causes and wrote the fixes.</dd>
 <dt>Severity</dt><dd>High. Two core HUD buttons were unreliable in the live game. Workaround: click again.</dd>
 <dt>Priority</dt><dd>P1. Affects every player who joins into the bad state.</dd>
 <dt>Component</dt><dd>HUD: Phone button, Backpack button</dd>
-<dt>Status</dt><dd><span class="status">Closed: fixed and verified (Sep 3, 2026)</span></dd>
+<dt>Status</dt><dd><span class="status">Closed: fixed and verified (Sep&nbsp;3,&nbsp;2026)</span></dd>
 </dl>
-<h3>Environment</h3><ul><li>Build: <span class="ph">[version]</span></li><li>Environment: live (published) game, also checked in Roblox Studio</li><li>Place: <span class="ph">[place where observed]</span></li><li>Platform: PC, mouse input. Device: <span class="ph">[device model]</span>. OS: <span class="ph">[OS version]</span></li><li>Second tester: a friend on their own machine, live game</li></ul>
+<h3>Environment</h3><ul><li>Environment: live (published) game, also checked in Roblox Studio</li><li>Place: Hub. The ticket lists TD Survival as affected too.</li><li>Platform: PC, mouse input</li><li>Second tester: a friend on their own machine, live game</li><li><span class="ph">[Not written down at the time: build, device and OS]</span></li></ul>
 <h3>Preconditions</h3><ul><li>Player has joined the game and the HUD has finished loading.</li><li>Phone and Backpack panels are closed.</li></ul>
 <h3>Steps to reproduce</h3><ol><li>Join the live game.</li><li>When the HUD appears, click the Phone button once.</li><li>Watch the Phone panel for about 2 seconds, then close it if it opened.</li><li>Repeat steps 2 and 3 ten times and count how many clicks leave the panel open.</li><li>Repeat steps 2 to 4 with the Backpack button.</li><li>Leave and rejoin, then repeat steps 2 to 5.</li><li>Respawn the character, then repeat steps 2 to 5.</li></ol>
 <h3>Expected result</h3><p>Each click opens the panel and it stays open until the player closes it.</p>
-<h3>Actual result</h3><p>On roughly 4 in 10 clicks the panel opens and closes again straight away, so it looks like the button did nothing. How often it happens depends on the join: in some sessions the buttons worked fine, and one tester could open them without problems while it failed for another. During later retests a new pattern showed up where only one of the two buttons worked.</p>
+<h3>Actual result</h3><p>On roughly 4 in 10 clicks the panel opens and closes again straight away, so it looks like the button did nothing. How often it happens depends on the join: in some sessions the buttons worked fine, and they could work for one tester while failing for another. During later retests a new pattern showed up where only one of the two buttons worked.</p>
 <h3>Reproduction rate</h3><p>About 4 in 10 clicks in affected sessions (my rough count). Not every session is affected; it depends on the join.</p>
-<h3>Evidence / attachments</h3><ul class="attach"><li><span class="ph">[CLIP: clicking Phone and Backpack repeatedly]</span></li><li><span class="ph">[Log: click probe output, before and after the fix]</span></li></ul>
-<h3>Notes</h3><ul><li>Narrowing down: I had my friend rejoin and respawn to test a few theories, and concluded the problem started on join rather than from anything later in the session.</li><li>I hadn't changed these two buttons in a while, so I suspected another change had broken them.</li><li>Cause, as found by the coding agent over three fixes: (1) a timing issue in how the buttons were wired up on join; (2) one click was being handled twice, so the panel toggled open and then closed; (3) the panel opened on mouse-down, and the dark full-screen background behind it closed it again on mouse-up. Larger panels hid the problem because they cover the top of the screen.</li><li>I asked for a click probe (logging every step of a click) to confirm the final fix. The probe was left in the code but switched off, so it can be turned back on if the bug returns.</li></ul>
-<h3>Status / verification</h3><p><strong>Closed: fixed and verified (Sep 3, 2026)</strong></p>
+<h3>Evidence / attachments</h3><p>The click probe logged every step of a click, in order:</p><ol><li>The mouse went down on the button.</li><li>The game received the click.</li><li>The button's code ran and was allowed to open the panel.</li><li>The panel opened.</li><li>The panel was still open a moment later.</li></ol><p>If a panel opened and closed again within one frame, the log called it a &ldquo;bounce&rdquo;.</p>
+<h3>Notes</h3><ul><li>Narrowing down: I had my friend rejoin and respawn to test a few theories, and concluded the problem started on join rather than from anything later in the session.</li><li>I hadn't changed these two buttons in a while, so I suspected another change had broken them.</li><li>Cause, as found by the coding agent over three fixes: (1) a timing issue in how the buttons were wired up on join; (2) one click was being handled twice, so the panel toggled open and then closed; (3) the fix for that opened the panel on mouse-down instead, and the dark full-screen background behind it closed it again on mouse-up. Larger panels hid the problem because they cover the top of the screen.</li><li>So one fix brought the next bug with it. That's why I retest each one, even when it comes back as done.</li><li>I asked for a click probe (logging every step of a click) to confirm the final fix. The probe was left in the code but switched off, so it can be turned back on if the bug returns.</li></ul>
+<h3>Status / verification</h3><p><strong>Closed: fixed and verified (Sep&nbsp;3,&nbsp;2026)</strong></p>
 <table class="stack"><thead><tr><th scope="col">Fix</th><th scope="col">My retest</th></tr></thead><tbody>
 <tr><td data-label="Fix">Fix 1 (join timing)</td><td data-label="My retest">Retested: still failing.</td></tr>
 <tr><td data-label="Fix">Fix 2 (click handled twice)</td><td data-label="My retest">Retested: still intermittent.</td></tr>
-<tr><td data-label="Fix">Fix 3 (mouse-down / mouse-up)</td><td data-label="My retest">Retested: a new pattern where sometimes only one of the two buttons worked. Requested a click probe.</td></tr>
-<tr><td data-label="Fix">Final check</td><td data-label="My retest">Probe logs showed the full click path completing on every click, and both panels opened and stayed open in my retest. Closed.</td></tr>
+<tr><td data-label="Fix">Fix 3 (mouse-down / mouse-up, a side effect of fix 2)</td><td data-label="My retest">Retested: a new pattern where sometimes only one of the two buttons worked. Requested a click probe.</td></tr>
+<tr><td data-label="Fix">Final check</td><td data-label="My retest">With the probe running, every click went all the way through, and both panels opened and stayed open. No fourth fix is on record. Closed.</td></tr>
+<tr><td data-label="Fix">Afterwards</td><td data-label="My retest">No new reports. The HUD and the phone were rebuilt over the next few days, and the probe's own ticket was closed on Sep&nbsp;30,&nbsp;2026.</td></tr>
 </tbody></table>
 </section>
 <hr />
 <section class="report" id="bug-2">
-<p class="kicker">Bug report 2 &middot; <span class="label">Retrospective write-up of a real bug, now fixed</span></p>
-<h2>CN-BUG-002: Incrediblox: free cam takes about 5 seconds to open after pressing Cam (5,032 ms in timing log)</h2>
+<p class="kicker">Bug report 2 &middot; <span class="label">Retrospective write-up, now fixed</span></p>
+<h2>CN-BUG-002: Incrediblox: free cam takes about 5 seconds to open after pressing Cam (5,032&nbsp;ms in timing log)</h2>
 <dl class="fields">
 <dt>ID</dt><dd>CN-BUG-002</dd>
 <dt>Date found</dt><dd>Sep 11, 2026</dd>
-<dt>Reported by</dt><dd>SleepyMie</dd>
+<dt>Who did what</dt><dd>I found it, retested the first fix, and asked for the timing log that gave the cause away. The coding agent found the cause and wrote the fixes.</dd>
 <dt>Severity</dt><dd>Medium. The feature works in the end, but there is a long, unexplained wait with no feedback.</dd>
 <dt>Priority</dt><dd>P2. Noticeable delay on a player-facing feature, no data loss or crash.</dd>
 <dt>Component</dt><dd>Incrediblox: free cam (Cam button); also related to the phone</dd>
-<dt>Status</dt><dd><span class="status">Closed: fixed and verified (Sep 11, 2026)</span></dd>
+<dt>Status</dt><dd><span class="status">Closed: fixed and verified (Sep&nbsp;11,&nbsp;2026)</span></dd>
 </dl>
-<h3>Environment</h3><ul><li>Build: <span class="ph">[version]</span></li><li>Environment: Roblox Studio playtest (timing log captured here). Live: <span class="ph">[confirm whether also checked live]</span></li><li>Place: Incrediblox</li><li>Platform: PC. Device: <span class="ph">[device model]</span>. OS: <span class="ph">[OS version]</span></li><li>Compared against: Hub place, where the same shared code did not have this delay</li></ul>
+<h3>Environment</h3><ul><li>Environment: Roblox Studio playtest, where the timing log was taken</li><li>Place: Incrediblox</li><li>Platform: PC</li><li>Compared against: Hub place, where the same shared code did not have this delay</li><li><span class="ph">[Not written down at the time: build, device, OS, and how many times I tried]</span></li></ul>
 <h3>Preconditions</h3><ul><li>Player is in the Incrediblox place and fully loaded.</li><li>Free cam is closed.</li></ul>
 <h3>Steps to reproduce</h3><ol><li>Start a playtest in the Incrediblox place.</li><li>Wait for the HUD to finish loading.</li><li>Press the Cam button.</li><li>Time how long it takes until the free cam controls respond (use the timing log between the click and "free cam ready").</li><li>Close free cam and repeat a few times.</li><li>Open the phone and note whether it has a similar delay.</li></ol>
 <h3>Expected result</h3><p>Free cam opens straight away after pressing Cam, apart from the short intended overlay animation.</p>
-<h3>Actual result</h3><p>Free cam takes about 5 seconds to become usable. The timing log shows 5,032 ms between the click and "free cam ready". The phone showed a similar lag in this place.</p>
-<h3>Reproduction rate</h3><p><span class="ph">[x of y attempts; exact count not recorded at the time]</span></p>
-<h3>Evidence / attachments</h3><ul class="attach"><li><span class="ph">[CLIP: free cam opening, before vs after]</span></li><li><span class="ph">[Log: timing log showing 5,032 ms between click and free cam ready]</span></li></ul>
-<h3>Notes</h3><ul><li>The first fix removed an intentional overlay delay of about 3 seconds. I retested and the long delay was still there, so I asked for timing logs between the click and "free cam ready", ran them and pasted the output.</li><li>Because the phone had a similar lag, I asked the agent to compare against the Hub place.</li><li>Cause, as found by the coding agent: code shared with the phone waited up to 5 seconds for a player-controls module that wasn't where it expected in this place (in Incrediblox it sat in a different location than in Hub). The 5,032 ms in the log matched that 5-second wait.</li><li>Fix: the code no longer waits and checks both locations. On the agent's advice I also turned on a Studio setting for the default player module.</li></ul>
-<h3>Status / verification</h3><p><strong>Closed: fixed and verified (Sep 11, 2026)</strong></p>
+<h3>Actual result</h3><p>Free cam takes about 5 seconds to become usable. The timing log shows 5,032&nbsp;ms between the click and "free cam ready". The phone showed a similar lag in this place.</p>
+<h3>Evidence</h3><p>The timing log I ran and pasted: <code>5,032&nbsp;ms</code> between the click and &ldquo;free cam ready&rdquo;.</p>
+<h3>Notes</h3><ul><li>The first fix removed an intentional overlay delay of about 3 seconds. I retested and the long delay was still there, so I asked for timing logs between the click and "free cam ready", ran them and pasted the output.</li><li>Because the phone had a similar lag, I asked the agent to compare against the Hub place.</li><li>Cause, as found by the coding agent: code shared with the phone waited up to 5 seconds for a player-controls module that wasn't where it expected in this place (in Incrediblox it sat in a different location than in Hub). The 5,032&nbsp;ms in the log matched that 5-second wait.</li><li>Fix: the code no longer waits and checks both locations. On the agent's advice I also turned on a Studio setting for the default player module.</li></ul>
+<h3>Status / verification</h3><p><strong>Closed: fixed and verified (Sep&nbsp;11,&nbsp;2026)</strong></p>
 <table class="stack"><thead><tr><th scope="col">Fix</th><th scope="col">My retest</th></tr></thead><tbody>
 <tr><td data-label="Fix">Fix 1 (removed ~3 s overlay delay)</td><td data-label="My retest">Retested: still slow. Requested timing logs.</td></tr>
 <tr><td data-label="Fix">Fix 2 (no waiting, checks both locations, plus Studio setting)</td><td data-label="My retest">Retested: Cam opened straight away. Closed.</td></tr>
 </tbody></table>
 </section>
 <hr />
-<section class="report" id="test-plan">
-<p class="kicker">Test plan &middot; <span class="label">Sample test plan for a real change</span></p>
-<h2>CN-TP-001: Test plan: HUD and chat day/night recolour (regression)</h2>
-<dl class="fields"><dt>Plan ID</dt><dd>CN-TP-001</dd><dt>Build under test</dt><dd><span class="ph">[version]</span></dd><dt>Tester</dt><dd>SleepyMie</dd><dt>Dates</dt><dd><span class="ph">[start date]</span> to <span class="ph">[end date]</span></dd></dl>
-<h3>Summary of the change</h3><p>The always-on HUD now changes colour gradually with the in-game day/night cycle so bright themes aren't glaring in daytime. Other panels, such as the chat, phone and backpack, pick up the day/night colours when they're opened instead of updating all the time. Players can turn this off with a toggle in the Theme tab (on by default). This plan checks that the change works, doesn't flicker, stays cheap on frame time, and hasn't broken anything nearby.</p>
-<h3>In scope</h3><ul><li>Always-on HUD colours during day, night and the transitions between them.</li><li>Chat panel colours and text readability (including the contrast stroke) at day and night.</li><li>Panels that recolour when opened (phone, backpack, others).</li><li>Theme tab toggle, on and off, and its default.</li><li>All five themes: Chocolate, Dark Choco, Vanilla, Strawberry, Blueberry.</li><li>Frame time of the recolour in Studio.</li><li>Rejoin and respawn behaviour.</li><li>Mobile HUD layout after the change.</li></ul>
-<h3>Out of scope</h3><ul><li>The day/night lighting itself (sky, sun, world lighting).</li><li>New theme designs or colour choices (design review, not regression).</li><li>Chat features unrelated to colour (sending, whispers, filtering).</li><li>Detailed performance profiling on specific low-end devices.</li></ul>
-<h3>Environments</h3><dl class="fields"><dt>Roblox Studio</dt><dd>PC playtest and Studio phone emulator. Used for frame-time checks.</dd><dt>Live (published) game</dt><dd>PC <span class="ph">[device model / OS]</span> and mobile phone <span class="ph">[device model / OS]</span>.</dd><dt>Places</dt><dd>Hub, TD Survival, Incrediblox, Cooking (Cooking uses the Hub HUD).</dd><dt>Tools</dt><dd>In-game /time admin command to jump between day and night; Studio MicroProfiler or a timing log for frame time; screen recording for flicker checks.</dd></dl>
-<h3>Entry criteria</h3><ul><li>The change is published to the test place and the build number is recorded.</li><li>The developer's own smoke test passes (HUD loads, no errors in the Output log).</li><li>Tester has admin access for the /time command.</li></ul>
-<h3>Exit criteria</h3><ul><li>All P1 cases pass in both Studio and live.</li><li>No open High or Critical bugs against this change.</li><li>Recolour frame time in Studio is close to the ~2&ndash;3 ms reference (exact threshold: <span class="ph">[ms]</span>).</li><li>No visible flicker in screen recordings on PC or mobile.</li><li>Any P2/P3 failures are logged with a decision (fix now or later).</li></ul>
-<h3>Test cases</h3>
-<table class="stack cases"><thead><tr><th scope="col">ID</th><th scope="col">Area</th><th scope="col">Steps</th><th scope="col">Expected</th><th scope="col">Priority</th></tr></thead><tbody>
-<tr><td data-label="ID">TC-01</td><td data-label="Area">HUD recolour</td><td data-label="Steps">Set time to just before dusk with /time. Watch the HUD through the change into night.</td><td data-label="Expected">HUD colours shift gradually from day to night. Text and icons stay readable.</td><td data-label="Priority">P1</td></tr>
-<tr><td data-label="ID">TC-02</td><td data-label="Area">Flicker</td><td data-label="Steps">Screen-record dawn and dusk transitions with the HUD and chat open. Step through the clip frame by frame.</td><td data-label="Expected">No flashes, blinks or frames where colours snap back and forth.</td><td data-label="Priority">P1</td></tr>
-<tr><td data-label="ID">TC-03</td><td data-label="Area">Frame time</td><td data-label="Steps">In Studio, run the MicroProfiler (or timing log) during a transition. Note the recolour cost.</td><td data-label="Expected">Recolour cost is about 2&ndash;3 ms, matching the Studio reference. Note anything clearly above it.</td><td data-label="Priority">P1</td></tr>
-<tr><td data-label="ID">TC-04</td><td data-label="Area">Chat panel</td><td data-label="Steps">Open chat at day, then at night. Send a few messages in each.</td><td data-label="Expected">Chat colours match the time of day. Text and contrast stroke are readable on both.</td><td data-label="Priority">P1</td></tr>
-<tr><td data-label="ID">TC-05</td><td data-label="Area">Panels on open</td><td data-label="Steps">Close the phone and backpack. Change day to night. Open each panel.</td><td data-label="Expected">Panels open with the current night colours already applied. No visible colour swap after opening.</td><td data-label="Priority">P2</td></tr>
-<tr><td data-label="ID">TC-06</td><td data-label="Area">Theme toggle</td><td data-label="Steps">Turn the day/night toggle off in the Theme tab. Change time. Turn it back on.</td><td data-label="Expected">Off: HUD keeps the base theme colours. On: HUD adapts again without needing a rejoin.</td><td data-label="Priority">P1</td></tr>
-<tr><td data-label="ID">TC-07</td><td data-label="Area">Toggle default</td><td data-label="Steps">Join with a player who has never changed the setting. Open the Theme tab.</td><td data-label="Expected">Toggle is on by default.</td><td data-label="Priority">P2</td></tr>
-<tr><td data-label="ID">TC-08</td><td data-label="Area">All themes</td><td data-label="Steps">Switch through all five themes at day and at night.</td><td data-label="Expected">Each theme is readable in both. Bright themes are not glaring in daytime.</td><td data-label="Priority">P2</td></tr>
-<tr><td data-label="ID">TC-09</td><td data-label="Area">Theme switch mid-transition</td><td data-label="Steps">Start a dusk transition, then change theme halfway through.</td><td data-label="Expected">New theme applies cleanly. No mixed colours or flicker.</td><td data-label="Priority">P3</td></tr>
-<tr><td data-label="ID">TC-10</td><td data-label="Area">Rejoin and respawn</td><td data-label="Steps">Set time to night. Leave and rejoin. Then respawn. Repeat with the toggle off.</td><td data-label="Expected">HUD shows the correct colours for the current time straight after loading. Toggle setting behaves as designed (<span class="ph">[saved or reset: confirm]</span>).</td><td data-label="Priority">P1</td></tr>
-<tr><td data-label="ID">TC-11</td><td data-label="Area">Mobile layout</td><td data-label="Steps">On a phone (live) and the Studio emulator, check the HUD at day and night.</td><td data-label="Expected">Layout unchanged: hotbar and level bar fully on screen, hamburger menu works. Colours adapt the same as on PC.</td><td data-label="Priority">P1</td></tr>
-<tr><td data-label="ID">TC-12</td><td data-label="Area">Places and Studio vs live</td><td data-label="Steps">Repeat TC-01 and TC-06 in each live place and compare with Studio.</td><td data-label="Expected">Same behaviour in Hub, TD Survival, Incrediblox and Cooking, and in Studio vs live.</td><td data-label="Priority">P2</td></tr>
-</tbody></table>
-<h3>Risks</h3><table class="stack"><thead><tr><th scope="col">Risk</th><th scope="col">How I reduce it</th></tr></thead><tbody>
-<tr><td data-label="Risk">Studio and live behave differently.</td><td data-label="How I reduce it">Run P1 cases on the published game, not just Studio.</td></tr>
-<tr><td data-label="Risk">Frame time is only measured in Studio, not on low-end phones.</td><td data-label="How I reduce it">Check mobile by feel and screen recording. Note any stutter for a follow-up measurement.</td></tr>
-<tr><td data-label="Risk">Panels that recolour on open might flash the old colour first.</td><td data-label="How I reduce it">TC-05 and frame-by-frame review of recordings.</td></tr>
-<tr><td data-label="Risk">Some themes may lose contrast at night or be too bright by day.</td><td data-label="How I reduce it">TC-08 covers every theme at both times.</td></tr>
-<tr><td data-label="Risk">Small test group (one main tester, limited devices).</td><td data-label="How I reduce it">List the exact devices used in the sign-off. Ask a second tester for a mobile pass if possible.</td></tr>
-<tr><td data-label="Risk">Transitions are slow to wait for naturally.</td><td data-label="How I reduce it">Use the /time command, plus one natural transition to confirm.</td></tr>
-</tbody></table>
-<h3>Sign-off</h3><dl class="fields"><dt>Tested by</dt><dd>SleepyMie</dd><dt>Build</dt><dd><span class="ph">[version]</span></dd><dt>Devices</dt><dd><span class="ph">[PC model / OS]</span>, <span class="ph">[phone model / OS]</span></dd><dt>Result</dt><dd><span class="ph">[Pass / Pass with known issues / Fail]</span></dd><dt>Open issues</dt><dd><span class="ph">[bug IDs or none]</span></dd><dt>Release approved by</dt><dd><span class="ph">[name / role]</span>  Date: <span class="ph">[date]</span></dd></dl>
+<section class="report" id="fix-verification">
+<p class="kicker">Fix verification log &middot; ChocoNeko &middot; <span class="label">October 2026, from our public tracker</span></p>
+<h2>Verification log: four lag fixes in Incrediblox (Oct 6 and 7, 2026)</h2>
+<p>Incrediblox is ChocoNeko's music-mixing place. All four fixes were about lag, where &ldquo;it looks fine&rdquo; isn't enough. The MicroProfiler is Roblox's tool for timing every frame. The coding agents wrote the fixes, and I retested them.</p>
+<h3>1. Moving the mouse across the columns caused lag spikes</h3>
+<figure class="comparison">
+<figcaption>Worst frame while sweeping the mouse across the columns</figcaption>
+<div><span>Before &middot; v775</span><strong>17.65 ms</strong><small>Average 9.13 ms</small></div>
+<div><span>My retest &middot; v777</span><strong>11.13 ms</strong><small>Average 6.62 ms. That worst frame came from my screenshot tool.</small></div>
+</figure>
+<dl class="fields">
+<dt>What changed</dt><dd>The hover panel used to be rebuilt from about 60 pieces every time the mouse reached another column. Now it's built once, then shown, hidden or moved.</dd>
+<dt>What I did</dt><dd>I repeated the report's steps in the published game with the MicroProfiler open, then tried the panel's buttons. They worked.</dd>
+<dt>Why it matters</dt><dd>At 60 frames a second, a frame has 16.7&nbsp;ms. The old worst frame missed that.</dd>
+<dt>Status</dt><dd><span class="status">Verified in the published game, v777 (Oct&nbsp;6,&nbsp;2026)</span></dd>
+<dt>Tracker</dt><dd><a href="https://github.com/SleepyMieMoo/choconeko-qa/issues/2" target="_blank" rel="noopener">choconeko-qa #2</a></dd>
+</dl>
+<h3>2. Dragging one slider redrew the whole mixer</h3>
+<p>Code review found this one on v777. I ran six checks in the published game:</p>
+<ol>
+<li>Drag a character's volume from 100% to 0% and back. The sound changes while I hold it, and the character dims at 0%.</li>
+<li>Let go and hover over them again. The slider shows the same value.</li>
+<li>Drag an EQ band, the master volume, the master EQ and the fade handles. The sound changes as I drag.</li>
+<li>Drag a slider off the Roblox window, let go out there, then come back and click. Nothing is stuck.</li>
+<li>Mute, add and remove characters. The stage updates straight away.</li>
+<li>Leave the mix and come back. No red errors in the Output log.</li>
+</ol>
+<dl class="fields">
+<dt>Result</dt><dd>All six passed. I noted that it ran better too, but no timings.</dd>
+<dt>Status</dt><dd><span class="status">Verified in the published game (Oct&nbsp;6,&nbsp;2026)</span></dd>
+<dt>Tracker</dt><dd><a href="https://github.com/SleepyMieMoo/choconeko-qa/issues/3" target="_blank" rel="noopener">choconeko-qa #3</a></dd>
+</dl>
+<h3>3. The beat bounce made new animations on every beat</h3>
+<p>About 16 of them, found in code review on v782. Now each label and card keeps one and replays it. The fix is meant to look exactly the same, so looking at it isn't enough. These are the five checks it passed in Studio before I let it out:</p>
+<ol>
+<li>It looks the same as before.</li>
+<li>Next to the live v782 in the MicroProfiler, there's no repeating spike on the beat, and it isn't heavier overall.</li>
+<li>The cards stay in place after a resize, a device switch and Hide UI.</li>
+<li>The hover card doesn't jump back.</li>
+<li>Turn the beat effects off and on, then leave and come back. No errors.</li>
+</ol>
+<dl class="fields">
+<dt>Status</dt><dd><span class="status">Verified before publishing as v795 (Oct&nbsp;7,&nbsp;2026)</span></dd>
+<dt>Tracker</dt><dd><a href="https://github.com/SleepyMieMoo/choconeko-qa/issues/7" target="_blank" rel="noopener">choconeko-qa #7</a></dd>
+</dl>
+<h3>4. Dragging in the colour picker repainted the whole theme</h3>
+<dl class="fields">
+<dt>What changed</dt><dd>Dragging only previews the colour now. It's applied and saved once, when you let go.</dd>
+<dt>What I saw</dt><dd>No more steady spikes while dragging.</dd>
+<dt>Status</dt><dd><span class="status">Verified on PC, v782 (Oct&nbsp;7,&nbsp;2026)</span></dd>
+<dt>Tracker</dt><dd><a href="https://github.com/SleepyMieMoo/choconeko-qa/issues/4" target="_blank" rel="noopener">choconeko-qa #4</a></dd>
+</dl>
+<p><span class="ph">[Not written down at the time: timings for fixes 2, 3 and 4]</span></p>
 </section>
 <hr />
 <section class="report" id="api-report">
-<p class="kicker">API test report &middot; <span class="label">My first Postman test run, on real public APIs</span></p>
+<p class="kicker">API test report &middot; <span class="label">My first Postman test run</span></p>
 <h2>Testing Roblox's public game APIs on ChocoNeko (Postman)</h2>
 <dl class="fields">
 <dt>Tester</dt><dd>SleepyMie</dd>
-<dt>Date</dt><dd>6 Oct 2026 (Asia/Manila)</dd>
+<dt>Date</dt><dd>Oct 6, 2026</dd>
 <dt>Tool</dt><dd>Postman Desktop (Windows)</dd>
 <dt>What I tested</dt><dd>6 public Roblox GET endpoints, called for my game ChocoNeko (placeId <code>129419556998762</code>, universeId <code>9997995956</code>). None of them need a login.</dd>
 <dt>Result</dt><dd><span class="status">All 6 returned 200 OK &middot; 20 of 20 recorded tests passed</span></dd>
 </dl>
 <h3>Summary</h3>
-<p>All 6 requests returned <code>200 OK</code>. 20 of 20 recorded tests passed across 5 requests. For request 2 I didn't record the test results, so I checked it by hand on a second run. I also made 3 observations that aren't bugs but are worth knowing.</p>
+<p>All 6 requests returned <code class="nb">200 OK</code>. 20 of 20 recorded tests passed across 5 requests. For request 2 I didn't record the test results, so I checked it by hand on a second run. I also made 3 observations that aren't bugs but are worth knowing.</p>
 <h3>Automated tests (4 per request)</h3>
 <p>Every request runs these three tests:</p>
 <ul><li>Status is 200</li><li>Content-Type is JSON</li><li>Body is parseable JSON</li></ul>
@@ -212,51 +288,51 @@
 <h3>Details</h3>
 <p><strong>1. Resolve Place to Universe ID.</strong> The response returned <code>universeId: 9997995956</code>, which matches the expected value.</p>
 <p><strong>2. Get Game Details.</strong></p>
-<ul><li>First run: I used the wrong universe ID and got <code>200 OK</code> with an empty <code>data: []</code>.</li><li>Second run: I re-checked the ID with request 1 and ran it again with the right one. This time it returned <code>200 OK</code> with one game object.</li><li>The game has <code>isContentRestricted: true</code>. Because of that, the values are placeholders: name <code>[TITLE UNAVAILABLE]</code>, <code>id</code> 0, <code>playing</code> 0, <code>visits</code> 0, <code>favoritedCount</code> 0, and dates of <code>0001-01-01</code>. All the expected fields are there, but the values aren't real.</li></ul>
+<ul><li>First run: I used the wrong universe ID and got <code class="nb">200 OK</code> with an empty <code>data: []</code>.</li><li>Second run: I re-checked the ID with request 1 and ran it again with the right one. This time it returned <code class="nb">200 OK</code> with one game object.</li><li>The game has <code>isContentRestricted: true</code>. Because of that, the values are placeholders: name <code>[TITLE UNAVAILABLE]</code>, <code>id</code> 0, <code>playing</code> 0, <code>visits</code> 0, <code>favoritedCount</code> 0, and dates of <code class="nb">0001-01-01</code>. All the expected fields are there, but the values aren't real.</li></ul>
 <p><strong>3. Get Game Votes.</strong> The <code>id</code> matches the universe. It shows 4 upvotes and 0 downvotes, so this is real data even though game details are restricted.</p>
 <p><strong>4. Get Favorites Count.</strong> <code>favoritesCount</code> is 5. This is real data, unlike the 0 shown in game details.</p>
 <p><strong>5. Get Game Icon Thumbnail.</strong> <code>targetId</code> matches the universe, <code>state</code> is <code>Completed</code>, and <code>imageUrl</code> is an https link. I opened the URL in a browser and it shows the ChocoNeko icon at 512&times;512.</p>
 <p><strong>6. List Places in Universe.</strong> There are 6 places and only one page (<code>nextPageCursor: null</code>). ChocoNeko's place <code>129419556998762</code> is in the list with the right universeId. The 6 places include a test place, and one of them has a dev-labelled title.</p>
 <h3>Observations</h3>
-<ol><li><strong>A wrong ID returns empty data instead of an error.</strong> A wrong universe ID gives <code>200 OK</code> with an empty <code>data</code> list. Anything that uses this API should check for empty data, not just the status code.</li><li><strong>Restricted data doesn't match across endpoints.</strong> Game details hides everything (0 visits, 0 favourites), but the votes, favourites and places endpoints still return real values. Don't trust zeros from game details while the game is content restricted.</li><li><strong>Test and dev places can be seen publicly.</strong> A test place and the dev label on the main place are visible to anyone through a public API. This isn't a bug, but it's worth deciding whether that's okay. Five of the six places also have an empty description.</li></ol>
+<ol><li><strong>A wrong ID returns empty data instead of an error.</strong> A wrong universe ID gives <code class="nb">200 OK</code> with an empty <code>data</code> list. Anything that uses this API should check for empty data, not just the status code.</li><li><strong>Restricted data doesn't match across endpoints.</strong> Game details hides everything (0 visits, 0 favourites), but the votes, favourites and places endpoints still return real values. Don't trust zeros from game details while the game is content restricted.</li><li><strong>Test and dev places can be seen publicly.</strong> A test place and the dev label on the main place are visible to anyone through a public API. This isn't a bug, but it's worth deciding whether that's okay. Five of the six places also have an empty description.</li></ol>
 <h3>What I'd do differently next time</h3>
 <ul><li>Write down status, time and test results for every request.</li><li>When a result changes between runs, note exactly what I changed before re-running.</li></ul>
 </section>
 <hr />
-<section class="report" id="fix-verification">
-<p class="kicker">Fix verification log &middot; <span class="label">Real fixes, checked before I called them done</span></p>
-<h2>Verification log: three Incrediblox and Settings fixes (Oct 7, 2026)</h2>
-<p>I playtested and verified these three ChocoNeko fixes on Oct 7, 2026. The details come from that day&rsquo;s change notes and our QA tracker. Code review caught the beat bounce issue. My AI teammates found and fixed the Settings slider issue and wrote the code for all three fixes.</p>
-<h3>How I handle a fix</h3>
-<ol><li><strong>Spot the issue</strong> while playtesting.</li><li><strong>Report it clearly:</strong> what happens, where, and how to see it.</li><li><strong>Playtest the fix</strong> once the agents have made it.</li><li><strong>Verify before publishing</strong>, so nothing goes out untested.</li></ol>
-<p>In this log, my part was the last two steps.</p>
-<h3>1. Incrediblox v795: the Mix beat bounce reuses its animations</h3>
-<dl class="fields">
-<dt>Found by</dt><dd>Code review</dd>
-<dt>Build</dt><dd>Incrediblox v795, published Oct 7, 2026</dd>
-<dt>What changed</dt><dd>The Mix beat bounce effect used to create more than a dozen new animations every beat. Now it reuses one animation per element.</dd>
-<dt>Result</dt><dd>It looks the same. In a MicroProfiler (Ctrl+F6) comparison against the live v782, there was no repeating per-beat spike, and it wasn't heavier overall. No timings were recorded, so I'm not quoting any numbers.</dd>
-<dt>What I did</dt><dd>I playtested the fix in Studio, and it passed all 5 checks, including the MicroProfiler comparison.</dd>
-<dt>Status</dt><dd><span class="status">Verified before publishing</span></dd>
-<dt>Tracker</dt><dd><a href="https://github.com/SleepyMieMoo/choconeko-qa/issues/7" target="_blank" rel="noopener">choconeko-qa #7</a></dd>
-</dl>
-<p>When a fix is meant to look exactly the same, looking at it isn't enough. That's where the MicroProfiler comparison against the previous live version comes in.</p>
-<h3>2. Earlier the same day: Settings sliders only listen while you drag</h3>
-<dl class="fields">
-<dt>Found by</dt><dd>My AI teammates, who also fixed it</dd>
-<dt>Builds</dt><dd>Hub v5131, TD Survival v1921, Cooking v19, plus Incrediblox, published Oct 7, 2026</dd>
-<dt>What changed</dt><dd>The Settings sliders now only listen for input while you drag them.</dd>
-<dt>What I did</dt><dd>I playtested the fix and verified it before it was published.</dd>
-<dt>Status</dt><dd><span class="status">Verified before publishing</span></dd>
-</dl>
-<h3>3. Also that day: a colour picker lag spike in Incrediblox</h3>
-<dl class="fields">
-<dt>Build</dt><dd>Incrediblox v782</dd>
-<dt>What changed</dt><dd>A colour picker lag spike on repaints in Incrediblox was fixed.</dd>
-<dt>What I did</dt><dd>I verified the fix on PC, on Incrediblox v782.</dd>
-<dt>Status</dt><dd><span class="status">Verified on PC (v782)</span></dd>
-<dt>Tracker</dt><dd><a href="https://github.com/SleepyMieMoo/choconeko-qa/issues/4" target="_blank" rel="noopener">choconeko-qa #4</a></dd>
-</dl>
+<section class="report" id="test-plan">
+<p class="kicker">Test plan &middot; <span class="label">Written, not run yet</span></p>
+<h2>CN-TP-001: Test plan: HUD and chat day/night recolour (regression)</h2>
+<dl class="fields"><dt>Plan ID</dt><dd>CN-TP-001</dd><dt>Tester</dt><dd>SleepyMie</dd><dt>Run record</dt><dd><span class="ph">[To fill in with the run: build, dates, devices and OS]</span></dd></dl>
+<h3>Summary of the change</h3><p>The always-on HUD now changes colour gradually with the in-game day/night cycle so bright themes aren't glaring in daytime. Other panels, such as the chat, phone and backpack, pick up the day/night colours when they're opened instead of updating all the time. Players can turn this off with a toggle in the Theme tab (on by default). This plan checks that the change works, doesn't flicker, stays cheap on frame time, and hasn't broken anything nearby.</p>
+<h3>In scope</h3><ul><li>Always-on HUD colours during day, night and the transitions between them.</li><li>Chat panel colours and text readability (including the contrast stroke) at day and night.</li><li>Panels that recolour when opened (phone, backpack, others).</li><li>Theme tab toggle, on and off, and its default.</li><li>All five themes: Chocolate, Dark Choco, Vanilla, Strawberry, Blueberry.</li><li>Frame time of the recolour in Studio.</li><li>Rejoin and respawn behaviour.</li><li>Mobile HUD layout after the change.</li></ul>
+<h3>Out of scope</h3><ul><li>The day/night lighting itself (sky, sun, world lighting).</li><li>New theme designs or colour choices (design review, not regression).</li><li>Chat features unrelated to colour (sending, whispers, filtering).</li><li>Detailed performance profiling on specific low-end devices.</li></ul>
+<h3>Environments</h3><dl class="fields"><dt>Roblox Studio</dt><dd>PC playtest and Studio phone emulator. Used for frame-time checks.</dd><dt>Live (published) game</dt><dd>PC and a mobile phone, with models and OS versions noted in the run record.</dd><dt>Places</dt><dd>Hub, TD Survival, Incrediblox, Cooking (Cooking uses the Hub HUD).</dd><dt>Tools</dt><dd>In-game /time admin command to jump between day and night; Studio MicroProfiler or a timing log for frame time; screen recording for flicker checks.</dd></dl>
+<h3>Entry criteria</h3><ul><li>The change is published to the test place and the build number is recorded.</li><li>The developer's own smoke test passes (HUD loads, no errors in the Output log).</li><li>Tester has admin access for the /time command.</li></ul>
+<h3>Exit criteria</h3><ul><li>All P1 cases pass in both Studio and live.</li><li>No open High or Critical bugs against this change.</li><li>Recolour frame time in Studio stays close to the ~<span class="nb">2&ndash;3&nbsp;ms</span> reference. Anything clearly above it is logged.</li><li>No visible flicker in screen recordings on PC or mobile.</li><li>Any P2/P3 failures are logged with a decision (fix now or later).</li></ul>
+<h3>Test cases</h3>
+<table class="stack cases"><thead><tr><th scope="col">ID</th><th scope="col">Area</th><th scope="col">Steps</th><th scope="col">Expected</th><th scope="col">Priority</th></tr></thead><tbody>
+<tr><td data-label="ID">TC-01</td><td data-label="Area">HUD recolour</td><td data-label="Steps">Set time to just before dusk with /time. Watch the HUD through the change into night.</td><td data-label="Expected">HUD colours shift gradually from day to night. Text and icons stay readable.</td><td data-label="Priority">P1</td></tr>
+<tr><td data-label="ID">TC-02</td><td data-label="Area">Flicker</td><td data-label="Steps">Screen-record dawn and dusk transitions with the HUD and chat open. Step through the clip frame by frame.</td><td data-label="Expected">No flashes, blinks or frames where colours snap back and forth.</td><td data-label="Priority">P1</td></tr>
+<tr><td data-label="ID">TC-03</td><td data-label="Area">Frame time</td><td data-label="Steps">In Studio, run the MicroProfiler (or timing log) during a transition. Note the recolour cost.</td><td data-label="Expected">Recolour cost is about <span class="nb">2&ndash;3&nbsp;ms</span>, matching the Studio reference. Note anything clearly above it.</td><td data-label="Priority">P1</td></tr>
+<tr><td data-label="ID">TC-04</td><td data-label="Area">Chat panel</td><td data-label="Steps">Open chat at day, then at night. Send a few messages in each.</td><td data-label="Expected">Chat colours match the time of day. Text and contrast stroke are readable on both.</td><td data-label="Priority">P1</td></tr>
+<tr><td data-label="ID">TC-05</td><td data-label="Area">Panels on open</td><td data-label="Steps">Close the phone and backpack. Change day to night. Open each panel.</td><td data-label="Expected">Panels open with the current night colours already applied. No visible colour swap after opening.</td><td data-label="Priority">P2</td></tr>
+<tr><td data-label="ID">TC-06</td><td data-label="Area">Theme toggle</td><td data-label="Steps">Turn the day/night toggle off in the Theme tab. Change time. Turn it back on.</td><td data-label="Expected">Off: HUD keeps the base theme colours. On: HUD adapts again without needing a rejoin.</td><td data-label="Priority">P1</td></tr>
+<tr><td data-label="ID">TC-07</td><td data-label="Area">Toggle default</td><td data-label="Steps">Join with a player who has never changed the setting. Open the Theme tab.</td><td data-label="Expected">Toggle is on by default.</td><td data-label="Priority">P2</td></tr>
+<tr><td data-label="ID">TC-08</td><td data-label="Area">All themes</td><td data-label="Steps">Switch through all five themes at day and at night.</td><td data-label="Expected">Each theme is readable in both. Bright themes are not glaring in daytime.</td><td data-label="Priority">P2</td></tr>
+<tr><td data-label="ID">TC-09</td><td data-label="Area">Theme switch mid-transition</td><td data-label="Steps">Start a dusk transition, then change theme halfway through.</td><td data-label="Expected">New theme applies cleanly. No mixed colours or flicker.</td><td data-label="Priority">P3</td></tr>
+<tr><td data-label="ID">TC-10</td><td data-label="Area">Rejoin and respawn</td><td data-label="Steps">Set time to night. Leave and rejoin. Then respawn. Repeat with the toggle off.</td><td data-label="Expected">HUD shows the correct colours for the current time straight after loading. The toggle comes back the way the design says (confirm saved or reset before the run).</td><td data-label="Priority">P1</td></tr>
+<tr><td data-label="ID">TC-11</td><td data-label="Area">Mobile layout</td><td data-label="Steps">On a phone (live) and the Studio emulator, check the HUD at day and night.</td><td data-label="Expected">Layout unchanged: hotbar and level bar fully on screen, hamburger menu works. Colours adapt the same as on PC.</td><td data-label="Priority">P1</td></tr>
+<tr><td data-label="ID">TC-12</td><td data-label="Area">Places and Studio vs live</td><td data-label="Steps">Repeat TC-01 and TC-06 in each live place and compare with Studio.</td><td data-label="Expected">Same behaviour in Hub, TD Survival, Incrediblox and Cooking, and in Studio vs live.</td><td data-label="Priority">P2</td></tr>
+</tbody></table>
+<h3>Risks</h3><table class="stack"><thead><tr><th scope="col">Risk</th><th scope="col">How I reduce it</th></tr></thead><tbody>
+<tr><td data-label="Risk">Studio and live behave differently.</td><td data-label="How I reduce it">Run P1 cases on the published game, not just Studio.</td></tr>
+<tr><td data-label="Risk">Frame time is only measured in Studio, not on low-end phones.</td><td data-label="How I reduce it">Check mobile by feel and screen recording. Note any stutter for a follow-up measurement.</td></tr>
+<tr><td data-label="Risk">Panels that recolour on open might flash the old colour first.</td><td data-label="How I reduce it">TC-05 and frame-by-frame review of recordings.</td></tr>
+<tr><td data-label="Risk">Some themes may lose contrast at night or be too bright by day.</td><td data-label="How I reduce it">TC-08 covers every theme at both times.</td></tr>
+<tr><td data-label="Risk">Small test group (one main tester, limited devices).</td><td data-label="How I reduce it">List the exact devices used in the sign-off. Ask a second tester for a mobile pass if possible.</td></tr>
+<tr><td data-label="Risk">Transitions are slow to wait for naturally.</td><td data-label="How I reduce it">Use the /time command, plus one natural transition to confirm.</td></tr>
+</tbody></table>
+<h3>Sign-off</h3><p>After a run, this lists the result (pass, pass with known issues, or fail), any open bug IDs, and who approved the release.</p>
 </section>
 <a class="btn ghost back" href="portfolio.html#work">&larr; Back to portfolio</a>
 </article>
