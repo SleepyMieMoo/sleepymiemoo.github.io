@@ -39,7 +39,7 @@
   function pct(a, b) { var p = b ? Math.round(100 * a / b) : 0; return p === 0 && a > 0 ? '<1%' : p + '%'; }
   function parts(s) { var p = s.split('-'); return [+p[0], +p[1] - 1, +p[2]]; }
   function shortDay(s) { var p = parts(s); return MONTHS[p[1]] + ' ' + p[2]; }
-  function fullDay(s) { var p = parts(s); return LONG_MONTHS[p[1]] + ' ' + p[2] + ', ' + p[0]; }
+  function fullDay(s) { var p = parts(s); return LONG_MONTHS[p[1]] + '\u00a0' + p[2] + ',\u00a0' + p[0]; }   // stays on one line
   function weekday(s) { var p = parts(s); return WEEKDAYS[(new Date(Date.UTC(p[0], p[1], p[2])).getUTCDay() + 6) % 7]; }
   function hour12(h) { var s = h % 12 === 0 ? 12 : h % 12; return s + (h < 12 ? ' am' : ' pm'); }
   function time12(hm) { var p = hm.split(':'); return hour12(+p[0]).replace(' ', ':' + p[1] + ' '); }
@@ -68,10 +68,10 @@
   }
 
   /* A "Show the numbers" table: head = column names, rows = arrays of strings. */
-  function numbers(head, rows, summary) {
+  function numbers(head, rows, summary, about) {
     var d = el('details', { class: 'numbers' });
     d.appendChild(el('summary', null, summary || 'Show the numbers'));
-    var wrap = el('div', { class: 'table-scroll', tabindex: '0', role: 'region', 'aria-label': summary || 'The numbers' });
+    var wrap = el('div', { class: 'table-scroll', tabindex: '0', role: 'region', 'aria-label': summary || 'The numbers: ' + about });
     var t = el('table', { class: 'stack' });
     var thead = el('thead'), tr = el('tr');
     head.forEach(function (h) { tr.appendChild(el('th', { scope: 'col' }, h)); });
@@ -127,7 +127,7 @@
     wrap.appendChild(tip);
     box.appendChild(wrap);
     box.appendChild(live);
-    if (o.table) box.appendChild(numbers(o.table.head, o.table.rows, o.table.summary));
+    if (o.table) box.appendChild(numbers(o.table.head, o.table.rows, o.table.summary, o.desc));
 
     var totals = [];
     for (var i = 0; i < o.n; i++) {
@@ -209,6 +209,7 @@
         tx.textContent = o.axis ? o.axis(tv) : o.fmt(tv);
         svg.appendChild(tx);
       });
+      var names = [];
       for (var i = 0; i < o.n; i++) {
         var x = padL + i * band + (band - bw) / 2, base = padT + plotH, acc = 0;
         var nonzero = o.series.filter(function (s) { return (s.values[i] || 0) > 0; });
@@ -233,6 +234,7 @@
           var t = sv('text', { class: 'tick', x: padL + (i + 0.5) * band, y: H - 6, 'text-anchor': 'middle' });
           t.textContent = tk;
           svg.appendChild(t);
+          names.push(t);
         }
       }
       var baseY = Math.round(padT + plotH) + 0.5;
@@ -261,6 +263,13 @@
       });
       var old = wrap.querySelector('svg');
       if (old) wrap.replaceChild(svg, old); else wrap.appendChild(svg);
+      // On a phone the names under the columns can run into each other. Then every other one moves down a line.
+      var end = -6;
+      if (names.some(function (n) { var b = n.getBBox(), hit = b.x < end + 6; end = b.x + b.width; return hit; })) {
+        names.forEach(function (n, k) { if (k % 2) n.setAttribute('y', H + 8); });
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + (H + 14));
+        svg.setAttribute('height', H + 14);
+      }
       if (current >= 0) show(current);
     }
 
@@ -302,7 +311,7 @@
     put('prompts', int(T.prompts));
     put('sessions', int(T.sessions));
     put('days', int(T.days_active));
-    put('days-label', 'days with work, out of ' + weeksSpan);
+    put('days-label', 'days with\u00a0work, out of\u00a0' + weeksSpan);
     put('steps', int(T.steps));
     put('words', int(T.words));
     put('images', int(T.images));

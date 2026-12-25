@@ -9,10 +9,13 @@
 @font-face{font-family:"Nunito";src:url(fonts/nunito-latin.woff2) format("woff2");font-weight:200 1000;font-style:normal;font-display:swap}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 "Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 "Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+h1,h2,h3,figcaption{text-wrap:balance}
+.nb{white-space:nowrap}   /* keeps a range like 58–60 on one line */
 a{color:var(--accent);text-underline-offset:3px}
 a:hover{color:var(--accent-hover)}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+:is(button,summary,video):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
 header.nav{position:sticky;top:0;z-index:5;background:var(--header-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
 header.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
@@ -40,6 +43,7 @@ nav a[aria-current="page"]{color:var(--text);font-weight:600}
 section{padding:40px 0}
 section h2{font-size:1.6rem;margin:0 0 16px;letter-spacing:-.01em}
 section h2::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--blob-c) 0 18%,var(--pop) 55%);box-shadow:0 0 0 3px color-mix(in srgb,var(--pop) 18%,transparent);margin-right:12px;vertical-align:middle;transform:translateY(-2px)}
+main>section>h2{padding-left:24px;text-indent:-24px}   /* a second line starts under the words, not under the dot */
 .grid{display:grid;gap:20px;grid-template-columns:1fr}
 @media(min-width:760px){
   .grid.two{grid-template-columns:1fr 1fr}
@@ -68,12 +72,12 @@ article.cs h2{font-size:1.35rem;margin:36px 0 10px}
 article.cs h2::before{display:none}
 article.cs hr{border:0;border-top:1px solid var(--border);margin:32px 0}
 article.cs p{margin:0 0 14px}
-article.cs ul{padding-left:20px}
+article.cs ul,article.cs ol{padding-left:20px}
 article.cs li{margin-bottom:8px}
 .media-ph{display:flex;align-items:center;justify-content:center;gap:10px;min-height:150px;margin:18px 0 6px;border:2px dashed var(--accent);border-radius:14px;background:repeating-linear-gradient(45deg,var(--tint),var(--tint) 12px,var(--tint-2) 12px,var(--tint-2) 24px);color:var(--strong);font-weight:600;text-align:center;padding:16px}
 .media-ph span.kind{background:var(--accent);color:var(--on-accent);font-size:12px;letter-spacing:.06em;padding:2px 8px;border-radius:6px}
 .back{display:inline-block;margin-top:24px}
-@media(max-width:560px){nav ul{gap:12px;font-size:14px} nav li.hide-sm{display:none} .hero{padding:48px 0 32px} body{font-size:16px}}
+@media(max-width:560px){nav ul{gap:12px;font-size:14px} nav li.hide-sm{display:none} .hero{padding:48px 0 32px} body{font-size:16px} section h2,article.cs h2,.card h3{line-height:1.35}}
 article.cs.qa{max-width:820px}
 .qa .toc{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
 .qa .toc li{margin:0}
@@ -87,6 +91,7 @@ article.cs.qa{max-width:820px}
 .qa dl.fields dt{font-weight:600;background:var(--tint);color:var(--strong)}
 .qa dl.fields dt:first-of-type,.qa dl.fields dt:first-of-type+dd{border-top:0}
 .qa dl.times{grid-template-columns:104px minmax(0,1fr)}
+.qa dl.fields+p{margin-top:16px}
 .qa .quote-card{margin:16px 0 0}
 .qa .quote-card blockquote p{margin:0 0 8px;font-size:16px}
 .qa .status{display:inline-block;background:var(--ok-bg);color:var(--ok-text);font-weight:600;padding:1px 10px;border-radius:999px}
@@ -115,6 +120,7 @@ article.cs.qa{max-width:820px}
 /* QA samples: API test report. Inline code, and the results table scrolls sideways on small screens
    (focusable region) instead of stacking, so its six columns stay comparable. */
 .qa code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--tint);color:var(--strong);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.qa dl.fields code{background:var(--tint-2)}
 .qa table.datatests th:nth-child(1){width:44px}
 .qa table.datatests th:nth-child(2){width:36%}
 .qa .table-scroll{overflow-x:auto;margin:0 0 8px;border:1px solid var(--border);border-radius:12px;background:var(--card);overscroll-behavior-x:contain}
@@ -436,7 +442,7 @@ main a:not([class]):not(.chips a):hover,main a:not([class]):not(.chips a):focus-
 @media(min-width:640px){.cannon ul.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .cannon ul.stats li{margin:0;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .cannon ul.stats strong{font-size:1.35rem;line-height:1.2;color:var(--strong);overflow-wrap:anywhere}
-.cannon ul.stats span{font-size:13px;color:var(--muted);line-height:1.35}
+.cannon ul.stats span{font-size:13px;color:var(--muted);line-height:1.35;text-wrap:balance}
 .cannon .case{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:12px;padding:14px 18px 2px;margin:0 0 12px}
 .cannon .case h3{font-size:1.05rem;margin:0 0 8px;color:var(--strong)}
 .cannon code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--tint);color:var(--strong);padding:1px 5px;border-radius:5px}
@@ -569,7 +575,11 @@ main a:not([class]):not(.chips a):hover,main a:not([class]):not(.chips a):focus-
 .usage td{font-variant-numeric:tabular-nums}
 .usage tbody tr:last-child td{border-bottom:0}
 .usage table.limits td:nth-child(n+2){white-space:nowrap}
+@media(min-width:641px){.usage table.settings td{white-space:nowrap}}
 @media(max-width:640px){
+  .usage table.limits{font-size:clamp(14px,4vw,15px)}
+  .usage table.limits :is(th,td){padding-inline:clamp(6px,2vw,12px)}
+  .usage table.limits td:nth-child(3){white-space:normal}
   .usage table.stack,.usage table.stack tbody,.usage table.stack tr,.usage table.stack td{display:block;width:100%}
   .usage .table-scroll:has(table.stack){border:0;background:none;overflow:visible}
   .usage table.stack{background:none}
@@ -578,7 +588,8 @@ main a:not([class]):not(.chips a):hover,main a:not([class]):not(.chips a):focus-
   .usage table.stack td{border:0;padding:3px 14px}
   .usage table.stack td::before{content:attr(data-label);display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 }
-.usage .chips.replies li{background:var(--tint-2)}
+.usage .chips.replies{padding:0}
+.usage .chips.replies li{margin:0;background:var(--tint-2)}
 .usage .chips.replies .times{color:var(--muted);font-variant-numeric:tabular-nums;margin-left:2px}
 .usage .prompt blockquote{margin:0 0 8px;padding:0 0 0 12px;border-left:2px solid var(--soft)}
 .usage .prompt blockquote p{margin:0;white-space:pre-line}
@@ -607,7 +618,7 @@ article.cs .clips .shot{margin:0}
 .annotated{position:relative}
 .annotated span,.shot-key li::before{display:grid;place-items:center;width:clamp(20px,4vw,30px);aspect-ratio:1;border-radius:50%;background:var(--card);color:var(--strong);border:2px solid var(--accent);font-size:14px;font-weight:800;line-height:1}
 .annotated span{position:absolute;transform:translate(-50%,-50%);left:13.3%;top:49%}
-.annotated span::after{content:"";position:absolute;top:100%;height:clamp(8px,2.8vw,24px);width:2px;background:var(--card)}
+.annotated span::after{content:"";position:absolute;top:100%;height:clamp(8px,2.8vw,24px);width:2px;background:var(--card);box-shadow:0 0 0 1px var(--accent)}
 .annotated span:nth-of-type(2){left:32.9%;top:55%}
 .annotated span:nth-of-type(3){left:40.8%;top:59%}
 .annotated.frozen span{left:50%;top:51.3%}
@@ -631,6 +642,8 @@ article.cs .shot-key{display:flex;flex-wrap:wrap;gap:8px 20px;padding:0;margin:1
 .card.highlight+.grid{margin-top:20px}
 ul.habits.proof strong{display:block}
 ul.habits.proof a{display:table;margin-top:4px}
+/* the resting line follows the words, so a link that wraps is underlined on every line */
+main ul.habits.proof a{background-size:0% 2px,0% 1px;text-decoration:underline 1px color-mix(in srgb,currentColor 55%,transparent);text-underline-offset:.53em;text-decoration-skip-ink:none}
 @media(min-width:760px){ul.habits.proof{grid-template-columns:repeat(2,minmax(0,1fr))}ul.habits.proof li:last-child:nth-child(odd){grid-column:1/-1}}
 
 /* The frozen battle in miniature (freeze.js). A frozen board is one whose animations never start. Transforms and
@@ -730,6 +743,7 @@ article.cs.cv li{margin-bottom:5px}
 @media(max-width:560px){.cv-skills{grid-template-columns:1fr;gap:2px}.cv-skills dd{margin-bottom:10px}}
 @media print{
   @page{margin:14mm 16mm}
+  :root:has(.cv){color-scheme:light}
   body:has(.cv)>header,body:has(.cv)>footer,.cv-print,.cv .back{display:none!important}
   .cv a{text-decoration:underline!important;text-underline-offset:2px;border:0!important}
   body:has(.cv),body:has(.cv) *{color:black!important;background:none!important;box-shadow:none!important}

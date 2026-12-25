@@ -178,7 +178,7 @@ path.l-rim{stroke-width:7}
 .w-thumbs{
   --thread:color-mix(in srgb,var(--accent) 46%,var(--border));
   --piping:color-mix(in srgb,var(--accent) 38%,var(--card));
-  position:relative;z-index:6;width:min(560px,calc(100% - 24px));height:152px;margin:0 auto 16px;
+  position:relative;z-index:4;width:min(560px,calc(100% - 24px));height:152px;margin:0 auto 16px;
   background:
     radial-gradient(ellipse at 50% 10%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 64%),
     linear-gradient(175deg,color-mix(in srgb,var(--accent) 14%,var(--card)),var(--card) 68%,var(--tint));
@@ -198,7 +198,7 @@ path.l-rim{stroke-width:7}
 .wt-img{position:relative;z-index:1;display:block;height:88px;overflow:hidden;background:var(--bg);border:2px solid var(--border);border-radius:30px 22px 28px 20px/24px 30px 20px 26px;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.34,1.5,.6,1),box-shadow .35s ease,border-color .35s ease}
 .wt-title{display:inline-block;margin-top:8px;padding:1px 12px 2px;border-radius:14px 11px 15px 10px/12px 14px 10px 13px;font-size:14px;font-weight:700;color:var(--strong);white-space:nowrap;transition:color .55s ease,background-color .35s ease}
 .wt[aria-current='true'] .wt-img{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 30%,transparent),0 10px 26px -8px color-mix(in srgb,var(--accent) 65%,transparent)}
-.wt[aria-current='true'] .wt-title{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.wt[aria-current='true'] .wt-title{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .wt[aria-current='true']{animation:wt-bob 4.6s ease-in-out infinite alternate}
 @keyframes wt-bob{from{translate:0 1px}to{translate:0 -4px}}
 .wt.is-prev .wt-img{transform:scale(.8) rotate(-5deg)}.wt.is-next .wt-img{transform:scale(.8) rotate(5deg)}

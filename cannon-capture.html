@@ -42,7 +42,7 @@
 <article class="cs cannon">
 <h1>Cannon Capture: producing and testing a browser game</h1>
 <p class="dateline">Updated December 25, 2026</p>
-<p><strong>In short:</strong> a browser strategy game I've worked on as producer and tester since October 7, 2026. I set the direction, make the design calls and playtest the changes. AI coding agents write the code. In about eleven weeks it went from its first version to 0.100.252, and nothing is marked verified until I say so.</p>
+<p><strong>In short:</strong> a browser strategy game I've worked on as producer and tester since October&nbsp;7,&nbsp;2026. I set the direction, make the design calls and playtest the changes. AI coding agents write the code. In about eleven weeks it went from its first version to 0.100.252, and nothing is marked verified until I say so.</p>
 <ul class="stats" aria-label="Cannon Capture in numbers">
 <li><strong>695</strong><span>tracked GitHub issues</span></li>
 <li><strong>632</strong><span>signed off as verified</span></li>
@@ -50,7 +50,7 @@
 <li><strong>11 weeks</strong><span>from 0.7.5 to 0.100.252</span></li>
 </ul>
 <div class="btns"><a class="btn primary" href="https://cannoncapture.com/" target="_blank" rel="noopener">Play Cannon Capture in your browser</a></div>
-<p class="note">Works on PC and phone browsers. Numbers are from the game's private GitHub repository on December 25, 2026.</p>
+<p class="note">Works on PC and phone browsers. Numbers are from the game's private GitHub repository on December&nbsp;25,&nbsp;2026.</p>
 <h2 id="verified">632 verified. What about the other 63?</h2>
 <p>&ldquo;Verified&rdquo; is my sign-off. Usually that means I've played the change first. About 45 of the 632 are tests, tools, notes or tidied code with nothing to play, so there I go by the agents' checks. A few times I've signed off a batch together instead of one at a time.</p>
 <p>The other 63:</p>
@@ -118,7 +118,7 @@
 <h3 id="two-reports">2. Did one bug explain two problems?</h3>
 <p><strong>What I noticed:</strong> in one online match the whole board had slid sideways, and the aim was off with it. Reloading didn't help. It also depended on the window, so I said so, and the agent called that &ldquo;a strong hint&rdquo;.</p>
 <p><strong>What I did:</strong> once I'd verified the fix, I asked if it also explained another problem: laptops that couldn't shoot in online matches. The agent tried the old build at laptop size. Clicks landed about 170 px too far right, and the right side of the board couldn't be hit at all. &ldquo;Almost certainly the same bug&rdquo;, it said. That check was against a bot, not in an online match.</p>
-<p><strong>Outcome:</strong> the agent could make it happen with Reduce motion on. The game measured its board a moment too early, so clicks still used the old size. Fixed in 0.100.130 and verified on November 30, 2026.</p>
+<p><strong>Outcome:</strong> the agent could make it happen with Reduce motion on. The game measured its board a moment too early, so clicks still used the old size. Fixed in 0.100.130 and verified on November&nbsp;30,&nbsp;2026.</p>
 </div>
 <div class="case">
 <h3 id="online-shots">3. Shots you couldn't see online</h3>
@@ -127,7 +127,7 @@
 </div>
 <div class="case">
 <h3 id="budget-phone">4. Testing on a cheap phone, not just my PC</h3>
-<p>My test phone is a budget Redmi 14C. I connect it over USB so the agents can time the game on a real device, because a PC hides problems that a phone's graphics chip shows. For the new night mode I asked for it to be timed on the phone <em>first</em>. The first build ran at 43&ndash;45 fps, against about 59 in daylight. It was reworked before it shipped, and held 58&ndash;60.</p>
+<p>My test phone is a budget Redmi 14C. I connect it over USB so the agents can time the game on a real device, because a PC hides problems that a phone's graphics chip shows. For the new night mode I asked for it to be timed on the phone <em>first</em>. The first build ran at <span class="nb">43&ndash;45&nbsp;fps</span>, against about 59 in daylight. It was reworked before it shipped, and held <span class="nb">58&ndash;60</span>.</p>
 </div>
 <div class="case">
 <h3 id="after-it-works">5. Following up after &ldquo;it works&rdquo;</h3>
@@ -135,7 +135,7 @@
 </div>
 <div class="case">
 <h3 id="readability">6. Checking that a visual upgrade didn't hurt readability</h3>
-<p>New lighting made battles look much better, but in a match where both sides were gold I found dark towers were hard to read, and machine-gun bullets glowed so much they looked like normal shots. I wrote down which towers and which match. The fix (0.100.118) gives the enemy's light its own ring colour, puts a soft dark patch under bright towers and dims the machine-gun glow. I verified it on November 23, 2026.</p>
+<p>New lighting made battles look much better, but in a match where both sides were gold I found dark towers were hard to read, and machine-gun bullets glowed so much they looked like normal shots. I wrote down which towers and which match. The fix (0.100.118) gives the enemy's light its own ring colour, puts a soft dark patch under bright towers and dims the machine-gun glow. I verified it on November&nbsp;23,&nbsp;2026.</p>
 </div>
 <h3 id="small-catches">Smaller catches from December</h3>
 <ul class="habits proof">
