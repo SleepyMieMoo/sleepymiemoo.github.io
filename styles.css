@@ -463,6 +463,7 @@ main a:not([class]):not(.chips a):hover,main a:not([class]):not(.chips a):focus-
 :is(.home,.napping) .mascot.hop .mascot-cat .eyes-shut{opacity:0}
 .zzz{position:absolute;top:2px;right:-16px;width:56px;height:64px;pointer-events:none;color:var(--strong);font-weight:700;line-height:1}
 .zzz i{position:absolute;font-style:normal;opacity:.75;animation:zz 4.8s ease-in-out infinite both}
+.zzz i::before{content:'z'}
 .zzz i:nth-child(1){left:0;bottom:0;font-size:14px}
 .zzz i:nth-child(2){left:15px;bottom:19px;font-size:18px;animation-delay:.8s}
 .zzz i:nth-child(3){left:32px;bottom:40px;font-size:23px;animation-delay:1.6s}
