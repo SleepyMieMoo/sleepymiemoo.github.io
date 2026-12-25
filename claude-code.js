@@ -36,7 +36,7 @@
     return int(n);
   }
   function money(n) { return '$' + (n < 100 ? n.toFixed(2) : int(n)); }
-  function pct(a, b) { return b ? Math.round(100 * a / b) + '%' : '0%'; }
+  function pct(a, b) { var p = b ? Math.round(100 * a / b) : 0; return p === 0 && a > 0 ? '<1%' : p + '%'; }
   function parts(s) { var p = s.split('-'); return [+p[0], +p[1] - 1, +p[2]]; }
   function shortDay(s) { var p = parts(s); return MONTHS[p[1]] + ' ' + p[2]; }
   function fullDay(s) { var p = parts(s); return LONG_MONTHS[p[1]] + ' ' + p[2] + ', ' + p[0]; }
@@ -44,6 +44,7 @@
   function hour12(h) { var s = h % 12 === 0 ? 12 : h % 12; return s + (h < 12 ? ' am' : ' pm'); }
   function time12(hm) { var p = hm.split(':'); return hour12(+p[0]).replace(' ', ':' + p[1] + ' '); }
   function setting(s) { return s.model + ', ' + (EFFORT[s.effort] || s.effort); }
+  function family(name) { return name.split(' ')[0]; }   // "Opus 5.5" and "Opus 5.6" are both Opus
   function k(name) { return root.querySelector('[data-k="' + name + '"]'); }
   function put(name, text) { var e = k(name); if (e) e.textContent = text; }
   function slot(name) { return root.querySelector('[data-chart="' + name + '"]'); }
@@ -322,16 +323,28 @@
       cost: { name: 'API price', fmt: money, axis: function (v) { return '$' + compact(v); } }
     };
     var state = { metric: 'prompts', group: 'day' };
-    var modelCls = { 'Opus 5.5': 's-opus', 'Fable 5.2': 's-fable' };
+    /* The cost chart shows Opus, Fable and everything else, adding up the versions of each. */
+    var FAMILY_CLS = { Opus: 's-opus', Fable: 's-fable' };
+    function costGroups() {
+      var groups = [];
+      ['Opus', 'Fable', ''].forEach(function (f) {
+        var names = d.models.filter(function (n) { return f ? family(n) === f : !FAMILY_CLS[family(n)]; });
+        if (!names.length) return;
+        groups.push({ names: names, cls: FAMILY_CLS[f] || 's-other',
+          name: f && names.length > 1 ? names[0] + names.slice(1).map(function (n) { return ' and ' + n.split(' ')[1]; }).join('') : names.join(', ') });
+      });
+      return groups;
+    }
 
     function drawTime() {
       var m = METRICS[state.metric], byWeek = state.group === 'week';
       var rows = byWeek ? d.weeks : d.days;
       var series;
       if (state.metric === 'cost') {
-        series = d.models.map(function (name) {
-          return { name: name, cls: modelCls[name] || 's-other',
-            values: rows.map(function (r) { return (r.cost_by_model || {})[name] || 0; }) };
+        series = costGroups().map(function (g) {
+          return { name: g.name, cls: g.cls, values: rows.map(function (r) {
+            return g.names.reduce(function (sum, n) { return sum + ((r.cost_by_model || {})[n] || 0); }, 0);
+          }) };
         }).filter(function (s) { return s.values.some(function (v) { return v > 0; }); });
       } else {
         series = [{ name: m.name, cls: 's-main', values: rows.map(m.get) }];
@@ -420,23 +433,20 @@
     }
 
     function settingCls(s) {
-      if (s.model === 'Fable 5.2') return 's-fable';
-      if (s.model === 'Opus 5.5') return { medium: 's-med', high: 's-high', xhigh: 's-xhigh' }[s.effort] || 's-other';
+      if (family(s.model) === 'Fable') return 's-fable';
+      if (family(s.model) === 'Opus') return { medium: 's-med', high: 's-high', xhigh: 's-xhigh' }[s.effort] || 's-other';
       return 's-other';
     }
-    var mainNames = main.map(setting);
-    var wseries = main.map(function (s) {
-      return { name: setting(s), cls: settingCls(s), values: d.weeks.map(function (w) { return w.settings[s.model + ' · ' + s.effort] || 0; }) };
-    });
-    var other = d.weeks.map(function (w) {
-      var n = 0;
-      for (var key in w.settings) {
-        var p = key.split(' · ');
-        if (mainNames.indexOf(p[0] + ', ' + (EFFORT[p[1]] || p[1])) < 0) n += w.settings[key];
-      }
-      return n;
-    });
-    if (other.some(function (v) { return v > 0; })) wseries.push({ name: 'Other', cls: 's-other', values: other });
+    /* One series per colour, so every week adds up to all of its prompts. */
+    var wseries = [['s-med', 'Opus, medium'], ['s-high', 'Opus, high'], ['s-xhigh', 'Opus, extra high'], ['s-fable', 'Fable'], ['s-other', 'Other']]
+      .map(function (g) {
+        return { name: g[1], cls: g[0], values: d.weeks.map(function (w) {
+          return Object.keys(w.settings).reduce(function (sum, key) {
+            var p = key.split(' · ');
+            return sum + (settingCls({ model: p[0], effort: p[1] }) === g[0] ? w.settings[key] : 0);
+          }, 0);
+        }) };
+      }).filter(function (s) { return s.values.some(function (v) { return v > 0; }); });
     columns(slot('settings-weeks'), {
       n: d.weeks.length, series: wseries, fmt: int, height: 220,
       label: function (i) { return 'Week of ' + shortDay(d.weeks[i].w) + (d.weeks[i].partial ? ' (' + d.weeks[i].days + ' days)' : ''); },
@@ -531,8 +541,13 @@
   }
 
   fetch('data/claude-usage.json', { cache: 'no-cache' })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(render)
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function (text) {
+      /* A model newer than the counter's list arrives as its ID: claude-sonnet-5-5 reads "Sonnet 5.5". */
+      render(JSON.parse(text.replace(/claude-([a-z])([a-z]+)-(\d+)-(\d+)(?:-\d{8})?/g, function (m, a, b, major, minor) {
+        return a.toUpperCase() + b + ' ' + major + '.' + minor;
+      })));
+    })
     .catch(function () {
       var p = el('p', { class: 'note' }, 'The numbers didn’t load. Try reloading the page.');
       var h = root.querySelector('ul.stats');

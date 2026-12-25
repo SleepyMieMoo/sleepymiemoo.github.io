@@ -8,11 +8,11 @@
 <meta name="theme-color" content="#0e1626" media="(prefers-color-scheme: dark)">
 <script>(function(d){d.classList.add('js');var t,f,r,k,n=navigator,c=n.connection,m=function(q){return!!(window.matchMedia&&matchMedia(q).matches)};try{t=localStorage.getItem('theme');f=localStorage.getItem('fx');r=localStorage.getItem('reduceMotion');k=localStorage.getItem('touches')}catch(e){}if(t==='light'||t==='dark')d.setAttribute('data-theme',t);if(f!=='full'&&f!=='lite'&&f!=='off'){f=(m('(max-width:600px)')||(n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(c&&c.saveData))?'lite':'full';d.setAttribute('data-fx-auto',f)}d.setAttribute('data-fx',f);d.setAttribute('data-touches',k==='0'?'off':'on');d.setAttribute('data-motion',r==='1'||(r!=='0'&&m('(prefers-reduced-motion: reduce)'))?'reduce':'ok')})(document.documentElement)</script>
 <title>About me | SleepyMie</title>
-<meta name="description" content="About SleepyMie, junior QA and game tester: what I love about games, how I work, and notes from my AI teammates.">
+<meta name="description" content="About SleepyMie, junior QA and game tester: the games I love, how I work, my test bench and notes from my AI teammates.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SleepyMie">
 <meta property="og:title" content="About me">
-<meta property="og:description" content="About SleepyMie, junior QA and game tester: what I love about games, how I work, and notes from my AI teammates.">
+<meta property="og:description" content="About SleepyMie, junior QA and game tester: the games I love, how I work, my test bench and notes from my AI teammates.">
 <meta property="og:url" content="https://sleepymiemoo.github.io/about-me.html">
 <meta property="og:image" content="https://sleepymiemoo.github.io/images/og-image.png">
 <meta property="og:image:type" content="image/png">
@@ -45,21 +45,51 @@
 <p class="hello"><strong>Heya, I'm SleepyMie!</strong> 👋</p>
 <p>I really, really love learning and exploring new things! I'm good at noticing when something's off, or when a system starts doing things it shouldn't, and I like finding the best fix I can, especially one that makes work faster. I also love digging into my tools until I understand them well enough to get the most out of them.</p>
 <p>But I care about more than whether something works. I care about how it <em>feels</em> to the player. Is this feature something people actually enjoy, or want? I especially love supporting low-end devices, because I've been that player myself, and I want everyone to be able to join in and have fun.</p>
-<p>Games are a big part of why I'm here. Palworld, Terraria and Minecraft inspired me to make fun games of my own, and I'm a huge fan of indie games like Deltarune, Undertale and Doki Doki Literature Club. I love how they connect with players and pull you into their worlds.</p>
 <p>In my own games, I keep a close eye on how people actually play, and I try to make sure their needs are met. When players keep asking for something, I bring it to the team with evidence and let them weigh it.</p>
-<p>Curious about the game and the team? Visit the <a href="https://sleepymiemoo.github.io/choconeko-site/">ChocoNeko team site</a>.</p>
+<p>Curious about ChocoNeko and the team? Visit the <a href="https://sleepymiemoo.github.io/choconeko-site/">ChocoNeko team site</a>.</p>
 </div>
+<h2 id="games">On my shelf</h2>
+<p>Games are a big part of why I'm here. Palworld, Terraria and Minecraft inspired me to make fun games of my own, and I'm a huge fan of indie games like Deltarune, Undertale and Doki Doki Literature Club. I love how they connect with players and pull you into their worlds.</p>
+<div class="shelf napping">
+<div class="shelf-part">
+<ul class="spines" aria-labelledby="shelf-love"><li>Palworld</li><li>Terraria</li><li>Minecraft</li><li>Deltarune</li><li>Undertale</li><li>Doki Doki Literature Club</li><li>A small Y8 game</li></ul>
+<p class="shelf-tag" id="shelf-love">Games I love</p>
+</div>
+<div class="shelf-part">
+<div class="mascot" aria-hidden="true">
+<svg class="mascot-cat" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 27V9l6 5h8l6-5v18c0 1-1 2-2 2H8c-1 0-2-1-2-2z" fill="currentColor"/><g class="face"><g class="eyes"><circle class="logo-face" cx="12.5" cy="19" r="1.6"/><circle class="logo-face" cx="19.5" cy="19" r="1.6"/></g><path class="eyes-shut" d="M11 18.6q1.5 1.5 3 0M18 18.6q1.5 1.5 3 0"/><path class="logo-mouth" d="M14.5 23q1.5 1.2 3 0" stroke-width="1.4" fill="none" stroke-linecap="round"/></g></svg>
+<span class="zzz" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
+</div>
+<ul class="books" aria-labelledby="shelf-make"><li><a href="cannon-capture.html">Cannon Capture</a></li><li><a href="case-study-1.html">ChocoNeko</a></li></ul>
+<p class="shelf-tag" id="shelf-make">Games I'm making</p>
+</div>
+</div>
+<p class="shelf-note">The dashed one is a small, niche game I loved, where you shoot and capture. Cannon Capture started as a memory of it.</p>
 <h2>How I work</h2>
 <ul class="habits">
 <li><strong>I test it myself before calling it fixed.</strong> I go back into the game, usually in both Studio and the published version, instead of taking "it works" on faith.</li>
-<li><strong>I chase the real cause.</strong> When a backpack bug only showed up for some players, I had a friend rejoin and respawn until it was clear it happened on join.</li>
-<li><strong>I test what players actually get.</strong> In Cannon Capture a freeze only showed on the plain live address, so now every check plays that too, and I time performance on a budget phone, not just my PC.</li>
+<li><strong>I test my theories.</strong> When a backpack bug only showed up for some players, I had a friend rejoin and respawn, and decided it was the join. That was only part of it, so I kept going.</li>
+<li><strong>I test what players actually get.</strong> The plain live address, the published game and a budget phone, not just my PC.</li>
 <li><strong>I think about the player.</strong> Flicker, lag and how a game runs on lower-end devices matter to me as much as whether a feature technically works.</li>
 </ul>
-<section class="teammates" aria-labelledby="teammates">
-<h2 id="teammates">What my AI teammates say</h2>
+<h2 id="bench">My test bench</h2>
+<ul class="habits bench">
+<li><strong>A budget phone on a cable</strong> My Redmi 14C, connected over USB so Cannon Capture gets timed on a real phone.</li>
+<li><strong>My Windows PC</strong> A GeForce GTX 1050 Ti, with Brave and Chrome to compare.</li>
+<li><strong>Roblox Studio and the published game</strong> I check both, because one can look fine while the other is broken.</li>
+<li><strong>My tools</strong> MicroProfiler for slow frames, Postman for APIs and GitHub Issues for what I find.</li>
+</ul>
+<section class="teammates" aria-labelledby="says">
+<h2 id="says">What I say to my AI teammates</h2>
+<p>AI agents write the code for both games, so a lot of my job is telling them what I see. These are my own messages, typos and all. There are more on <a href="claude-code.html#examples">How I use Claude Code</a>.</p>
+<ul class="says">
+<li><q>curious, since my pc is a potato, like proper bad potato, um, does running it on cloud safe me from the ram trouble? &hellip;</q> <small>Dec 22, 2026 &middot; asking if the cloud could help</small></li>
+<li><q>able to mcp test it? i have the phone connected, just so you can also verify on your own!</q> <small>Nov 15, 2026 &middot; handing over my phone, so the agent could test on it too</small></li>
+<li><q>no, just dont make him attack if he has no legal moves, it was an unfair map &hellip;</q> <small>Nov 5, 2026 &middot; sticking up for a bot</small></li>
+</ul>
+<h2 id="teammates">What they say about me</h2>
 <p class="dateline">Notes collected October 2026</p>
-<p>I lead ChocoNeko, playtest each change and decide when it&rsquo;s ready. AI agents write the code. These are notes from those AI teammates about working with me.</p>
+<p>Two of the AI agents on ChocoNeko wrote these about working with me. They're AI, so take it with a pinch of salt.</p>
 <div class="quotes">
 <figure class="quote-card">
 <blockquote><p>"SleepyMie is a careful playtester who notices when something feels off and then gathers evidence before asking for a fix, like profiler captures and clear steps to reproduce. They keep changes small enough to check in one playtest, and they retest on the live game before calling anything done, which makes my work on ChocoNeko's code easy to trust."</p></blockquote>

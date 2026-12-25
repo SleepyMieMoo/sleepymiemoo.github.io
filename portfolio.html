@@ -30,6 +30,7 @@
 <script src="menu.js" defer></script>
 <script src="micro.js" defer></script>
 <script src="fx.js" defer></script>
+<script src="freeze.js" defer></script>
 </head>
 <body>
 <div class="nightfx" aria-hidden="true"><div class="starfield"><i class="sf sf1"></i><i class="sf sf2"></i><i class="sf sf3"></i><i class="sf sf4"></i></div><div class="haze"><i class="hz h1"></i><i class="hz h2"></i><i class="hz h3"></i><i class="hz h4"></i></div></div>
@@ -63,7 +64,8 @@
         <h1>SleepyMie</h1>
         <p class="lead">Junior QA / game tester. I find what breaks, narrow it down, and make sure it's really fixed.</p>
         <div class="btns">
-          <a class="btn primary" href="case-study-1.html">Read my case study</a>
+          <a class="btn primary" href="qa-samples.html#bug-cc">Read my best bug report</a>
+          <a class="btn ghost" href="resume.html">One-page r&eacute;sum&eacute;</a>
           <a class="btn ghost" href="#contact">Get in touch</a>
         </div>
       </div>
@@ -76,7 +78,7 @@
           <h2 class="now-title"><span class="now-dot" aria-hidden="true"></span>Right now</h2>
           <ul>
             <li><span class="emo" aria-hidden="true">🎮</span><span><strong>Testing:</strong> <a href="cannon-capture.html">Cannon Capture</a> on PC and a budget phone</span></li>
-            <li><span class="emo" aria-hidden="true">✅</span><span><strong>My work:</strong> <a href="cannon-capture.html">524 verified changes</a> and a <a href="qa-samples.html#bug-cc">freeze I caught on the live site</a></span></li>
+            <li><span class="emo" aria-hidden="true">✅</span><span><strong>So far:</strong> <a href="cannon-capture.html#verified">632 of 695 issues</a> signed off, features as well as bugs</span></li>
             <li><span class="emo" aria-hidden="true">🔎</span><span><strong>Looking for:</strong> a remote junior QA / game tester role</span></li>
           </ul>
         </div>
@@ -87,94 +89,127 @@
   <section id="about">
     <h2>About</h2>
     <p>I've finished school and spent about a year making and testing games. I lead ChocoNeko, a Roblox game that&rsquo;s published but not publicly launched yet. I check bugs in Studio and in the published game, then decide when a fix is ready.</p>
-    <p>Since October I&rsquo;ve verified over 500 changes in Cannon Capture on PC and a budget Android phone. I make the design calls and playtest each change. AI agents write and fix the code for both games.</p>
+    <p>Since October I&rsquo;ve signed off over 600 issues in Cannon Capture, features as well as bugs. I test on PC and on a budget Android phone, because I&rsquo;ve been the player with the low-end device. I make the design calls. AI agents write and fix the code for both games.</p>
     <div class="inspire">
-      <p class="inspire-title"><span aria-hidden="true">✨</span> Games that inspire me</p>
-      <ul class="chips games" aria-label="Games that inspire me">
-        <li><a href="about-me.html">Palworld</a></li>
-        <li><a href="about-me.html">Terraria</a></li>
-        <li><a href="about-me.html">Minecraft</a></li>
-        <li><a href="about-me.html">Deltarune</a></li>
-        <li><a href="about-me.html">Undertale</a></li>
-        <li><a href="about-me.html">Doki Doki Literature Club</a></li>
+      <p class="inspire-title"><span aria-hidden="true">✨</span> Games that inspire me &middot; <a href="about-me.html#games">see my shelf</a></p>
+      <ul class="chips" aria-label="Games that inspire me">
+        <li>Palworld</li><li>Terraria</li><li>Minecraft</li><li>Deltarune</li><li>Undertale</li><li>Doki Doki Literature Club</li>
       </ul>
     </div>
   </section>
 
   <section id="work">
     <h2>Work</h2>
+    <p class="lead-in">Short on time? Start with these three. They take about five minutes.</p>
     <div class="card highlight">
       <div>
-        <p class="meta">Cannon Capture &middot; Bug CC-929</p>
+        <p class="meta">Cannon Capture &middot; Bug report CC-929</p>
         <h3>The buttons worked. The battle froze.</h3>
-        <p>I got the same freeze in two browsers and on my phone. The agent&rsquo;s tests passed, so I asked for a run on the exact address players use. That exposed a frame cap the debug tests skipped.</p>
+        <p>The coding agent played it twice and saw nothing wrong, then suspected my browser. I showed the same freeze in a second browser and asked for a run on the exact address players use. That run froze too. I verified the fix the same day.</p>
         <a class="btn primary" href="qa-samples.html#bug-cc">Read my bug report</a>
       </div>
-      <div class="retest">
+      <div class="retest" data-freeze>
         <p><strong>0.100.38 &middot; Before</strong>0 FPS, 6 cannons, 0 shots</p>
-        <p><strong>0.100.39 &middot; My retest</strong>I could aim again and the cannons fired. I verified the fix on the live site.</p>
+        <p><strong>0.100.39 &middot; After</strong>Battles run again. I verified it on the live site the same day.</p>
       </div>
     </div>
     <div class="grid two">
       <div class="card">
-        <img class="project-shot" src="images/choco/kitchen.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Cats at tables in an early build of ChocoNeko Cooking.">
-        <h3>ChocoNeko</h3>
-        <p class="meta">Roblox game &middot; leading it since April 2026</p>
-        <p>A Roblox game in development, with four published places that aren't publicly launched yet. I work alongside an artist, a writer and a world builder.</p>
-        <ul class="chips" aria-label="Published places">
-          <li>Hub</li><li>Incrediblox</li><li>Cooking</li><li>TD Survival (on a break)</li>
-        </ul>
-        <a class="btn" href="https://www.roblox.com/games/129419556998762/Choco-Neko" target="_blank" rel="noopener">View on Roblox (in development)</a>
+        <p class="meta">ChocoNeko &middot; Case study</p>
+        <h3>The bug that survived three fixes</h3>
+        <p>About 4 in 10 clicks on two buttons seemed to do nothing. Each fix came back as done, and each time I found it still broken. So I asked for a log of every step of a click.</p>
+        <a class="btn" href="case-study-1.html#phone-backpack">Read how I followed it</a>
       </div>
+      <div class="card">
+        <p class="meta">Cannon Capture &middot; Testing example</p>
+        <h3>Testing on a cheap phone, not just my PC</h3>
+        <p>My test phone is a budget Redmi 14C. I asked for night mode to be timed on it first, and the first build only managed 43&ndash;45 fps. It was reworked before it shipped, and held 58&ndash;60.</p>
+        <a class="btn" href="cannon-capture.html#budget-phone">See the phone example</a>
+      </div>
+    </div>
+    <p class="group-label">The two games</p>
+    <div class="grid two">
       <div class="card">
         <img class="project-shot" src="images/cannon/void-gate-poster.webp" width="640" height="360" loading="lazy" decoding="async" alt="Pink and purple cannons exchanging fire across Void Gate.">
         <h3>Cannon Capture</h3>
         <p class="meta">Browser strategy game &middot; producer and tester since October 2026</p>
-        <p>I produce and test this strategy game, inspired by a game I played as a kid. In seven weeks I verified 524 of 556 tracked issues by playtesting builds 0.7.5 through 0.100.118.</p>
+        <p>I produce and test this strategy game, inspired by a game I played as a kid. In eleven weeks I've playtested it from build 0.7.5 to 0.100.252 and signed off 632 of 695 tracked issues.</p>
         <div class="btns">
           <a class="btn primary" href="cannon-capture.html">Read how I test it</a>
           <a class="btn" href="https://cannoncapture.com/" target="_blank" rel="noopener">Play in your browser</a>
         </div>
       </div>
       <div class="card">
+        <img class="project-shot" src="images/choco/kitchen.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Cats at tables in an early build of ChocoNeko Cooking.">
+        <h3>ChocoNeko</h3>
+        <p class="meta">Roblox game &middot; leading it since April 2026</p>
+        <p>A chocolate-and-cat themed Roblox game, still in development. It has four published places that aren't publicly launched yet. I work alongside an artist, a writer and a world builder.</p>
+        <ul class="chips" aria-label="Published places">
+          <li>Hub</li><li>Incrediblox</li><li>Cooking</li><li>TD Survival (on a break)</li>
+        </ul>
+        <a class="btn" href="https://sleepymiemoo.github.io/choconeko-site/" target="_blank" rel="noopener">Visit the team site</a>
+      </div>
+    </div>
+    <p class="group-label">More to read</p>
+    <div class="grid two">
+      <div class="card">
         <h3>Case Study 1: Catching bugs that &ldquo;looked fixed&rdquo;</h3>
         <p class="meta">Four bugs from ChocoNeko</p>
-        <p>A free cam that took about 5 seconds to open, a muffled first beat, buttons that opened and closed in one click, and a hotbar that only broke in the published game. For each one: what I noticed, how I narrowed it down, and how I checked the fix.</p>
-        <a class="btn primary" href="case-study-1.html">Read the case study</a>
+        <p>A free cam that took about 5 seconds to open, a muffled first beat, buttons that opened and closed in one click, and a hotbar that only broke in the published game.</p>
+        <a class="btn" href="case-study-1.html">Read the case study</a>
       </div>
       <div class="card">
         <h3>Case Study 2: Shipping safely and keeping the game smooth</h3>
         <p class="meta">Performance and release testing on ChocoNeko</p>
-        <p>Shipping and performance: testing a day/night speedup, a chat filter fix, and a safer publish flow.</p>
-        <a class="btn primary" href="case-study-2.html">Read the case study</a>
+        <p>Testing a day/night speedup, a chat filter fix, and a safer way to publish.</p>
+        <a class="btn" href="case-study-2.html">Read the case study</a>
       </div>
       <div class="card">
-        <h3>QA samples: bug reports, a test plan, an API test report and a fix log</h3>
+        <h3>QA samples</h3>
         <p class="meta">Written test documentation &middot; Cannon Capture and ChocoNeko</p>
-        <p>See my reports from both games, a regression plan for day and night colours, my first Postman API test and a log of fixes I checked.</p>
-        <a class="btn primary" href="qa-samples.html">Read the QA samples</a>
+        <p>Bug reports from both games, a playtest log with 36 notes over 11 rebuilds, a log of four lag fixes I retested, my first Postman API test and a regression plan.</p>
+        <a class="btn" href="qa-samples.html">Read the QA samples</a>
+      </div>
+      <div class="card">
+        <h3>How I use Claude Code</h3>
+        <p class="meta">Prompts, models and limits &middot; counted every week</p>
+        <p>What I ask the coding agent for, in my own words, typos and all. It writes the code. I play it and decide.</p>
+        <a class="btn" href="claude-code.html">See how I work with it</a>
       </div>
     </div>
   </section>
 
+  <section id="checked">
+    <h2>It looked fine. I checked.</h2>
+    <p>AI agents write the code for both games, and they test it too. They're quick, and sometimes they're wrong. Catching that is my job.</p>
+    <ul class="habits proof">
+      <li><strong>It had passed all 19 live checks.</strong> Less than two hours after that release, I won with the stats panel open. It popped up over the win banner, before its own result card. <a href="cannon-capture.html#result-card">What happened next</a></li>
+      <li><strong>I thought I was imagining it.</strong> Cannons seemed to fire just before they'd finished turning. They did, by up to half a degree. <a href="cannon-capture.html#early-shots">The half degree</a></li>
+      <li><strong>The first fix missed the real wait.</strong> Free cam was still slow. The timing log I asked for showed 5,032 ms. <a href="case-study-1.html#slow-cam">The case study</a></li>
+      <li><strong>And sometimes it isn't a bug.</strong> I reported a keybind problem, then retested it in the published game. It works as designed, so nothing was changed. <a href="case-study-2.html#check-first">Checking before fixing</a></li>
+    </ul>
+  </section>
+
   <section id="how-i-test">
-    <h2>How I test</h2>
-    <ul class="habits">
-      <li><strong>Studio vs live:</strong> I check the published game, not just Studio, because they don't always match.</li>
-      <li><strong>Test what players get:</strong> the plain live address, not only debug or test builds. A freeze in Cannon Capture only showed up there.</li>
-      <li><strong>More than one machine:</strong> I compare with another person's device, PC vs phone, or two browsers.</li>
-      <li><strong>A budget phone:</strong> I time performance on a budget Android phone, because a fast PC hides problems.</li>
-      <li><strong>Beta first:</strong> risky changes go to a beta site, and I play it before saying yes to the live game.</li>
-      <li><strong>Ask for numbers:</strong> When something feels off, I ask for timing logs or a probe and paste back what I get.</li>
-      <li><strong>Retest after every patch:</strong> That includes things that were working before, because fixes can break other parts.</li>
-      <li><strong>A bug isn't closed until I've tested it:</strong> I don't treat a bug as closed until I've tested it myself.</li>
+    <h2>How I test, and where to see it</h2>
+    <p>I like to play a fix myself before a bug is closed. Each of these links to a real example.</p>
+    <ul class="habits proof">
+      <li><strong>Bug reports a developer can act on</strong> Build, device, steps and evidence. <a href="qa-samples.html#bug-cc">The battle that froze</a></li>
+      <li><strong>Retesting until it holds</strong> After a patch, I check what worked before too. <a href="qa-samples.html#bug-1">Three fixes, retested each time</a></li>
+      <li><strong>Narrowing down a cause</strong> When something feels off, I ask for numbers. <a href="case-study-1.html#slow-cam">A 5-second wait, found in a log</a></li>
+      <li><strong>Testing on a budget phone</strong> A real Redmi 14C, not only a PC. <a href="cannon-capture.html#budget-phone">Night mode, phone first</a></li>
+      <li><strong>Feel and readability</strong> It can work and still be tiring to use. <a href="cannon-capture.html#after-it-works">Following up after &ldquo;it works&rdquo;</a></li>
+      <li><strong>Performance, before and after</strong> Measured in the published game. <a href="qa-samples.html#fix-verification">A worst frame from 17.65 ms to 11.13 ms</a></li>
+      <li><strong>API testing</strong> Six public endpoints in Postman. <a href="qa-samples.html#api-report">My first API test report</a></li>
+      <li><strong>Tracking bugs</strong> GitHub Issues for both games. <a href="https://github.com/SleepyMieMoo/choconeko-qa" target="_blank" rel="noopener">ChocoNeko's public tracker</a></li>
     </ul>
   </section>
 
   <section id="contact" class="contact">
     <h2>Contact</h2>
-    <p>I'm looking for a junior QA or game tester role where I can keep learning proper test methods and bug reporting with a team. I'd love to hear from you.</p>
+    <p>I'm looking for a remote junior QA or game tester role. I'll bring clear bug reports and a habit of retesting, and I'd love to learn the rest from people who've done this longer than me. Come say hi!</p>
     <ul>
+      <li><a href="resume.html">My one-page r&eacute;sum&eacute;</a></li>
       <li><a href="mailto:kokonutsupport@gmail.com">kokonutsupport@gmail.com</a></li>
       <li><a href="https://www.youtube.com/@ChocoNekoStudios" target="_blank" rel="noopener">YouTube: ChocoNeko Studios</a></li>
       <li><a href="https://sleepymiemoo.github.io/choconeko-site/" target="_blank" rel="noopener">ChocoNeko team site</a></li>

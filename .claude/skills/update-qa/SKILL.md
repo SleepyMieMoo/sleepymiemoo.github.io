@@ -10,7 +10,7 @@ Read `CLAUDE.md` first, especially **Truth rules**, **Where QA facts come from**
 ## 1. Find out what's already on the site
 
 - `cannon-capture.html`: the "Updated ..." dateline and the "Numbers are from ... on <date>" note give the date of the last refresh. Note the current `ul.stats` numbers and version.
-- The five examples under "How I test it" and the samples listed in the `ul.toc` of `qa-samples.html`, so nothing gets added twice.
+- The examples and smaller catches under "How I test it" and the samples listed in the `ul.toc` of `qa-samples.html`, so nothing gets added twice.
 
 ## 2. Gather what's new since then (read-only)
 
@@ -32,19 +32,19 @@ From the verified list, shortlist 3 to 6 candidates that show QA skill best. Goo
 
 Show a short summary: the new numbers next to the old ones, and the shortlist (one line each, with the issue link). Then ask, using AskUserQuestion where the answer is a choice:
 - Which stories to feature, and where: a new example on `cannon-capture.html`, a full bug report in `qa-samples.html`, a line on the portfolio page, or not at all.
-- Whether a new example replaces one of the current five or is added (if added, the "five real examples" heading changes).
+- Whether a new example replaces a current one, is added (then the number in the "How I test it" heading changes) or is a short item in "Smaller catches".
 - What only they know: what they noticed first, what it felt like as a player, which device or browser, what a playtester said.
 
 Never fill a gap with a guess. Leave it out, or use a `<span class="ph">[...]</span>` placeholder in a QA sample.
 
-Ideas for expanding the QA samples, when the owner has the real material: a Cannon Capture test plan for a real change; an exploratory session note (charter, time box, what was found); a device and browser matrix from real runs (budget Android phone, PC browsers); the release checklist behind "19 automated live checks + my playtest"; a regression pass after a big upgrade. Each one is labelled honestly, like the existing samples.
+Ideas for expanding the QA samples, when the owner has the real material: a Cannon Capture test plan for a real change; a device and browser matrix from real runs (budget Android phone, PC browsers); the release checklist behind "19 automated live checks + my playtest"; a regression pass after a big upgrade. Each one is labelled honestly, like the existing samples.
 
 ## 4. Write it
 
 - Update every number in the **Numbers live in several places** list together, with the new date and version. Keep phrases like "in seven weeks" true (recount weeks from October 7, 2026, or reword).
 - New examples follow the existing `div.case` pattern: **What I noticed**, **What I did**, **Outcome**, with build numbers and a link to the full report if there is one.
-- New bug reports follow the CC-929 report in `qa-samples.html`: `section.report` with an id, kicker and label, `dl.fields` (ID, date found, reported by, severity, priority, component, status), environment, preconditions, steps, expected, actual, reproduction rate, evidence, notes, and a `table.stack` of fixes and retests. Add it to the `ul.toc` and update the intro paragraph that names the newest sample.
-- Update the portfolio's "Right now" card and the QA samples Work card if what's newest has changed, and the home page's Cannon Capture world if what it says about the game changes.
+- New bug reports follow the CC-929 report in `qa-samples.html`: `section.report` with an id, kicker and label, `dl.fields` (ID, date found, who did what, severity, priority, component, status), environment, preconditions, steps, expected, actual, reproduction rate, evidence, notes, and a `table.stack` of fixes and retests. Add it to the `ul.toc`, strongest first. The playtest log is the pattern for a test session: goal, time, build, who did what, result, the notes worth reading, and what is still open.
+- Update the portfolio's "Right now" card, its three "start with these" pieces, the QA samples Work card and `resume.html` if what's newest or strongest has changed, and the home page's Cannon Capture world if what it says about the game changes.
 - Follow the **Writing voice**: SleepyMie's first person, plain and specific. AI agents wrote the fixes; SleepyMie found, reported, retested and verified.
 
 ## 5. Check, preview, hand over

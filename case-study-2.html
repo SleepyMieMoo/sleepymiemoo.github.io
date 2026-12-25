@@ -44,16 +44,16 @@
 <p><strong>In short:</strong> testing for performance and release work: a costly recolour, a chat safety fix, and nothing published untested.</p>
 <h2>What I do on this project</h2>
 <p>I&rsquo;ve led ChocoNeko since April 2026. I playtest changes and decide whether to approve each reviewed pull request. I work with an artist, a writer and a world builder. AI agents write and fix the code, and a reviewer bot checks each pull request.</p>
-<p>Our four Roblox places are published but not publicly launched yet. They are Hub, Incrediblox, Cooking and TD Survival (on a break).</p>
+<p>Our four Roblox places are published but not publicly launched yet. They are the Hub, Incrediblox (music mixing), Cooking and TD Survival (on a break).</p>
 <hr />
-<h2>1. Day/night colour changes: about 12 ms down to about 2 ms, in two steps</h2>
+<h2 id="day-night">1. Day/night colour changes: about 12 ms down to about 2 ms, in two steps</h2>
 <p><strong>The problem:</strong> The HUD and chat gradually change colour from day to night. That recolour was expensive and could make the chat flicker. The flicker was flagged to me after an earlier fix, and I then saw it myself in playtests.</p>
 <p><strong>How it was measured:</strong> In-game timing counters, read during Studio playtests on my PC, including one run of about 8 minutes. These are Studio numbers from one PC, not the published game or a phone.</p>
 <p><strong>Step 1:</strong> Chat repaint cost used to grow with message history. The first fix made it independent of history and recoloured rows in place. The chat's cost per frame went from about 12 ms, with spikes up to about 30 ms, to about 5 ms.</p>
 <p><strong>Step 2:</strong> The chat recolour was then spread across several frames instead of one. Most frames came down to about 2 ms, and the visible flicker was gone.</p>
 <p><strong>My part:</strong> I tested each step with a mix of Studio and published-game playtests.</p>
 <hr />
-<h2>2. A chat filter fix before public launch (Oct 2)</h2>
+<h2>2. A chat filter fix before public launch (Oct 2, 2026)</h2>
 <p><strong>What happened:</strong> We found and fixed a case where chat styling data could bring back words the filter had hidden, before public launch.</p>
 <p><strong>My part:</strong> I tested the fix myself, both in Studio and on the published game, to be sure.</p>
 <p><strong>Why it matters:</strong> On Roblox, chat filtering protects players, many of whom are kids. Anything that shows filtered words to another player is a safety problem, not a cosmetic bug.</p>
@@ -72,13 +72,13 @@
 <h2>4. Nothing is published until I've tested it</h2>
 <p><strong>How a change gets out:</strong></p>
 <ol>
-<li>An agent opens a pull request, the reviewer bot reviews it, and I approve it.</li>
+<li>An agent opens a pull request, the reviewer bot reads the code, and I say yes to merging it. That isn't a yes to publishing it.</li>
 <li>It's merged to main, and main is pulled onto my PC.</li>
-<li>Rojo live-syncs the code into Studio (one Rojo server per place), and I test the change there.</li>
+<li>The new code syncs into Roblox Studio, and I test the change there.</li>
 <li>Nothing publishes until I say "publish".</li>
 </ol>
-<p><strong>After publishing:</strong> I always recheck on the published place. It's the real build, and the MicroProfiler is less noisy there than in Studio. For example, I tested a hover fix in Incrediblox in Studio, then rechecked it on the published place. The average frame time went from about 9.1 ms to about 6.6 ms in the MicroProfiler.</p>
-<p><strong>Checking before fixing:</strong> I retested an Alt keybind report on the published game and confirmed it was already working, so nothing needed fixing. Checking first avoids changing code that isn't broken.</p>
+<p><strong>After publishing:</strong> I always recheck on the published place. It's the real build, and the MicroProfiler is less noisy there than in Studio. For example, I tested a hover fix in Incrediblox in Studio, then rechecked it on the published place. There, the average frame went from 9.13 ms before the fix to 6.62 ms after, and the worst one from 17.65 ms to 11.13 ms. <a href="qa-samples.html#fix-verification">The retest</a></p>
+<p id="check-first"><strong>Checking before fixing:</strong> I reported a problem with the Alt keybind, then retested it on the published game. It works as designed, so nothing needed fixing. Checking first avoids changing code that isn't broken.</p>
 <p><strong>Why I keep that gate:</strong> A reviewed pull request means the code reads well, not that the game plays well.</p>
 <hr />
 <h2>What I learned</h2>
@@ -89,7 +89,7 @@
 <li><strong>Smaller releases are easier to test.</strong> Publishing only what changed shows what to retest.</li>
 </ul>
 <h2>What I'm looking for</h2>
-<p>A junior QA or game tester role where I can learn proper performance testing and release checks with a team.</p>
+<p>A remote junior QA or game tester role, on a team I can learn from. Here's my <a href="resume.html">one-page r&eacute;sum&eacute;</a>, or just <a href="portfolio.html#contact">say hi</a>.</p>
 <a class="btn ghost back" href="portfolio.html#work">&larr; Back to portfolio</a>
 </article>
 </main>

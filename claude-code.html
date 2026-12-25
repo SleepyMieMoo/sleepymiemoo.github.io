@@ -43,7 +43,7 @@
 <article class="cs cannon usage" id="usage">
 <h1>How I use Claude Code</h1>
 <p class="dateline" data-k="dateline">Updated every week</p>
-<p><strong>In short:</strong> I set the direction for Cannon Capture, make the design calls, playtest every change and say when it ships. Claude Code writes the code. This page is counted from my own Claude Code transcripts on my PC: every prompt I typed, which model and effort answered it, and how much work each one took. A small script recounts it every week.</p>
+<p><strong>In short:</strong> I set the direction for Cannon Capture, make the design calls, playtest the changes and say when they ship. Claude Code writes the code. This page is counted from my own Claude Code transcripts on my PC: every prompt I typed, which model and effort answered it, and how much work each one took. A small script recounts it every week. If you'd rather read than look at charts, skip to <a href="#examples">some real prompts</a>.</p>
 <p class="note">Money figures are what the same tokens would cost at Anthropic's API list prices. I'm on the Max plan, a flat monthly subscription, so I don't pay per token: the dollars are just a way to show size.</p>
 <noscript><p class="note">The numbers and charts on this page need JavaScript.</p></noscript>
 <ul class="stats" aria-label="My Claude Code use in numbers">
@@ -72,7 +72,7 @@
 <p class="note" data-k="time-note"></p>
 
 <h2 id="models">Models and effort</h2>
-<p>Claude Code lets me pick the model and how hard it thinks (its <strong>effort</strong>: medium, high or extra high). I pick between two models: <strong>Opus 5.5</strong> and <strong>Fable 5.2</strong>, which costs twice as much per token. One helper agent ran on Haiku 5.5, for about two cents.</p>
+<p>Claude Code lets me pick the model and how hard it thinks (its <strong>effort</strong>: medium, high or extra high). Most of my prompts went to two models: <strong>Opus 5.5</strong> and <strong>Fable 5.2</strong>, which costs twice as much for every new token. The table shows every setting I&rsquo;ve used for five prompts or more.</p>
 <div data-chart="settings-table"></div>
 <p class="note">Steps and price are averages per prompt, counting everything Claude did until my next prompt. Minutes is the median time from my prompt to Claude's last step. A quick &ldquo;Yes, merge it&rdquo; counts as a prompt too, so the averages mix big asks with small ones.</p>
 <h3>Which setting I used, week by week</h3>
@@ -116,7 +116,7 @@
 <div data-chart="tools"></div>
 
 <h2 id="examples">Some real prompts</h2>
-<p>Typed as is, typos and all. I picked these by hand after a filter that leaves out other people's words, links and anything private. Each one shows the setting that answered and the work it led to.</p>
+<p>Typed as is, typos and all. I picked these by hand after a filter that leaves out other people's words, links and anything private. Under each one: the model that answered, how many steps it took, and what that would cost.</p>
 <div class="case prompt">
 <h3>Asking for a bot sandbox</h3>
 <blockquote><p>no, just dont make him attack if he has no legal moves, it was an unfair map, we shouldnt give it intelligence because player made a one sided game, i think what we should focus on is shielding a bit more, so like
@@ -179,9 +179,10 @@ good idea right?</p></blockquote>
 <ul>
 <li><strong>Where the numbers come from:</strong> Claude Code saves every session on my PC as a transcript. A script reads them one line at a time and keeps only counts: no prompt text, file names or session names leave my PC.</li>
 <li><strong>What counts as a prompt:</strong> a message I typed (or a button I pressed). Messages the app or another Claude session wrote, like &ldquo;a background job finished&rdquo;, don't count. A session can also hand a task to a new session; those tasks aren't counted as my prompts.</li>
-<li><strong>API price:</strong> each step's tokens at the list price per million tokens: Opus 5.5 $4 in and $20 out, Fable 5.2 $8 in and $40 out, $0.20 for tokens read from the cache, and cache writes at 1.25 times the input price (2 times for the 1-hour cache).</li>
+<li><strong>API price:</strong> each step's tokens at the list price per million tokens. Opus 5.5 is $4 in and $20 out, and Fable 5.2 is $8 in and $40 out. Both read from the cache at $0.20, and cache writes cost 1.25 times the input price (2 times for the 1-hour cache).</li>
 <li><strong>Times:</strong> my local time, <span data-k="tz">UTC+8</span>. Only whole days are counted, up to the day before each update.</li>
 <li><strong>Updates:</strong> a scheduled job on my PC reruns the script once a week and publishes just the new numbers. The example prompts above were picked by me once and don't change on their own.</li>
+<li><strong>This site:</strong> the agents build it too. I decide what goes on it, and they write the code and help me tidy the words.</li>
 <li><strong>The script:</strong> <a href="https://github.com/SleepyMieMoo/sleepymiemoo.github.io/blob/main/tools/claude_usage.py" target="_blank" rel="noopener">tools/claude_usage.py</a> in this site's repository.</li>
 </ul>
 <p>Want to see the game all this went into? <a href="cannon-capture.html">How I produce and test Cannon Capture</a>.</p>

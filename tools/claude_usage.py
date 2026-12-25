@@ -42,13 +42,16 @@ PROJECTS_DIR = os.path.join(HOME, ".claude", "projects")
 # transcripts in a folder named after the path (see project_folder()).
 DEFAULT_PROJECTS = [os.path.join(HOME, "cannon-capture-game")]
 
-# API list prices in US dollars per million tokens, checked December 5, 2026.
+# API list prices in US dollars per million tokens, checked December 25, 2026.
 # I'm on the Max plan, so this is what the same tokens would cost on the API,
 # not what I pay. Cache writes cost 1.25x input for the 5-minute cache and 2x
 # for the 1-hour cache (Claude Code mostly writes the 1-hour one).
 PRICES = {
+    "claude-opus-5-6": {"name": "Opus 5.6", "in": 4.00, "out": 20.00, "cache_read": 0.20},
     "claude-opus-5-5": {"name": "Opus 5.5", "in": 4.00, "out": 20.00, "cache_read": 0.20},
     "claude-fable-5-2": {"name": "Fable 5.2", "in": 8.00, "out": 40.00, "cache_read": 0.20},
+    "claude-sonnet-5-6": {"name": "Sonnet 5.6", "in": 2.00, "out": 10.00, "cache_read": 0.10},
+    "claude-sonnet-5-5": {"name": "Sonnet 5.5", "in": 2.00, "out": 10.00, "cache_read": 0.10},
     "claude-haiku-5-5": {"name": "Haiku 5.5", "in": 0.10, "out": 0.50, "cache_read": 0.01},
 }
 WRITE_5M, WRITE_1H = 1.25, 2.0
@@ -225,7 +228,12 @@ def tool_group(name):
 
 
 def model_name(m):
-    return PRICES[m]["name"] if m in PRICES else m
+    # A model that isn't in PRICES yet still gets a readable name:
+    # claude-sonnet-5-5 -> Sonnet 5.5 (its price is a guess until it's added).
+    if m in PRICES:
+        return PRICES[m]["name"]
+    got = re.fullmatch(r"claude-([a-z]+)-(\d+)-(\d+)(?:-\d{8})?", m)
+    return f"{got[1].capitalize()} {got[2]}.{got[3]}" if got else m
 
 
 class Turn:
@@ -525,7 +533,7 @@ def build(turns, days, tools, limits, sessions, until):
         "through": until.isoformat(),
         "first_day": first.isoformat(),
         "timezone": tz,
-        "pricing": {"checked": "2026-12-05", "unit": "USD per million tokens",
+        "pricing": {"checked": "2026-12-25", "unit": "USD per million tokens",
                     "cache_write_5m": WRITE_5M, "cache_write_1h": WRITE_1H,
                     "models": {v["name"]: {k: v[k] for k in ("in", "out", "cache_read")} for v in PRICES.values()}},
         "totals": {
