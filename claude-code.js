@@ -405,9 +405,8 @@
     drawTime();
     var busiest = d.days.reduce(function (a, b) { return b.prompts > a.prompts ? b : a; }, d.days[0]);
     var dearest = d.days.reduce(function (a, b) { return b.cost > a.cost ? b : a; }, d.days[0]);
-    put('time-note', 'My busiest day was ' + fullDay(busiest.d) + ', with ' + int(busiest.prompts) + ' prompts. ' +
-      (dearest.d === busiest.d ? 'It was also the biggest by API price, at ' : 'The biggest by API price was ' + fullDay(dearest.d) + ', at ') +
-      money(dearest.cost) + '. Most of the tokens are Claude re-reading the conversation from its cache: ' +
+    put('time-note', 'My busiest day was ' + fullDay(busiest.d) + ', with ' + int(busiest.prompts) + ' prompts. The biggest by API price was ' +
+      fullDay(dearest.d) + ', at ' + money(dearest.cost) + '. Most of the tokens are Claude re-reading the conversation from its cache: ' +
       pct(T.tokens.cache_read, tok) + ' of everything it read and wrote.');
 
     /* Models and effort */
