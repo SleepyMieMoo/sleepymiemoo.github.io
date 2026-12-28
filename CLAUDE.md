@@ -18,15 +18,17 @@ Plain hand-written HTML, CSS and JavaScript. No build step, no framework, no pac
 | File | What it holds |
 | --- | --- |
 | `index.html`, `home.css`, `home.js` | Home: a swipeable carousel of "worlds" (Sleepy cat, Cannon Capture, ChocoNeko), each re-theming the page, with a thumbnail strip to switch. The Sleepy cat world is a night/day forest scene with a time hello ("It's 9:30 pm, good evening!") and a sky that follows the visitor's clock (golden light at dawn and dusk, a moon that crosses the night). "Use my clock" in Site settings turns that off. Only the home page loads `home.css` and `home.js` |
-| `portfolio.html` | Portfolio: hero with the "Right now" card, About, Work cards, How I test, Contact |
-| `about-me.html` | Who SleepyMie is, How I work, quotes from AI teammates |
-| `cannon-capture.html` | Cannon Capture: numbers, five real testing examples, tools asked for, how a change ships |
-| `qa-samples.html` | Written QA samples: bug reports, test plan, API test report, fix verification log |
+| `portfolio.html` | Portfolio: hero with the "Right now" card, About, Work (the three best pieces first, then the games and the rest), "It looked fine. I checked.", How I test (each skill links to its proof), Contact |
+| `about-me.html` | Who SleepyMie is, the games shelf with the sleeping cat, How I work, My test bench, quotes from AI teammates and SleepyMie's own messages to them |
+| `resume.html` | One-page résumé, also laid out for printing (check it still fits one page). Only facts that are already on the site |
+| `cannon-capture.html` | Cannon Capture: numbers, what the unverified issues are, six testing examples and some smaller catches, tools asked for, how a change ships |
+| `qa-samples.html` | Written QA samples, strongest first: bug reports, playtest log, API test report, fix verification log, test plan |
 | `claude-code.html`, `claude-code.js` | How I use Claude Code: usage charts drawn from `data/claude-usage.json`, plus hand-picked example prompts |
 | `data/claude-usage.json` | Made by `tools/claude_usage.py` from the owner's Claude Code transcripts; a weekly job on the owner's PC pushes it to `main` (see `tools/claude-usage-howto.md`) |
 | `case-study-1.html`, `case-study-2.html` | ChocoNeko case studies |
 | `styles.css` | All styles. Blueberry light and Blueberry Night dark themes as CSS custom properties |
 | `theme.js`, `settings.js`, `menu.js`, `micro.js`, `fx.js` | Theme button, Site settings panel, phone menu, micro-interactions, night-sky effects (`fx.js` is on the home page and the portfolio only) |
+| `freeze.js` | The "Try it" drawing of the CC-929 freeze in the portfolio's first Work card (portfolio only). Without JavaScript the before and after notes stay |
 | `images/` | Link-preview images (1200x630 PNG) and Cannon Capture screenshots (`images/cannon/<name>-640.webp` and `-1280.webp`) |
 | `fonts/` | Nunito, the site font: one Latin-only variable WOFF2 for every weight, kept on the site (not loaded from Google), with its SIL Open Font License (`OFL-nunito.txt`) |
 | `tools/check_site.py` | The site check (see Checks) |
@@ -40,10 +42,11 @@ Plain hand-written HTML, CSS and JavaScript. No build step, no framework, no pac
 
 ### Page building blocks (reuse these, don't invent new ones)
 - Article pages: `<article class="cs ...">`, ending with the `btn ghost back` link to `portfolio.html#work`.
-- QA samples: `section.report` with a `p.kicker` + `span.label`, `dl.fields`, `span.status` for outcomes, `span.ph` for `[placeholders]`, `ul.attach` for evidence. Each new sample also gets an entry in the `ul.toc` list at the top.
+- Lists of proof: `ul.habits.proof` (a skill or claim in `<strong>`, one line, then a link to the example).
+- QA samples: `section.report` with a `p.kicker` + `span.label`, `dl.fields`, `span.status` for outcomes, `span.ph` for `[placeholders]` (gather the gaps of one report into one line), `ul.attach` for evidence, `dl.fields.times` for a timeline. Reports have a "Who did what" row. Each new sample also gets an entry in the `ul.toc` list at the top.
 - Tables: `table.stack` with a `data-label` on every `<td>` so they stack on phones. Wide tables go in `div.table-scroll` with the scroll hint.
 - Cannon Capture: `ul.stats`, `div.case` for each testing example, `figure.shot` for screenshots.
-- Screenshots: WebP at 640 and 1280 wide with `srcset`, `sizes`, `width`, `height`, `loading="lazy"`, `decoding="async"` and alt text that describes what is on screen.
+- Screenshots: WebP at 640 and 1280 wide with `srcset`, `sizes`, `width`, `height`, `loading="lazy"`, `decoding="async"` and alt text that describes what is on screen. Small crops from a playtest are one WebP at their own size. Numbered markers on a screenshot: `div.annotated` with `ol.shot-key`.
 - Case study media still to come: `div.media-ph` with `role="img"` and an `aria-label`.
 
 ### Styling rules
@@ -74,7 +77,7 @@ Read a page or two before writing. The site sounds like SleepyMie:
 
 ## Where QA facts come from
 
-- **Cannon Capture**: GitHub `SleepyMieMoo/cannon-capture`. Every change is an issue; the label `verified` means SleepyMie retested it live, `fixed - needs verify` means it is waiting for that. The live game is https://cannoncapture.com/. Counts the site uses:
+- **Cannon Capture**: GitHub `SleepyMieMoo/cannon-capture`. Every change is an issue; the label `verified` is SleepyMie's sign-off, usually after playing the change live. About 45 are tests, tools, notes or tidied code signed off on the agents' checks, and a few were signed off in batches, so never write that the whole count was verified by playing. The label `fixed - needs verify` means it is waiting for that. The live game is https://cannoncapture.com/. Counts the site uses:
   - tracked issues: `gh api -X GET search/issues -f q="repo:SleepyMieMoo/cannon-capture is:issue" --jq .total_count`
   - verified: same query plus `label:verified`
   - merged changes: `repo:SleepyMieMoo/cannon-capture is:pr is:merged`
@@ -85,15 +88,34 @@ Read a page or two before writing. The site sounds like SleepyMie:
 ### Numbers live in several places: update them together
 When Cannon Capture numbers or the version change, update every one and the date they were taken:
 - `index.html`: the Cannon Capture world's card, if what it says about the game changes.
-- `portfolio.html`: the "Right now" card, the About paragraph ("over 500 changes", "Since October"), the Cannon Capture Work card (issues, verified, version range, weeks), the QA samples Work card if a new sample was added.
-- `cannon-capture.html`: the "Updated ..." dateline, the "In short" paragraph, `ul.stats`, the "Numbers are from ... on <date>" note, and "Where it got to".
-- `qa-samples.html`: the intro paragraphs and the "New:" entry in the table of contents.
+- `portfolio.html`: the "Right now" card, the About paragraph ("over 600 issues", "Since October"), the Cannon Capture Work card (issues, verified, version range, weeks), the QA samples Work card if a new sample was added.
+- `resume.html`: the first Cannon Capture bullet and its date.
+- `cannon-capture.html`: the 31 issues from friends' feedback and how many are done (Playtesting), the "Updated ..." dateline, the "In short" paragraph, `ul.stats`, the "Numbers are from ... on <date>" note, the block on the issues that aren't verified (its heading, the "about 45" behind-the-scenes issues and four counts), and "Where it got to".
+- `qa-samples.html`: anything marked as still open, like the playtest log's retest of the released version (issue #1430).
 - The `<meta name="description">` and `og:description` of any page whose summary changed.
+
+## Where work runs
+
+**Cloud first, to spare the owner's PC** (their rule, December 25, 2026; the PC's limits are in `CLAUDE.local.md`). Whatever can run from the pushed branch goes to a cloud session. What has to stay on the PC runs as one light step at a time.
+
+| Where | What belongs there |
+| --- | --- |
+| **Cloud sessions** (the default once the branch is pushed) | The full look check: every changed page in light and dark, at 375 and 1280 px, plus the printed résumé. Link sweeps, accessibility passes, tidying CSS, a fresh read as a hiring manager |
+| **The main session, on the owner's PC** | What needs this PC or the owner: QA facts (the session notes and the private tracker can only be read here), wording and feel, commits and publishing |
+| **Helpers** (subagents of that session) | Questions that only need reading here, like tracing a claim to its source. Only one writes a given file, and `styles.css` has one writer at a time |
+
+- **Pushing a branch is public too.** Anyone can read it on GitHub, even before it's merged. So before the first push the owner has seen every new personal or quoted line, word for word, and said yes. That comes before any cloud work on the branch.
+- **Light on the PC.** One command at a time, no parallel downloads, long logs read line by line, one browser tab and a handful of screenshots. Check the free memory before a preview.
+- **Send the facts with the job.** A helper or cloud session can't see the chat, and the cloud can't see this PC or the private tracker. Give it each fact with its source: an issue, a commit, or the owner's words and the date. Without a source it leaves a placeholder, never a guess.
+- **Someone else checks new claims.** Before the owner sees new text, a helper that didn't write it traces every new number, date, quote and "I did" to its source.
+- **A cloud session ends at a pull request.** It never pushes to or merges `main`, because that publishes the site. The pull request says which commit `python tools/check_site.py` passed on, what was looked at and what wasn't.
+- **Two lessons from Cannon Capture's cloud runs.** Push the branch after every round, because unpushed work can be lost with the cloud machine. And the owner can't open a preview that runs there, so share pictures.
+- Keep it small: a few helpers for a big job, none for a small one.
 
 ## Checks and preview
 
 - `python tools/check_site.py` checks every page: local links and `#anchors` resolve, images exist and have alt text, `stack` tables have `data-label`s, the head script and footer match on every page, and each page has its title and link-preview tags. Run it before every commit; it must print `OK`.
-- Preview locally: the `site` server in `.claude/launch.json` (`python -m http.server 8000`, open http://localhost:8000/). Look at the changed pages in light and dark, and at phone width (375px).
+- Preview locally: the `site` server in `.claude/launch.json` (`python -m http.server 8000`, open http://localhost:8000/). Look at the changed parts here, in light and dark and at phone width (375px). The full sweep of every page runs in the cloud.
 
 ## Git and publishing
 

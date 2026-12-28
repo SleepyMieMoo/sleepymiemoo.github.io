@@ -33,7 +33,7 @@
 <body>
 <header class="nav"><div class="wrap">
   <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 27V9l6 5h8l6-5v18c0 1-1 2-2 2H8c-1 0-2-1-2-2z" fill="currentColor"/><circle class="logo-face" cx="12.5" cy="19" r="1.6"/><circle class="logo-face" cx="19.5" cy="19" r="1.6"/><path class="logo-mouth" d="M14.5 23q1.5 1.2 3 0" stroke-width="1.4" fill="none" stroke-linecap="round"/></svg>SleepyMie</a>
-  <nav aria-label="Main" id="main-nav"><ul><li class="hide-sm"><a href="portfolio.html">Portfolio</a></li><li><a href="portfolio.html#work">Work</a></li><li><a href="qa-samples.html">QA samples</a></li><li><a href="about-me.html">About me</a></li><li><a href="portfolio.html#contact">Contact</a></li></ul></nav>
+  <nav aria-label="Main" id="main-nav"><ul><li class="hide-sm"><a href="portfolio.html">Portfolio</a></li><li><a href="portfolio.html#work">Work</a></li><li><a href="qa-samples.html">QA samples</a></li><li><a href="resume.html">R&eacute;sum&eacute;</a></li><li><a href="about-me.html">About me</a></li><li><a href="portfolio.html#contact">Contact</a></li></ul></nav>
   <button type="button" class="theme-toggle" id="theme-toggle" data-mode="system" aria-label="Theme: System. Switch to Light" title="Theme: System" hidden><svg class="i-system" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><svg class="i-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="i-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="theme-label">System</span></button>
   <button type="button" class="settings-toggle" id="settings-toggle" aria-haspopup="dialog" aria-expanded="false" aria-label="Site settings" title="Site settings" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
   <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menu" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -45,9 +45,9 @@
 <h2>What I do on this project</h2>
 <p>I&rsquo;ve led ChocoNeko since April 2026. I playtest in Roblox Studio and in the published game, report what went wrong and approve changes after retesting. I work with an artist, a writer and a world builder. AI agents write and fix the code. Our four places are published but not publicly launched yet.</p>
 <hr />
-<h2>1. Free cam took about 5 seconds to open (Sep 11)</h2>
-<p><strong>What I noticed:</strong> In Incrediblox, pressing the Cam button took a long time before free cam actually worked.</p>
-<p><strong>How I narrowed it down:</strong> The agent's first fix removed an intentional overlay delay of about 3 seconds. I tested it and it still didn't work. So I asked for timing logs between the click and "free cam ready". I ran it and pasted the output, and it showed a gap of about 5 seconds (5,032 ms in the log). I also mentioned that the phone had a similar lag, and asked the agent to compare against the Hub place.</p>
+<h2 id="slow-cam">1. Free cam took about 5 seconds to open (Sep&nbsp;11,&nbsp;2026)</h2>
+<p><strong>What I noticed:</strong> In Incrediblox, our music-mixing place, pressing the Cam button took a long time before free cam actually worked.</p>
+<p><strong>How I narrowed it down:</strong> The agent's first fix removed an intentional overlay delay of about 3 seconds. I tested it and it was still slow. So I asked for timing logs between the click and "free cam ready". I ran it and pasted the output, and it showed a gap of about 5 seconds (5,032&nbsp;ms in the log). The in-game phone (a menu, not a real one) was slow in the same way, so I asked the agent to compare it with the Hub place.</p>
 <p><strong>What the cause was:</strong> Code shared with the phone waited up to 5 seconds for a player-controls module that wasn't where it expected in this place.</p>
 <p><strong>Result:</strong> The agent stopped the code from waiting. I turned on a Studio setting it suggested, and Cam opened straight away.</p>
 <figure class="comparison">
@@ -57,11 +57,11 @@
 </figure>
 
 <hr />
-<h2>2. Muffled first beat and late loops in Incrediblox (Sep 10–11)</h2>
+<h2 id="late-beat">2. Muffled first beat and late loops in Incrediblox (Sep&nbsp;<span class="nb">10–11</span>,&nbsp;2026)</h2>
 <p><strong>What I noticed:</strong> After an audio optimisation, the first beat of every new loop sounded muffled. Later, after adding a "jump to part of the song" scrub, the next loop came in noticeably late.</p>
 <p><strong>How I narrowed it down:</strong> For the muffled beat, I pinned down when it happened: only as a new loop starts. For the late loop, I suggested a timing test comparing "scrub, then wait for the next loop" with a normal loop. I ran it several times and pasted the logs, then asked for more detailed logging when the first results didn't explain it.</p>
-<p><strong>What the cause was:</strong> For the muffled beat, clips were starting an estimated 16–40 ms late, which cut off the start of the drum hit. For the late loop, the scrub was rewinding the song clock when I let go of the bar.</p>
-<p><strong>Result:</strong> The beat punched again. In my test runs, loop lateness after a scrub went from about 100–137 ms down to 3–19 ms.</p>
+<p><strong>What the cause was:</strong> For the muffled beat, clips were starting an estimated <span class="nb">16–40&nbsp;ms</span> late, which cut off the start of the drum hit. For the late loop, the scrub was rewinding the song clock when I let go of the bar.</p>
+<p><strong>Result:</strong> The beat punched again. In my test runs, loop lateness after a scrub went from about <span class="nb">100–137&nbsp;ms</span> down to <span class="nb">3–19&nbsp;ms</span>.</p>
 <figure class="comparison timing">
 <figcaption>Loop delay after jumping through a song &middot; My test runs</figcaption>
 <div><span>Before</span><strong>100&ndash;137 ms late</strong><i style="--start:71.43%;--range:26.43%" aria-hidden="true"></i></div>
@@ -69,19 +69,19 @@
 </figure>
 
 <hr />
-<h2>3. Phone and backpack opened, then closed straight away (Sep 3)</h2>
+<h2 id="phone-backpack">3. Phone and backpack opened, then closed straight away (Sep&nbsp;3,&nbsp;2026)</h2>
 <p><strong>What I noticed:</strong> Clicking the Phone or Backpack button did nothing roughly 4 in 10 clicks, by my count.</p>
-<p><strong>How I narrowed it down:</strong> A friend spotted it first while playing the live game: the buttons only half worked, and it seemed to depend on how they joined. I hadn't touched those two buttons in a while, so I suspected something else had broken them. I had my friend rejoin and respawn to test a few theories, and concluded it happened on join rather than anything else. The first two fixes were reported as done but it was still broken, and after the third I saw a new pattern: sometimes only one of the two worked. So I asked for a click probe (logging every step of a click) and pasted what it showed.</p>
-<p><strong>What the cause was:</strong> One click was being handled twice: open, then close. Then the panel opened on mouse-down, and the dark background behind it closed it on mouse-up.</p>
-<p><strong>Result:</strong> The logs showed the full click path working every time. I asked to keep the probe switched off, not deleted, in case the bug comes back.</p>
+<p><strong>How I narrowed it down:</strong> A friend spotted it first while playing the live game: the buttons only half worked, and it seemed to depend on how they joined. I hadn't touched those two buttons in a while, so I suspected something else had broken them. I had my friend rejoin and respawn to test a few theories, and decided it was the join. That was only part of it. The first two fixes were reported as done but it was still broken, and after the third I saw a new pattern: sometimes only one of the two worked. So I asked for a click probe (logging every step of a click) and pasted what it showed.</p>
+<p><strong>What the cause was:</strong> Three things, one after another. The buttons weren't always wired up in time on join. One click was being handled twice: open, then close. And the fix for that opened the panel on mouse-down, so the dark background behind it closed it on mouse-up.</p>
+<p><strong>Result:</strong> With the log running, every click went all the way through, and both panels stayed open. I asked to keep the probe, switched off, in case the bug comes back. There were no new reports, and its ticket was closed on Sep&nbsp;30.</p>
 <figure class="comparison">
-<figcaption>One click &middot; What I saw in the logs</figcaption>
+<figcaption>One click &middot; Before and after</figcaption>
 <div><span>Before</span><strong>Open &rarr; Close</strong><small>About 4 in 10 clicks looked like they did nothing.</small></div>
 <div><span>My retest</span><strong>Open &rarr; Stays open</strong><small>The probe showed one complete click each time.</small></div>
 </figure>
 
 <hr />
-<h2>4. Hotbar looked fine in Studio, broken in the published game (Sep 1)</h2>
+<h2 id="hotbar">4. Hotbar looked fine in Studio, broken in the published game (Sep&nbsp;1,&nbsp;2026)</h2>
 <p><strong>What I noticed:</strong> After a hotbar resize, everything looked right in Studio, but the published game still showed the old broken layout.</p>
 <p><strong>How I narrowed it down:</strong> I retested in the published game after every patch and sent screenshots. After one patch it was still wrong on published. After another it was broken in Studio too. Then a huge grey pill shape appeared around each slot.</p>
 <p><strong>What the cause was:</strong> A script name clash and a timing issue on join were fixed first. The final cause was an outline setting in Studio that scaled with slot size, so the outline became bigger than the slot itself.</p>
@@ -99,10 +99,10 @@
 <li><strong>More than one machine:</strong> I compare with another person's device, or PC vs phone.</li>
 <li><strong>Ask for numbers:</strong> When something feels off, I ask for timing logs or a probe and paste back what I get.</li>
 <li><strong>Retest after every patch:</strong> That includes things that were working before, because fixes can break other parts.</li>
-<li><strong>A bug isn't closed until I've tested it:</strong> I don't treat a bug as closed until I've tested it myself.</li>
+<li><strong>I play the fix before I close the bug:</strong> If it's still broken, the bug stays open.</li>
 </ul>
 <h2>What I'm looking for</h2>
-<p>A junior QA or game tester role where I can keep learning proper test methods and bug reporting with a team.</p>
+<p>A remote junior QA or game tester role, on a team I can learn from. Here's my <a href="resume.html"><span class="nb">one-page r&eacute;sum&eacute;</span></a>, or just <a href="portfolio.html#contact">say hi</a>.</p>
 <a class="btn ghost back" href="portfolio.html#work">&larr; Back to portfolio</a>
 </article>
 </main>
